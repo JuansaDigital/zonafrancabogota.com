@@ -37,6 +37,8 @@ Documento de referencia técnica y de diseño para el desarrollo de módulos per
    - **Regla anti-slop:** Mantener el código y los textos de la interfaz limpios y directos. Evitar guiones largos (`—`), guiones decorativos (`-`) y viñetas o adornos genéricos en títulos, etiquetas y copys.
 6. **Regla de flujo de trabajo (Confirmación previa):**
    - Antes de editar código, crear un widget, modificar Elementor o desplegar cambios al servidor, explicar primero brevemente qué se va a hacer y esperar confirmación del usuario.
+7. **Controles obligatorios por widget (Contenido y Estilo):**
+   - Todo widget de `zfb-modules` debe incluir tanto la pestaña **Contenido (`TAB_CONTENT`)** como la pestaña **Estilo (`TAB_STYLE`)** completa (colores, tipografías, espaciados, bordes y tamaños responsive), manteniendo los tokens del UI Kit como valores por defecto cuando no se sobrescriban.
 
 ---
 

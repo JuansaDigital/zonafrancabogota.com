@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace ZFB_Modules\Widgets;
 
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Typography;
 use Elementor\Widget_Base;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -232,6 +233,436 @@ final class Navigation_Widget extends Widget_Base {
 				'type'      => Controls_Manager::URL,
 				'default'   => [ 'url' => '#' ],
 				'condition' => [ 'show_topbar' => 'yes', 'show_lang_switcher' => 'yes' ],
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 1: FRANJA SUPERIOR (TOP BAR)
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_topbar',
+			[
+				'label'     => esc_html__( 'Franja superior', 'zfb-modules' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [ 'show_topbar' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'topbar_bg',
+			[
+				'label'     => esc_html__( 'Color de fondo', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav-topbar' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'topbar_text_color',
+			[
+				'label'     => esc_html__( 'Color de texto y enlaces', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav-topbar, {{WRAPPER}} .zfb-nav-topbar-text, {{WRAPPER}} .zfb-nav-topbar-link' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'topbar_typography',
+				'selector' => '{{WRAPPER}} .zfb-nav-topbar',
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 2: BARRA PRINCIPAL Y LOGO
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_navbar',
+			[
+				'label' => esc_html__( 'Barra principal y Logo', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'navbar_bg',
+			[
+				'label'     => esc_html__( 'Color de fondo', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav-bar' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'navbar_border_color',
+			[
+				'label'     => esc_html__( 'Color del borde inferior', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav-bar' => 'border-bottom-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'navbar_height',
+			[
+				'label'      => esc_html__( 'Altura mínima de barra', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 3, 'max' => 8, 'step' => 0.125 ],
+					'px'  => [ 'min' => 48, 'max' => 128 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav-bar-inner' => 'min-height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'logo_height',
+			[
+				'label'      => esc_html__( 'Altura del logo', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 1.5, 'max' => 5, 'step' => 0.125 ],
+					'px'  => [ 'min' => 24, 'max' => 80 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav-logo img' => 'height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 3: ENLACES DEL MENÚ
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_nav_links',
+			[
+				'label' => esc_html__( 'Enlaces del menú', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'nav_links_typography',
+				'selector' => '{{WRAPPER}} .zfb-nav .zfb-nav-link, {{WRAPPER}} .zfb-nav button.zfb-nav-mega-trigger',
+			]
+		);
+
+		$this->add_control(
+			'nav_link_color',
+			[
+				'label'     => esc_html__( 'Color normal', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-link, {{WRAPPER}} .zfb-nav button.zfb-nav-mega-trigger' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'nav_link_hover_color',
+			[
+				'label'     => esc_html__( 'Color hover / activo', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-link:hover, {{WRAPPER}} .zfb-nav .zfb-nav-link:focus-visible, {{WRAPPER}} .zfb-nav button.zfb-nav-mega-trigger:hover, {{WRAPPER}} .zfb-nav button.zfb-nav-mega-trigger[aria-expanded="true"]' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'nav_link_hover_bg',
+			[
+				'label'     => esc_html__( 'Fondo píldora hover / activo', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-link:hover, {{WRAPPER}} .zfb-nav .zfb-nav-link:focus-visible, {{WRAPPER}} .zfb-nav button.zfb-nav-mega-trigger:hover, {{WRAPPER}} .zfb-nav button.zfb-nav-mega-trigger[aria-expanded="true"]' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'nav_links_gap',
+			[
+				'label'      => esc_html__( 'Espacio entre enlaces', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 0, 'max' => 4, 'step' => 0.125 ],
+					'px'  => [ 'min' => 0, 'max' => 64 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-list' => 'gap: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'nav_link_padding',
+			[
+				'label'      => esc_html__( 'Padding de cada enlace', 'zfb-modules' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'rem', 'px', 'em' ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-link, {{WRAPPER}} .zfb-nav button.zfb-nav-mega-trigger' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 4: BOTÓN CONTACTO
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_cta',
+			[
+				'label' => esc_html__( 'Botón Contacto', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'cta_typography',
+				'selector' => '{{WRAPPER}} .zfb-nav .zfb-nav-cta',
+			]
+		);
+
+		$this->add_control(
+			'cta_color',
+			[
+				'label'     => esc_html__( 'Color de texto', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'cta_bg',
+			[
+				'label'     => esc_html__( 'Color de fondo', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'cta_hover_color',
+			[
+				'label'     => esc_html__( 'Color de texto (Hover)', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'cta_hover_bg',
+			[
+				'label'     => esc_html__( 'Color de fondo (Hover)', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta:hover' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'cta_padding',
+			[
+				'label'      => esc_html__( 'Padding', 'zfb-modules' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'rem', 'px', 'em' ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'cta_radius',
+			[
+				'label'      => esc_html__( 'Radio de borde', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem' ],
+				'range'      => [
+					'px'  => [ 'min' => 0, 'max' => 100 ],
+					'rem' => [ 'min' => 0, 'max' => 6, 'step' => 0.25 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta' => 'border-radius: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 5: MEGA MENÚ
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_megamenu',
+			[
+				'label' => esc_html__( 'Mega Menú', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'mega_bg',
+			[
+				'label'     => esc_html__( 'Fondo del panel', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav-mega-card' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'mega_padding',
+			[
+				'label'      => esc_html__( 'Padding interno', 'zfb-modules' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'rem', 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav-mega-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'mega_title_color',
+			[
+				'label'     => esc_html__( 'Color título columna', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-mega-title' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'mega_title_typography',
+				'label'    => esc_html__( 'Tipografía título columna', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-nav .zfb-nav-mega-title',
+			]
+		);
+
+		$this->add_control(
+			'mega_desc_color',
+			[
+				'label'     => esc_html__( 'Color descripción', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-mega-desc' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'mega_desc_typography',
+				'label'    => esc_html__( 'Tipografía descripción', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-nav .zfb-nav-mega-desc',
+			]
+		);
+
+		$this->add_control(
+			'mega_sublink_color',
+			[
+				'label'     => esc_html__( 'Color subenlaces', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-mega-sublist a' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'mega_sublink_hover_color',
+			[
+				'label'     => esc_html__( 'Color subenlaces (Hover)', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-mega-sublist a:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 6: MENÚ MÓVIL / TABLET
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_mobile',
+			[
+				'label' => esc_html__( 'Menú Móvil / Tablet', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'burger_color',
+			[
+				'label'     => esc_html__( 'Color icono hamburguesa', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav-burger' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'drawer_bg',
+			[
+				'label'     => esc_html__( 'Fondo del cajón móvil', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav-drawer' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'mobile_link_color',
+			[
+				'label'     => esc_html__( 'Color enlaces móviles', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav-mobile-link, {{WRAPPER}} .zfb-nav-mobile-sublist a' => 'color: {{VALUE}};',
+				],
 			]
 		);
 
