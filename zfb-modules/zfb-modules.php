@@ -1,13 +1,15 @@
 <?php
 /**
- * Plugin Name: ZFB Modules for Elementor
- * Description: Módulos personalizados y sistema de tokens del UI Kit de Grupo Zona Franca de Bogotá para Elementor. Aislado y seguro ante actualizaciones.
- * Version: 1.0.0
- * Author: Grupo Zona Franca de Bogotá
+ * Plugin Name: ZFB Modules
+ * Plugin URI: https://www.studiocontra.co/
+ * Description: Sistema modular de widgets para Elementor y tokens del UI Kit de Grupo Zona Franca de Bogotá. Proyecto liderado por Contra Studio y desarrollado por Juansa Digital.
+ * Version: 1.0.1
+ * Author: Juansa Digital
+ * Author URI: https://juansadigital.com/ia-lab/
  * Text Domain: zfb-modules
  * Requires at least: 6.4
  * Requires PHP: 8.1
- * Elementor tested up to: 3.30
+ * Elementor tested up to: 4.4
  */
 
 declare(strict_types=1);
