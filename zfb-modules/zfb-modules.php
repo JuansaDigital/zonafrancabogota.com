@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZFB_MODULES_VERSION', '1.0.0' );
+define( 'ZFB_MODULES_VERSION', '1.0.1' );
 define( 'ZFB_MODULES_FILE', __FILE__ );
 define( 'ZFB_MODULES_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ZFB_MODULES_URL', plugin_dir_url( __FILE__ ) );
