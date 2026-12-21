@@ -1,0 +1,276 @@
+/**
+ * ZFB Modules — Design Tokens (UI Kit.pdf)
+ * Aislado con prefijo --zfb-* y .zfb-* para cero interferencia con Elementor o el tema.
+ * Breakpoints alineados a Elementor (Kit ID 8):
+ *   1. Móvil:      <= 767px (base Mobile-First)
+ *   2. Tablet:     768px - 1024px
+ *   3. Desktop:    1025px - 1919px (escala base UI Kit 1440px)
+ *   4. Widescreen: >= 1920px (fluido con clamp())
+ */
+
+:root {
+	/* =========================================================================
+	   1. PALETA DE COLORES
+	   ========================================================================= */
+	/* Verde ZF */
+	--zfb-green-100: #CCEDC8;
+	--zfb-green-200: #99D3B0;
+	--zfb-green-300: #66B588;
+	--zfb-green-400: #339260;
+	--zfb-green-500: #006937;
+	--zfb-green-600: #004F29;
+	--zfb-green-700: #00351C;
+
+	/* Amarillo ZF */
+	--zfb-yellow-100: #FFFDEA;
+	--zfb-yellow-200: #FFF6BC;
+	--zfb-yellow-300: #FFEE90;
+	--zfb-yellow-400: #FBE467;
+	--zfb-yellow-500: #F5D93F;
+
+	/* Grises ZF */
+	--zfb-gray-100: #F3F3F4;
+	--zfb-gray-200: #D8D9DA;
+	--zfb-gray-300: #BEBEC1;
+	--zfb-gray-400: #A3A4A7;
+	--zfb-gray-500: #898A8D;
+	--zfb-gray-600: #67686A;
+	--zfb-gray-700: #454547;
+	--zfb-gray-800: #2D2D2E;
+	--zfb-white: #FFFFFF;
+
+	/* Colores Secundarios (Unidades de Negocio) */
+	--zfb-orange-500: #F16805;
+	--zfb-orange-300: #F6A03B;
+	--zfb-slate-700: #233145;
+	--zfb-navy-900: #010B18;
+	--zfb-gray-light: #CACACC;
+	--zfb-gray-blue: #849095;
+	--zfb-red-orange: #E84A27;
+	--zfb-ochre: #E7B35F;
+	--zfb-green-deep: #002E23;
+	--zfb-green-petrol: #01483E;
+	--zfb-green-emerald: #016C58;
+	--zfb-green-teal: #0E9982;
+
+	/* Tokens semánticos por defecto (Unidad: General) */
+	--zfb-bg-surface: var(--zfb-gray-100);
+	--zfb-bg-invert: var(--zfb-green-500);
+	--zfb-bg-invert-subtle: var(--zfb-green-100);
+	--zfb-content-primary: var(--zfb-green-500);
+	--zfb-content-secondary: var(--zfb-gray-600);
+	--zfb-content-tertiary: var(--zfb-gray-400);
+	--zfb-content-invert: var(--zfb-white);
+	--zfb-content-invert-subtle: var(--zfb-green-200);
+	--zfb-accent: var(--zfb-yellow-500);
+	--zfb-accent-light: var(--zfb-green-500);
+	--zfb-accent-dark: var(--zfb-yellow-500);
+	--zfb-border-primary: var(--zfb-gray-200);
+	--zfb-border-invert: var(--zfb-green-600);
+
+	/* =========================================================================
+	   2. TIPOGRAFÍA — BASE MÓVIL (<= 767px)
+	   ========================================================================= */
+	--zfb-font-family: 'urbana', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+	--zfb-text-display: 2.25rem;
+	--zfb-text-headline-l: 1.75rem;
+	--zfb-text-headline-m: 1.625rem;
+	--zfb-text-headline-s: 1.5rem;
+	--zfb-text-body-l: 1.125rem;
+	--zfb-text-body-m: 1rem;
+	--zfb-text-body-s: 0.875rem;
+	--zfb-text-eyebrow: 0.75rem;
+	--zfb-text-stats-l: 5rem;
+	--zfb-text-stats-m: 3.25rem;
+	--zfb-text-stats-s: 1.5rem;
+
+	--zfb-lh-tight: 1.2;
+	--zfb-lh-snug: 1.33;
+	--zfb-lh-body: 1.5;
+	--zfb-lh-stats-l: 0.8;
+	--zfb-lh-stats-m: 0.75;
+
+	/* =========================================================================
+	   3. LAYOUT, ESPACIADOS Y RADIOS — BASE MÓVIL (<= 767px)
+	   ========================================================================= */
+	--zfb-container-max: 90rem; /* 1440px */
+	--zfb-container-wide: 100rem; /* 1600px */
+
+	--zfb-margin-x: 1.3125rem;      /* 21px */
+	--zfb-margin-x-wide: 0.6875rem; /* 11px */
+	--zfb-margin-y: 2.5rem;         /* 40px */
+	--zfb-margin-y-lg: 2.5rem;      /* 40px */
+	--zfb-margin-frame: 1rem;       /* 16px */
+
+	--zfb-pad-tight: 0.75rem;       /* 12px */
+	--zfb-pad-default: 1rem;        /* 16px */
+	--zfb-pad-lg: 1.5rem;           /* 24px */
+
+	--zfb-gap-xs: 0.5rem;           /* 8px */
+	--zfb-gap-s: 1rem;              /* 16px */
+	--zfb-gap-m: 1.5rem;            /* 24px */
+	--zfb-gap-l: 2rem;              /* 32px */
+	--zfb-gap-xl: 3rem;             /* 48px */
+	--zfb-gap-xxl: 3.5rem;          /* 56px */
+
+	--zfb-radius-xs: 0.5rem;        /* 8px */
+	--zfb-radius-s: 0.75rem;        /* 12px */
+	--zfb-radius-m: 1.25rem;        /* 20px */
+	--zfb-radius-l: 1.5rem;         /* 24px */
+}
+
+/* =============================================================================
+   BREAKPOINT 2: TABLET (768px - 1024px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	:root {
+		--zfb-text-display: 2.75rem;
+		--zfb-text-headline-l: 2.125rem;
+		--zfb-text-headline-m: 1.75rem;
+		--zfb-text-headline-s: 1.5rem;
+		--zfb-text-body-l: 1.1875rem;
+		--zfb-text-body-m: 1rem;
+		--zfb-text-body-s: 0.875rem;
+		--zfb-text-eyebrow: 0.875rem;
+		--zfb-text-stats-l: 5.75rem;
+		--zfb-text-stats-m: 3.75rem;
+		--zfb-text-stats-s: 1.875rem;
+
+		--zfb-margin-x: 2.5rem;
+		--zfb-margin-x-wide: 1.5rem;
+		--zfb-margin-y-lg: 3.5rem;
+		--zfb-margin-frame: 1.75rem;
+
+		--zfb-pad-tight: 0.875rem;
+		--zfb-pad-default: 1.25rem;
+		--zfb-pad-lg: 2rem;
+
+		--zfb-gap-l: 2.25rem;
+		--zfb-gap-xl: 3.5rem;
+		--zfb-gap-xxl: 4.5rem;
+
+		--zfb-radius-s: 0.875rem;
+		--zfb-radius-m: 1.375rem;
+		--zfb-radius-l: 2rem;
+	}
+}
+
+/* =============================================================================
+   BREAKPOINT 3: DESKTOP (1025px - 1919px, base UI Kit 1440px)
+   ============================================================================= */
+@media (min-width: 1025px) {
+	:root {
+		--zfb-text-display: clamp(2.75rem, 3.75vw, 3.375rem);
+		--zfb-text-headline-l: clamp(2.125rem, 2.78vw, 2.5rem);
+		--zfb-text-headline-m: 2rem;
+		--zfb-text-headline-s: 1.5rem;
+		--zfb-text-body-l: 1.25rem;
+		--zfb-text-body-m: 1.0625rem;
+		--zfb-text-body-s: 0.9375rem;
+		--zfb-text-eyebrow: 0.9375rem;
+		--zfb-text-stats-l: clamp(5.75rem, 7.5vw, 6.75rem);
+		--zfb-text-stats-m: clamp(3.75rem, 5vw, 4.5rem);
+		--zfb-text-stats-s: 2.25rem;
+
+		--zfb-margin-x: 4.25rem;
+		--zfb-margin-x-wide: 2.75rem;
+		--zfb-margin-y: 2.5rem;
+		--zfb-margin-y-lg: 5rem;
+		--zfb-margin-frame: 2.75rem;
+
+		--zfb-pad-tight: 1rem;
+		--zfb-pad-default: 1.5rem;
+		--zfb-pad-lg: 3rem;
+
+		--zfb-gap-l: 2.5rem;
+		--zfb-gap-xl: 4rem;
+		--zfb-gap-xxl: 5rem;
+
+		--zfb-radius-s: 1rem;
+		--zfb-radius-m: 1.5rem;
+		--zfb-radius-l: 2.5rem;
+	}
+}
+
+/* =============================================================================
+   BREAKPOINT 4: WIDESCREEN (>= 1920px, fluido con clamp())
+   ============================================================================= */
+@media (min-width: 1920px) {
+	:root {
+		--zfb-text-display: clamp(3.375rem, 2.8vw, 4.25rem);
+		--zfb-text-headline-l: clamp(2.5rem, 2.1vw, 3.125rem);
+		--zfb-text-headline-m: clamp(2rem, 1.67vw, 2.5rem);
+		--zfb-text-headline-s: clamp(1.5rem, 1.25vw, 1.875rem);
+		--zfb-text-body-l: clamp(1.25rem, 1.05vw, 1.5rem);
+		--zfb-text-body-m: clamp(1.0625rem, 0.9vw, 1.25rem);
+		--zfb-text-body-s: clamp(0.9375rem, 0.8vw, 1.125rem);
+		--zfb-text-eyebrow: clamp(0.9375rem, 0.8vw, 1.0625rem);
+		--zfb-text-stats-l: clamp(6.75rem, 5.6vw, 8.25rem);
+		--zfb-text-stats-m: clamp(4.5rem, 3.75vw, 5.5rem);
+		--zfb-text-stats-s: clamp(2.25rem, 1.9vw, 2.75rem);
+
+		--zfb-margin-x: clamp(4.25rem, 4.7vw, 7.5rem);
+		--zfb-margin-x-wide: clamp(2.75rem, 3vw, 5rem);
+		--zfb-margin-y: 3rem;
+		--zfb-margin-y-lg: clamp(5rem, 5.5vw, 7rem);
+
+		--zfb-pad-tight: 1.125rem;
+		--zfb-pad-default: 1.75rem;
+		--zfb-pad-lg: clamp(3rem, 3.3vw, 4rem);
+
+		--zfb-gap-l: clamp(2.5rem, 2.8vw, 3.25rem);
+		--zfb-gap-xl: clamp(4rem, 4.4vw, 5rem);
+		--zfb-gap-xxl: clamp(5rem, 5.5vw, 6.25rem);
+
+		--zfb-radius-s: 1.125rem;
+		--zfb-radius-m: 1.75rem;
+		--zfb-radius-l: 2.75rem;
+	}
+}
+
+/* =============================================================================
+   TEMAS POR UNIDAD DE NEGOCIO ([data-zfb-unit])
+   ============================================================================= */
+[data-zfb-unit="general"] {
+	--zfb-unit-bg: var(--zfb-green-500);
+	--zfb-unit-accent: var(--zfb-yellow-500);
+	--zfb-unit-content: var(--zfb-white);
+}
+
+[data-zfb-unit="consultoria"] {
+	--zfb-unit-bg: var(--zfb-orange-500);
+	--zfb-unit-accent: var(--zfb-orange-300);
+	--zfb-unit-content: var(--zfb-white);
+}
+
+[data-zfb-unit="operador"] {
+	--zfb-unit-bg: var(--zfb-slate-700);
+	--zfb-unit-accent: var(--zfb-green-teal);
+	--zfb-unit-content: var(--zfb-white);
+}
+
+[data-zfb-unit="inmobiliario"] {
+	--zfb-unit-bg: var(--zfb-green-petrol);
+	--zfb-unit-accent: var(--zfb-yellow-500);
+	--zfb-unit-content: var(--zfb-white);
+}
+
+[data-zfb-unit="constructora"] {
+	--zfb-unit-bg: var(--zfb-red-orange);
+	--zfb-unit-accent: var(--zfb-ochre);
+	--zfb-unit-content: var(--zfb-white);
+}
+
+/* Base aislada para cualquier módulo ZFB */
+.zfb-module,
+.zfb-module *,
+.zfb-module *::before,
+.zfb-module *::after {
+	box-sizing: border-box;
+}
+
+.zfb-module {
+	font-family: var(--zfb-font-family);
+	-webkit-font-smoothing: antialiased;
+}
