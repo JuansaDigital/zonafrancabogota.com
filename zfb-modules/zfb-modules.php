@@ -1,10 +1,10 @@
 <?php
 /**
  * Plugin Name: ZFB Modules
- * Plugin URI: https://www.studiocontra.co/
- * Description: Sistema modular de widgets para Elementor y tokens del UI Kit de Grupo Zona Franca de Bogotá. Proyecto liderado por Contra Studio y desarrollado por Juansa Digital.
+ * Plugin URI: https://juansadigital.com/ia-lab/
+ * Description: Sistema modular de widgets para Elementor y tokens del UI Kit de Grupo Zona Franca de Bogotá. Proyecto liderado por Contra Studio (studiocontra.co) y desarrollado por Juansa Digital by Dijumedia.
  * Version: 1.0.1
- * Author: Juansa Digital
+ * Author: Juansa Digital by Dijumedia
  * Author URI: https://juansadigital.com/ia-lab/
  * Text Domain: zfb-modules
  * Requires at least: 6.4
