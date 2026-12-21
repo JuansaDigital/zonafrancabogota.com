@@ -43,7 +43,7 @@ Documento de referencia técnica y de diseño para el desarrollo de módulos per
 Todos los tokens se centralizarán en `assets/css/zfb-tokens.css` como CSS Custom Properties (`--zfb-*`).
 
 ### 3.1 Tipografía (Sistema en `rem` + `clamp()` por los 4 Breakpoints)
-- **Familia única:** `urbana` (Adobe Fonts: `https://use.typekit.net/fpv5jbq.css`, pesos `300`, `400`, `600`, `700`, `900`). Registrada automáticamente en el selector de tipografía de Elementor bajo el grupo **"Zona Franca de Bogotá"**.
+- **Familia única:** `Montserrat` (pesos `400`, `500`, `600`, `700`). Disponible nativamente en Elementor y cargada en `zfb-tokens.css`.
 - **Regla de unidades:** Toda la tipografía se define en `rem` y `clamp(mín_rem, vw, máx_rem)` (nunca `px` fijos ni `vw` sin tope). `line-height` sin unidad y `letter-spacing` en `em`.
 
 | Token | 1. Móvil (`≤ 767px`) | 2. Tablet (`768px – 1024px`) | 3. Desktop (`1025px – 1919px`) *(Base UI Kit 1440)* | 4. Widescreen (`≥ 1920px`) *(Fluido con tope)* | Line-height |

@@ -145,11 +145,16 @@ final class Admin_Panel {
 		$css_path = ZFB_MODULES_PATH . 'assets/css/zfb-admin.css';
 		$css_ver  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : ZFB_MODULES_VERSION;
 
-		wp_enqueue_style( 'zfb-typekit-admin', $typekit_url, [], null );
+		wp_enqueue_style(
+			'zfb-font-montserrat-admin',
+			'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap',
+			[],
+			null
+		);
 		wp_enqueue_style(
 			'zfb-admin-panel',
 			ZFB_MODULES_URL . 'assets/css/zfb-admin.css',
-			[ 'zfb-typekit-admin' ],
+			[ 'zfb-font-montserrat-admin' ],
 			$css_ver
 		);
 	}
@@ -206,7 +211,7 @@ final class Admin_Panel {
 				</div>
 				<div class="zfb-admin-stat-card">
 					<span class="zfb-admin-stat-label"><?php esc_html_e( 'Tipografía UI Kit', 'zfb-modules' ); ?></span>
-					<strong>Urbana (Adobe Fonts)</strong>
+					<strong>Montserrat (400, 500, 600, 700)</strong>
 				</div>
 				<div class="zfb-admin-stat-card">
 					<span class="zfb-admin-stat-label"><?php esc_html_e( 'Puntos de ruptura', 'zfb-modules' ); ?></span>
