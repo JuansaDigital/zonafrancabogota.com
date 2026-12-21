@@ -27,4 +27,4 @@ require_once ZFB_MODULES_PATH . 'includes/class-plugin.php';
 
 add_action( 'plugins_loaded', static function (): void {
 	\ZFB_Modules\Plugin::instance();
-} );
+}, 20 );

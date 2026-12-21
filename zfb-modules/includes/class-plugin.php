@@ -78,7 +78,7 @@ final class Plugin {
 	 * @return array<string, string>
 	 */
 	public function register_additional_fonts( array $additional_fonts ): array {
-		$additional_fonts['urbana'] = 'zfb-fonts';
+		$additional_fonts['Urbana'] = 'zfb-fonts';
 		return $additional_fonts;
 	}
 
