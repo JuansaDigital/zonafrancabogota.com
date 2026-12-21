@@ -7,18 +7,19 @@
 		}
 		root.dataset.zfbNavReady = '1';
 
-		var megaTrigger = root.querySelector('[data-zfb-mega-trigger]');
-		var megaPanel = root.querySelector('[data-zfb-mega-panel]');
+		var megaTriggers = root.querySelectorAll('[data-zfb-mega-trigger]');
+		var megaPanels = root.querySelectorAll('[data-zfb-mega-panel]');
 		var drawerToggle = root.querySelector('[data-zfb-drawer-toggle]');
 		var drawer = root.querySelector('[data-zfb-drawer]');
 		var panels = root.querySelectorAll('[data-zfb-panel]');
 
-		function setMegaOpen(open) {
-			if (!megaTrigger || !megaPanel) {
-				return;
-			}
-			megaTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-			megaPanel.hidden = !open;
+		function closeAllMegas() {
+			megaTriggers.forEach(function (trigger) {
+				trigger.setAttribute('aria-expanded', 'false');
+			});
+			megaPanels.forEach(function (panel) {
+				panel.hidden = true;
+			});
 		}
 
 		function showPanel(name) {
@@ -44,13 +45,20 @@
 			document.body.style.overflow = open ? 'hidden' : '';
 		}
 
-		if (megaTrigger && megaPanel) {
-			megaTrigger.addEventListener('click', function (e) {
+		megaTriggers.forEach(function (trigger) {
+			trigger.addEventListener('click', function (e) {
 				e.preventDefault();
-				var isOpen = megaTrigger.getAttribute('aria-expanded') === 'true';
-				setMegaOpen(!isOpen);
+				var targetId = trigger.getAttribute('aria-controls');
+				var targetPanel = targetId ? document.getElementById(targetId) : null;
+				var isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+				closeAllMegas();
+				if (!isOpen && targetPanel) {
+					trigger.setAttribute('aria-expanded', 'true');
+					targetPanel.hidden = false;
+				}
 			});
-		}
+		});
 
 		if (drawerToggle && drawer) {
 			drawerToggle.addEventListener('click', function () {
@@ -66,14 +74,14 @@
 		}
 
 		document.addEventListener('click', function (e) {
-			if (megaPanel && !megaPanel.hidden && !root.contains(e.target)) {
-				setMegaOpen(false);
+			if (!root.contains(e.target)) {
+				closeAllMegas();
 			}
 		});
 
 		document.addEventListener('keydown', function (e) {
 			if (e.key === 'Escape') {
-				setMegaOpen(false);
+				closeAllMegas();
 				if (drawer && !drawer.hidden) {
 					setDrawerOpen(false);
 				}

@@ -1,6 +1,8 @@
 <?php
 /**
- * Widget de Elementor: ZFB Navegación (Header, Top Bar, Mega Menú y Drawer Móvil Multinivel).
+ * Widget de Elementor: ZFB Navegación conectado a Apariencia -> Menús de WordPress.
+ * Soporta 3 niveles (Barra principal, Mega Menú de columnas con descripción y Subenlaces)
+ * más botón Contacto configurable desde el widget.
  *
  * @package ZFB_Modules
  */
@@ -10,7 +12,6 @@ declare(strict_types=1);
 namespace ZFB_Modules\Widgets;
 
 use Elementor\Controls_Manager;
-use Elementor\Repeater;
 use Elementor\Widget_Base;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -47,9 +48,113 @@ final class Navigation_Widget extends Widget_Base {
 		return [ 'zfb-navigation' ];
 	}
 
+	/**
+	 * Devuelve los menús registrados en WordPress (Apariencia -> Menús).
+	 *
+	 * @return array<string, string>
+	 */
+	private function get_available_menus(): array {
+		$menus   = wp_get_nav_menus();
+		$options = [ '' => esc_html__( 'Seleccionar menú...', 'zfb-modules' ) ];
+
+		if ( ! is_wp_error( $menus ) && ! empty( $menus ) ) {
+			foreach ( $menus as $menu ) {
+				$options[ (string) $menu->term_id ] = $menu->name;
+			}
+		}
+
+		return $options;
+	}
+
 	protected function register_controls(): void {
 		/* =====================================================================
-		   1. FRANJA SUPERIOR (TOP BAR)
+		   1. MENÚ DE WORDPRESS
+		   ===================================================================== */
+		$this->start_controls_section(
+			'section_menu',
+			[
+				'label' => esc_html__( 'Menú de WordPress', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		$menus        = $this->get_available_menus();
+		$default_menu = count( $menus ) > 1 ? (string) array_keys( $menus )[1] : '';
+
+		$this->add_control(
+			'wp_menu',
+			[
+				'label'       => esc_html__( 'Menú (Apariencia → Menús)', 'zfb-modules' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => $menus,
+				'default'     => $default_menu,
+				'description' => esc_html__( 'Nivel 1: enlaces principales. Nivel 2: columnas del Mega Menú (usa el campo Descripción del ítem en WordPress). Nivel 3: subenlaces.', 'zfb-modules' ),
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   2. MARCA Y BOTÓN CONTACTO
+		   ===================================================================== */
+		$this->start_controls_section(
+			'section_brand',
+			[
+				'label' => esc_html__( 'Marca y botón Contacto', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		$this->add_control(
+			'logo',
+			[
+				'label'   => esc_html__( 'Logo (opcional, usa logo ZFB por defecto)', 'zfb-modules' ),
+				'type'    => Controls_Manager::MEDIA,
+				'default' => [ 'url' => '' ],
+			]
+		);
+
+		$this->add_control(
+			'logo_url',
+			[
+				'label'   => esc_html__( 'Enlace del logo', 'zfb-modules' ),
+				'type'    => Controls_Manager::URL,
+				'default' => [ 'url' => home_url( '/' ) ],
+			]
+		);
+
+		$this->add_control(
+			'cta_label',
+			[
+				'label'   => esc_html__( 'Texto botón Contacto', 'zfb-modules' ),
+				'type'    => Controls_Manager::TEXT,
+				'default' => esc_html__( 'Contacto', 'zfb-modules' ),
+			]
+		);
+
+		$this->add_control(
+			'cta_url',
+			[
+				'label'   => esc_html__( 'Enlace botón Contacto', 'zfb-modules' ),
+				'type'    => Controls_Manager::URL,
+				'default' => [ 'url' => '#contacto' ],
+			]
+		);
+
+		$this->add_control(
+			'sticky_header',
+			[
+				'label'        => esc_html__( 'Fijar al hacer scroll (Sticky)', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   3. FRANJA SUPERIOR (TOP BAR)
 		   ===================================================================== */
 		$this->start_controls_section(
 			'section_topbar',
@@ -131,249 +236,68 @@ final class Navigation_Widget extends Widget_Base {
 		);
 
 		$this->end_controls_section();
-
-		/* =====================================================================
-		   2. MARCA Y BOTÓN CONTACTO
-		   ===================================================================== */
-		$this->start_controls_section(
-			'section_brand',
-			[
-				'label' => esc_html__( 'Marca y botón principal', 'zfb-modules' ),
-				'tab'   => Controls_Manager::TAB_CONTENT,
-			]
-		);
-
-		$this->add_control(
-			'logo',
-			[
-				'label'   => esc_html__( 'Logo (opcional, usa logo ZFB por defecto)', 'zfb-modules' ),
-				'type'    => Controls_Manager::MEDIA,
-				'default' => [ 'url' => '' ],
-			]
-		);
-
-		$this->add_control(
-			'logo_url',
-			[
-				'label'   => esc_html__( 'Enlace del logo', 'zfb-modules' ),
-				'type'    => Controls_Manager::URL,
-				'default' => [ 'url' => home_url( '/' ) ],
-			]
-		);
-
-		$this->add_control(
-			'cta_label',
-			[
-				'label'   => esc_html__( 'Texto botón principal', 'zfb-modules' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Contacto', 'zfb-modules' ),
-			]
-		);
-
-		$this->add_control(
-			'cta_url',
-			[
-				'label'   => esc_html__( 'Enlace botón principal', 'zfb-modules' ),
-				'type'    => Controls_Manager::URL,
-				'default' => [ 'url' => '#contacto' ],
-			]
-		);
-
-		$this->add_control(
-			'sticky_header',
-			[
-				'label'        => esc_html__( 'Fijar al hacer scroll (Sticky)', 'zfb-modules' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'return_value' => 'yes',
-				'default'      => 'yes',
-			]
-		);
-
-		$this->end_controls_section();
-
-		/* =====================================================================
-		   3. ENLACES PRINCIPALES
-		   ===================================================================== */
-		$this->start_controls_section(
-			'section_nav_items',
-			[
-				'label' => esc_html__( 'Enlaces principales', 'zfb-modules' ),
-				'tab'   => Controls_Manager::TAB_CONTENT,
-			]
-		);
-
-		$nav_repeater = new Repeater();
-
-		$nav_repeater->add_control(
-			'label',
-			[
-				'label'   => esc_html__( 'Etiqueta', 'zfb-modules' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Enlace', 'zfb-modules' ),
-			]
-		);
-
-		$nav_repeater->add_control(
-			'url',
-			[
-				'label'   => esc_html__( 'Enlace', 'zfb-modules' ),
-				'type'    => Controls_Manager::URL,
-				'default' => [ 'url' => '#' ],
-			]
-		);
-
-		$nav_repeater->add_control(
-			'is_megamenu',
-			[
-				'label'        => esc_html__( 'Abrir Mega Menú', 'zfb-modules' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'return_value' => 'yes',
-				'default'      => '',
-			]
-		);
-
-		$this->add_control(
-			'nav_items',
-			[
-				'label'       => esc_html__( 'Elementos del menú', 'zfb-modules' ),
-				'type'        => Controls_Manager::REPEATER,
-				'fields'      => $nav_repeater->get_controls(),
-				'title_field' => '{{{ label }}}',
-				'default'     => [
-					[ 'label' => 'Nosotros', 'url' => [ 'url' => '#' ], 'is_megamenu' => '' ],
-					[ 'label' => 'Unidades de negocio', 'url' => [ 'url' => '#' ], 'is_megamenu' => 'yes' ],
-					[ 'label' => 'Sostenibilidad', 'url' => [ 'url' => '#' ], 'is_megamenu' => '' ],
-					[ 'label' => 'Cultura ZFB', 'url' => [ 'url' => '#' ], 'is_megamenu' => '' ],
-					[ 'label' => 'Blog', 'url' => [ 'url' => '#' ], 'is_megamenu' => '' ],
-				],
-			]
-		);
-
-		$this->end_controls_section();
-
-		/* =====================================================================
-		   4. MEGA MENÚ (UNIDADES DE NEGOCIO)
-		   ===================================================================== */
-		$this->start_controls_section(
-			'section_megamenu',
-			[
-				'label' => esc_html__( 'Mega Menú (Unidades de negocio)', 'zfb-modules' ),
-				'tab'   => Controls_Manager::TAB_CONTENT,
-			]
-		);
-
-		$mega_repeater = new Repeater();
-
-		$mega_repeater->add_control(
-			'unit_title',
-			[
-				'label'   => esc_html__( 'Título de la unidad', 'zfb-modules' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Unidad de negocio', 'zfb-modules' ),
-			]
-		);
-
-		$mega_repeater->add_control(
-			'unit_url',
-			[
-				'label'   => esc_html__( 'Enlace principal', 'zfb-modules' ),
-				'type'    => Controls_Manager::URL,
-				'default' => [ 'url' => '#' ],
-			]
-		);
-
-		$mega_repeater->add_control(
-			'unit_desc',
-			[
-				'label'   => esc_html__( 'Descripción', 'zfb-modules' ),
-				'type'    => Controls_Manager::TEXTAREA,
-				'rows'    => 3,
-				'default' => '',
-			]
-		);
-
-		$mega_repeater->add_control(
-			'unit_sublinks',
-			[
-				'label'       => esc_html__( 'Subenlaces (uno por línea: Texto | URL)', 'zfb-modules' ),
-				'type'        => Controls_Manager::TEXTAREA,
-				'rows'        => 4,
-				'placeholder' => "Bodegas | /bodegas\nOficinas | /oficinas",
-				'default'     => '',
-			]
-		);
-
-		$this->add_control(
-			'megamenu_units',
-			[
-				'label'       => esc_html__( 'Columnas del Mega Menú', 'zfb-modules' ),
-				'type'        => Controls_Manager::REPEATER,
-				'fields'      => $mega_repeater->get_controls(),
-				'title_field' => '{{{ unit_title }}}',
-				'default'     => [
-					[
-						'unit_title'    => 'Consultoría',
-						'unit_url'      => [ 'url' => '#' ],
-						'unit_desc'     => 'Consultoría especializada en legal y compliance, comercio exterior, zona franca, tributario y cambiario e internacionalización, facilitando la competitividad empresarial.',
-						'unit_sublinks' => '',
-					],
-					[
-						'unit_title'    => 'Operación de Zonas Francas',
-						'unit_url'      => [ 'url' => '#' ],
-						'unit_desc'     => 'Administra y opera zonas francas, garantizando cumplimiento normativo y contribuyendo al crecimiento operacional.',
-						'unit_sublinks' => 'PICIZ | #',
-					],
-					[
-						'unit_title'    => 'Gestor Inmobiliario',
-						'unit_url'      => [ 'url' => '#' ],
-						'unit_desc'     => 'Soluciones inmobiliarias industriales, logísticas y tecnológicas, adaptadas a las necesidades de expansión, inversión y operación del negocio.',
-						'unit_sublinks' => "Bodegas | #\nOficinas | #\nInfraestructura digital y Data centers | #\nBuild to suit | #\nMantenimiento | #",
-					],
-					[
-						'unit_title'    => 'Gerencia de Proyectos y Construcción',
-						'unit_url'      => [ 'url' => '#' ],
-						'unit_desc'     => 'Gestión integral de proyectos desde su planeación y estructuración hasta su construcción y entrega, bajo estándares de calidad, eficiencia y sostenibilidad.',
-						'unit_sublinks' => '',
-					],
-				],
-			]
-		);
-
-		$this->end_controls_section();
 	}
 
 	/**
-	 * Parsea líneas "Texto | URL" a un arreglo limpio.
+	 * Construye el árbol de 3 niveles a partir de un menú de WordPress.
 	 *
-	 * @return array<int, array{label: string, url: string}>
+	 * @param int $menu_id
+	 * @return array<int, array<string, mixed>>
 	 */
-	private function parse_sublinks( string $raw ): array {
-		$lines  = preg_split( '/\r\n|\r|\n/', trim( $raw ) );
-		$result = [];
-
-		if ( ! is_array( $lines ) ) {
-			return $result;
+	private function build_menu_tree( int $menu_id ): array {
+		if ( $menu_id <= 0 ) {
+			return [];
 		}
 
-		foreach ( $lines as $line ) {
-			$line = trim( $line );
-			if ( '' === $line ) {
-				continue;
-			}
+		$items = wp_get_nav_menu_items( $menu_id );
+		if ( ! is_array( $items ) || empty( $items ) ) {
+			return [];
+		}
 
-			$parts = explode( '|', $line, 2 );
-			$label = trim( $parts[0] );
-			$url   = isset( $parts[1] ) ? trim( $parts[1] ) : '#';
+		$by_parent = [];
+		foreach ( $items as $item ) {
+			$parent_id                 = (int) $item->menu_item_parent;
+			$by_parent[ $parent_id ][] = $item;
+		}
 
-			if ( '' !== $label ) {
-				$result[] = [
-					'label' => $label,
-					'url'   => '' !== $url ? $url : '#',
+		$tree = [];
+		foreach ( $by_parent[0] ?? [] as $l1 ) {
+			$l1_id       = (int) $l1->ID;
+			$l2_children = [];
+
+			foreach ( $by_parent[ $l1_id ] ?? [] as $l2 ) {
+				$l2_id       = (int) $l2->ID;
+				$l3_children = [];
+
+				foreach ( $by_parent[ $l2_id ] ?? [] as $l3 ) {
+					$l3_children[] = [
+						'id'     => (int) $l3->ID,
+						'title'  => (string) $l3->title,
+						'url'    => (string) $l3->url,
+						'target' => (string) $l3->target,
+					];
+				}
+
+				$l2_children[] = [
+					'id'          => $l2_id,
+					'title'       => (string) $l2->title,
+					'url'         => (string) $l2->url,
+					'target'      => (string) $l2->target,
+					'description' => trim( (string) $l2->description ),
+					'children'    => $l3_children,
 				];
 			}
+
+			$tree[] = [
+				'id'       => $l1_id,
+				'title'    => (string) $l1->title,
+				'url'      => (string) $l1->url,
+				'target'   => (string) $l1->target,
+				'children' => $l2_children,
+			];
 		}
 
-		return $result;
+		return $tree;
 	}
 
 	protected function render(): void {
@@ -383,18 +307,10 @@ final class Navigation_Widget extends Widget_Base {
 		$show_topbar = 'yes' === ( $settings['show_topbar'] ?? 'yes' );
 		$logo_url    = ! empty( $settings['logo']['url'] ) ? (string) $settings['logo']['url'] : ZFB_MODULES_URL . 'assets/img/logo-zfb.svg';
 		$home_href   = ! empty( $settings['logo_url']['url'] ) ? (string) $settings['logo_url']['url'] : home_url( '/' );
-		$nav_items   = is_array( $settings['nav_items'] ?? null ) ? $settings['nav_items'] : [];
-		$mega_units  = is_array( $settings['megamenu_units'] ?? null ) ? $settings['megamenu_units'] : [];
 		$cta_label   = (string) ( $settings['cta_label'] ?? 'Contacto' );
 		$cta_href    = ! empty( $settings['cta_url']['url'] ) ? (string) $settings['cta_url']['url'] : '#';
-		$mega_title  = 'Unidades de negocio';
-
-		foreach ( $nav_items as $item ) {
-			if ( 'yes' === ( $item['is_megamenu'] ?? '' ) && ! empty( $item['label'] ) ) {
-				$mega_title = (string) $item['label'];
-				break;
-			}
-		}
+		$menu_id     = (int) ( $settings['wp_menu'] ?? 0 );
+		$menu_tree   = $this->build_menu_tree( $menu_id );
 		?>
 		<header class="zfb-module zfb-nav <?php echo $is_sticky ? 'is-sticky' : ''; ?>" id="<?php echo esc_attr( $widget_id ); ?>" data-zfb-nav>
 			<?php if ( $show_topbar ) : ?>
@@ -426,33 +342,39 @@ final class Navigation_Widget extends Widget_Base {
 					</a>
 
 					<nav class="zfb-nav-desktop" aria-label="<?php esc_attr_e( 'Navegación principal', 'zfb-modules' ); ?>">
-						<ul class="zfb-nav-list">
-							<?php foreach ( $nav_items as $item ) : ?>
-								<?php
-								$label   = (string) ( $item['label'] ?? '' );
-								$href    = ! empty( $item['url']['url'] ) ? (string) $item['url']['url'] : '#';
-								$is_mega = 'yes' === ( $item['is_megamenu'] ?? '' );
-								?>
-								<li class="zfb-nav-item <?php echo $is_mega ? 'has-megamenu' : ''; ?>">
-									<?php if ( $is_mega ) : ?>
-										<button
-											type="button"
-											class="zfb-nav-link zfb-nav-mega-trigger"
-											aria-expanded="false"
-											aria-controls="<?php echo esc_attr( $widget_id . '-mega' ); ?>"
-											data-zfb-mega-trigger
-										>
-											<span><?php echo esc_html( $label ); ?></span>
-											<svg class="zfb-nav-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-												<path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-											</svg>
-										</button>
-									<?php else : ?>
-										<a class="zfb-nav-link" href="<?php echo esc_url( $href ); ?>"><?php echo esc_html( $label ); ?></a>
-									<?php endif; ?>
-								</li>
-							<?php endforeach; ?>
-						</ul>
+						<?php if ( ! empty( $menu_tree ) ) : ?>
+							<ul class="zfb-nav-list">
+								<?php foreach ( $menu_tree as $item ) : ?>
+									<?php $has_mega = ! empty( $item['children'] ); ?>
+									<li class="zfb-nav-item <?php echo $has_mega ? 'has-megamenu' : ''; ?>">
+										<?php if ( $has_mega ) : ?>
+											<button
+												type="button"
+												class="zfb-nav-link zfb-nav-mega-trigger"
+												aria-expanded="false"
+												aria-controls="<?php echo esc_attr( $widget_id . '-mega-' . $item['id'] ); ?>"
+												data-zfb-mega-trigger
+											>
+												<span><?php echo esc_html( $item['title'] ); ?></span>
+												<svg class="zfb-nav-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+													<path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+												</svg>
+											</button>
+										<?php else : ?>
+											<a
+												class="zfb-nav-link"
+												href="<?php echo esc_url( $item['url'] ); ?>"
+												<?php echo '_blank' === $item['target'] ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>
+											>
+												<?php echo esc_html( $item['title'] ); ?>
+											</a>
+										<?php endif; ?>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						<?php elseif ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) : ?>
+							<span class="zfb-nav-empty-hint"><?php esc_html_e( 'Selecciona un menú de WordPress en la configuración del widget.', 'zfb-modules' ); ?></span>
+						<?php endif; ?>
 					</nav>
 
 					<div class="zfb-nav-actions">
@@ -477,31 +399,37 @@ final class Navigation_Widget extends Widget_Base {
 					</div>
 				</div>
 
-				<!-- Mega Menú Desktop -->
-				<?php if ( ! empty( $mega_units ) ) : ?>
-					<div class="zfb-nav-mega" id="<?php echo esc_attr( $widget_id . '-mega' ); ?>" hidden data-zfb-mega-panel>
+				<!-- Mega Menús Desktop (generados por cada ítem Nivel 1 con hijos) -->
+				<?php foreach ( $menu_tree as $item ) : ?>
+					<?php if ( empty( $item['children'] ) ) : ?>
+						<?php continue; ?>
+					<?php endif; ?>
+					<div class="zfb-nav-mega" id="<?php echo esc_attr( $widget_id . '-mega-' . $item['id'] ); ?>" hidden data-zfb-mega-panel>
 						<div class="zfb-nav-inner">
 							<div class="zfb-nav-mega-card">
 								<div class="zfb-nav-mega-grid">
-									<?php foreach ( $mega_units as $unit ) : ?>
-										<?php
-										$u_title    = (string) ( $unit['unit_title'] ?? '' );
-										$u_href     = ! empty( $unit['unit_url']['url'] ) ? (string) $unit['unit_url']['url'] : '#';
-										$u_desc     = (string) ( $unit['unit_desc'] ?? '' );
-										$u_sublinks = $this->parse_sublinks( (string) ( $unit['unit_sublinks'] ?? '' ) );
-										?>
+									<?php foreach ( $item['children'] as $col ) : ?>
 										<div class="zfb-nav-mega-col">
-											<a class="zfb-nav-mega-title" href="<?php echo esc_url( $u_href ); ?>">
-												<?php echo esc_html( $u_title ); ?>
+											<a
+												class="zfb-nav-mega-title"
+												href="<?php echo esc_url( $col['url'] ); ?>"
+												<?php echo '_blank' === $col['target'] ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>
+											>
+												<?php echo esc_html( $col['title'] ); ?>
 											</a>
-											<?php if ( '' !== $u_desc ) : ?>
-												<p class="zfb-nav-mega-desc"><?php echo esc_html( $u_desc ); ?></p>
+											<?php if ( '' !== $col['description'] ) : ?>
+												<p class="zfb-nav-mega-desc"><?php echo esc_html( $col['description'] ); ?></p>
 											<?php endif; ?>
-											<?php if ( ! empty( $u_sublinks ) ) : ?>
+											<?php if ( ! empty( $col['children'] ) ) : ?>
 												<ul class="zfb-nav-mega-sublist">
-													<?php foreach ( $u_sublinks as $sub ) : ?>
+													<?php foreach ( $col['children'] as $sub ) : ?>
 														<li>
-															<a href="<?php echo esc_url( $sub['url'] ); ?>"><?php echo esc_html( $sub['label'] ); ?></a>
+															<a
+																href="<?php echo esc_url( $sub['url'] ); ?>"
+																<?php echo '_blank' === $sub['target'] ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>
+															>
+																<?php echo esc_html( $sub['title'] ); ?>
+															</a>
 														</li>
 													<?php endforeach; ?>
 												</ul>
@@ -512,31 +440,28 @@ final class Navigation_Widget extends Widget_Base {
 							</div>
 						</div>
 					</div>
-				<?php endif; ?>
+				<?php endforeach; ?>
 			</div>
 
-			<!-- Drawer Móvil / Tablet Multinivel (Drill-down 3 niveles) -->
+			<!-- Drawer Móvil / Tablet Multinivel (3 niveles automáticos desde WordPress Menús) -->
 			<div class="zfb-nav-drawer" id="<?php echo esc_attr( $widget_id . '-drawer' ); ?>" hidden data-zfb-drawer>
 				<div class="zfb-nav-drawer-body">
 					<!-- Nivel 1 -->
 					<div class="zfb-nav-panel is-active" data-zfb-panel="root">
 						<ul class="zfb-nav-mobile-list">
-							<?php foreach ( $nav_items as $item ) : ?>
-								<?php
-								$label   = (string) ( $item['label'] ?? '' );
-								$href    = ! empty( $item['url']['url'] ) ? (string) $item['url']['url'] : '#';
-								$is_mega = 'yes' === ( $item['is_megamenu'] ?? '' );
-								?>
+							<?php foreach ( $menu_tree as $item ) : ?>
 								<li>
-									<?php if ( $is_mega && ! empty( $mega_units ) ) : ?>
-										<button type="button" class="zfb-nav-mobile-link" data-zfb-goto="units">
-											<span><?php echo esc_html( $label ); ?></span>
+									<?php if ( ! empty( $item['children'] ) ) : ?>
+										<button type="button" class="zfb-nav-mobile-link" data-zfb-goto="<?php echo esc_attr( 'l2-' . $item['id'] ); ?>">
+											<span><?php echo esc_html( $item['title'] ); ?></span>
 											<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 												<path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
 									<?php else : ?>
-										<a class="zfb-nav-mobile-link" href="<?php echo esc_url( $href ); ?>"><?php echo esc_html( $label ); ?></a>
+										<a class="zfb-nav-mobile-link" href="<?php echo esc_url( $item['url'] ); ?>">
+											<?php echo esc_html( $item['title'] ); ?>
+										</a>
 									<?php endif; ?>
 								</li>
 							<?php endforeach; ?>
@@ -554,9 +479,12 @@ final class Navigation_Widget extends Widget_Base {
 						<?php endif; ?>
 					</div>
 
-					<!-- Nivel 2: Unidades de negocio -->
-					<?php if ( ! empty( $mega_units ) ) : ?>
-						<div class="zfb-nav-panel" data-zfb-panel="units" hidden>
+					<!-- Nivel 2 y Nivel 3 -->
+					<?php foreach ( $menu_tree as $item ) : ?>
+						<?php if ( empty( $item['children'] ) ) : ?>
+							<?php continue; ?>
+						<?php endif; ?>
+						<div class="zfb-nav-panel" data-zfb-panel="<?php echo esc_attr( 'l2-' . $item['id'] ); ?>" hidden>
 							<button type="button" class="zfb-nav-back" data-zfb-goto="root">
 								<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 									<path d="M10 4L6 8L10 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
@@ -564,35 +492,29 @@ final class Navigation_Widget extends Widget_Base {
 								<span><?php esc_html_e( 'Volver', 'zfb-modules' ); ?></span>
 							</button>
 
-							<h2 class="zfb-nav-mobile-heading"><?php echo esc_html( $mega_title ); ?></h2>
+							<h2 class="zfb-nav-mobile-heading"><?php echo esc_html( $item['title'] ); ?></h2>
 
 							<div class="zfb-nav-mobile-units">
-								<?php foreach ( $mega_units as $index => $unit ) : ?>
-									<?php
-									$u_title    = (string) ( $unit['unit_title'] ?? '' );
-									$u_href     = ! empty( $unit['unit_url']['url'] ) ? (string) $unit['unit_url']['url'] : '#';
-									$u_desc     = (string) ( $unit['unit_desc'] ?? '' );
-									$u_sublinks = $this->parse_sublinks( (string) ( $unit['unit_sublinks'] ?? '' ) );
-									?>
-									<?php if ( ! empty( $u_sublinks ) ) : ?>
-										<button type="button" class="zfb-nav-mobile-unit-item" data-zfb-goto="<?php echo esc_attr( 'unit-' . $index ); ?>">
+								<?php foreach ( $item['children'] as $col ) : ?>
+									<?php if ( ! empty( $col['children'] ) ) : ?>
+										<button type="button" class="zfb-nav-mobile-unit-item" data-zfb-goto="<?php echo esc_attr( 'l3-' . $col['id'] ); ?>">
 											<div class="zfb-nav-mobile-unit-head">
-												<strong><?php echo esc_html( $u_title ); ?></strong>
+												<strong><?php echo esc_html( $col['title'] ); ?></strong>
 												<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 													<path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 												</svg>
 											</div>
-											<?php if ( '' !== $u_desc ) : ?>
-												<p><?php echo esc_html( $u_desc ); ?></p>
+											<?php if ( '' !== $col['description'] ) : ?>
+												<p><?php echo esc_html( $col['description'] ); ?></p>
 											<?php endif; ?>
 										</button>
 									<?php else : ?>
-										<a class="zfb-nav-mobile-unit-item" href="<?php echo esc_url( $u_href ); ?>">
+										<a class="zfb-nav-mobile-unit-item" href="<?php echo esc_url( $col['url'] ); ?>">
 											<div class="zfb-nav-mobile-unit-head">
-												<strong><?php echo esc_html( $u_title ); ?></strong>
+												<strong><?php echo esc_html( $col['title'] ); ?></strong>
 											</div>
-											<?php if ( '' !== $u_desc ) : ?>
-												<p><?php echo esc_html( $u_desc ); ?></p>
+											<?php if ( '' !== $col['description'] ) : ?>
+												<p><?php echo esc_html( $col['description'] ); ?></p>
 											<?php endif; ?>
 										</a>
 									<?php endif; ?>
@@ -600,44 +522,37 @@ final class Navigation_Widget extends Widget_Base {
 							</div>
 						</div>
 
-						<!-- Nivel 3: Subpáginas de cada unidad con hijos -->
-						<?php foreach ( $mega_units as $index => $unit ) : ?>
-							<?php
-							$u_sublinks = $this->parse_sublinks( (string) ( $unit['unit_sublinks'] ?? '' ) );
-							if ( empty( $u_sublinks ) ) {
-								continue;
-							}
-							$u_title = (string) ( $unit['unit_title'] ?? '' );
-							$u_href  = ! empty( $unit['unit_url']['url'] ) ? (string) $unit['unit_url']['url'] : '#';
-							$u_desc  = (string) ( $unit['unit_desc'] ?? '' );
-							?>
-							<div class="zfb-nav-panel" data-zfb-panel="<?php echo esc_attr( 'unit-' . $index ); ?>" hidden>
-								<button type="button" class="zfb-nav-back" data-zfb-goto="units">
+						<?php foreach ( $item['children'] as $col ) : ?>
+							<?php if ( empty( $col['children'] ) ) : ?>
+								<?php continue; ?>
+							<?php endif; ?>
+							<div class="zfb-nav-panel" data-zfb-panel="<?php echo esc_attr( 'l3-' . $col['id'] ); ?>" hidden>
+								<button type="button" class="zfb-nav-back" data-zfb-goto="<?php echo esc_attr( 'l2-' . $item['id'] ); ?>">
 									<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 										<path d="M10 4L6 8L10 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 									</svg>
 									<span><?php esc_html_e( 'Volver', 'zfb-modules' ); ?></span>
 								</button>
 
-								<h2 class="zfb-nav-mobile-heading"><?php echo esc_html( $u_title ); ?></h2>
-								<?php if ( '' !== $u_desc ) : ?>
-									<p class="zfb-nav-mobile-unit-desc"><?php echo esc_html( $u_desc ); ?></p>
+								<h2 class="zfb-nav-mobile-heading"><?php echo esc_html( $col['title'] ); ?></h2>
+								<?php if ( '' !== $col['description'] ) : ?>
+									<p class="zfb-nav-mobile-unit-desc"><?php echo esc_html( $col['description'] ); ?></p>
 								<?php endif; ?>
 
-								<a class="zfb-nav-mobile-more" href="<?php echo esc_url( $u_href ); ?>">
+								<a class="zfb-nav-mobile-more" href="<?php echo esc_url( $col['url'] ); ?>">
 									<?php esc_html_e( 'Conozca más', 'zfb-modules' ); ?>
 								</a>
 
 								<ul class="zfb-nav-mobile-sublist">
-									<?php foreach ( $u_sublinks as $sub ) : ?>
+									<?php foreach ( $col['children'] as $sub ) : ?>
 										<li>
-											<a href="<?php echo esc_url( $sub['url'] ); ?>"><?php echo esc_html( $sub['label'] ); ?></a>
+											<a href="<?php echo esc_url( $sub['url'] ); ?>"><?php echo esc_html( $sub['title'] ); ?></a>
 										</li>
 									<?php endforeach; ?>
 								</ul>
 							</div>
 						<?php endforeach; ?>
-					<?php endif; ?>
+					<?php endforeach; ?>
 				</div>
 			</div>
 		</header>
