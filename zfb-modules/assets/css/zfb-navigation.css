@@ -470,7 +470,7 @@
 		transform: rotate(180deg);
 	}
 
-	.zfb-nav-cta {
+	.zfb-nav .zfb-nav-cta {
 		display: inline-flex;
 	}
 
