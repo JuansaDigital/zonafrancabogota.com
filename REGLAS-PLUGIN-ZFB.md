@@ -31,9 +31,10 @@ Documento de referencia técnica y de diseño para el desarrollo de módulos per
 4. **Carga condicional de recursos:**
    - Registrar estilos/scripts con `wp_register_style` / `wp_register_script` y declararlos en cada widget con `get_style_depends()` y `get_script_depends()`.
    - Solo se cargan los assets de los módulos presentes en la página actual.
-5. **Seguridad y estándares WordPress:**
+5. **Seguridad, código limpio y anti-slop:**
    - Escapar toda salida (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`).
    - Sin dependencias externas innecesarias (HTML semántico, CSS moderno y JS vanilla).
+   - **Regla anti-slop:** Mantener el código y los textos de la interfaz limpios y directos. Evitar guiones largos (`—`), guiones decorativos (`-`) y viñetas o adornos genéricos en títulos, etiquetas y copys.
 
 ---
 
