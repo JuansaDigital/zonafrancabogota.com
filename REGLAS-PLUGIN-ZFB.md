@@ -35,6 +35,8 @@ Documento de referencia técnica y de diseño para el desarrollo de módulos per
    - Escapar toda salida (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`).
    - Sin dependencias externas innecesarias (HTML semántico, CSS moderno y JS vanilla).
    - **Regla anti-slop:** Mantener el código y los textos de la interfaz limpios y directos. Evitar guiones largos (`—`), guiones decorativos (`-`) y viñetas o adornos genéricos en títulos, etiquetas y copys.
+6. **Regla de flujo de trabajo (Confirmación previa):**
+   - Antes de editar código, crear un widget, modificar Elementor o desplegar cambios al servidor, explicar primero brevemente qué se va a hacer y esperar confirmación del usuario.
 
 ---
 
