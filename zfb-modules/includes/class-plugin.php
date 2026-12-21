@@ -118,6 +118,9 @@ final class Plugin
 
 	public function register_styles(): void
 	{
+		$tokens_path = ZFB_MODULES_PATH . 'assets/css/zfb-tokens.css';
+		$tokens_ver  = file_exists($tokens_path) ? (string) filemtime($tokens_path) : ZFB_MODULES_VERSION;
+
 		wp_register_style(
 			'zfb-font-montserrat',
 			'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap',
@@ -129,21 +132,40 @@ final class Plugin
 			'zfb-tokens',
 			ZFB_MODULES_URL . 'assets/css/zfb-tokens.css',
 			['zfb-font-montserrat'],
-			ZFB_MODULES_VERSION
+			$tokens_ver
+		);
+
+		$nav_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-navigation.css';
+		$nav_css_ver  = file_exists($nav_css_path) ? (string) filemtime($nav_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-navigation',
+			ZFB_MODULES_URL . 'assets/css/zfb-navigation.css',
+			['zfb-tokens'],
+			$nav_css_ver
 		);
 	}
 
 	public function register_scripts(): void
 	{
-		// Scripts condicionales por widget se registran aquí.
+		$nav_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-navigation.js';
+		$nav_js_ver  = file_exists($nav_js_path) ? (string) filemtime($nav_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-navigation',
+			ZFB_MODULES_URL . 'assets/js/zfb-navigation.js',
+			[],
+			$nav_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
 	{
-		// Los widgets se cargan y registran aquí a medida que se construyen.
-		// Ejemplo:
-		// require_once ZFB_MODULES_PATH . 'widgets/class-zfb-cta-widget.php';
-		// $widgets_manager->register( new \ZFB_Modules\Widgets\CTA_Widget() );
+		if (Admin_Panel::is_module_enabled('navigation')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-navigation-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\Navigation_Widget());
+		}
 	}
 
 	public function admin_notice_missing_elementor(): void

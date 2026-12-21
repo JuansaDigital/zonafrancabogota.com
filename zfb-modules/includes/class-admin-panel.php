@@ -30,7 +30,14 @@ final class Admin_Panel {
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function get_modules_catalog(): array {
-		return [];
+		return [
+			'navigation' => [
+				'title'       => __( 'ZFB Navegación', 'zfb-modules' ),
+				'category'    => __( 'Estructura', 'zfb-modules' ),
+				'description' => __( 'Barra superior, navbar con logo, mega menú de 4 columnas para Unidades de negocio y cajón móvil multinivel.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
+		];
 	}
 
 	/**
