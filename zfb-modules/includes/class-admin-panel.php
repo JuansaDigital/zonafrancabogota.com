@@ -25,43 +25,12 @@ final class Admin_Panel {
 	}
 
 	/**
-	 * Catálogo de módulos definidos en la Biblioteca de Componentes.
+	 * Catálogo de módulos implementados. Se registra cada módulo al construirlo.
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function get_modules_catalog(): array {
-		return [
-			'hero' => [
-				'title'       => __( 'Hero', 'zfb-modules' ),
-				'category'    => __( 'Encabezados', 'zfb-modules' ),
-				'description' => __( 'Sección principal con altura adaptable en vh/dvh, tipografía fluida y soporte por unidad de negocio.', 'zfb-modules' ),
-				'status'      => 'planned',
-			],
-			'cta' => [
-				'title'       => __( 'CTA General y Unidades', 'zfb-modules' ),
-				'category'    => __( 'Conversión', 'zfb-modules' ),
-				'description' => __( 'Bloque de llamado a la acción con paleta Verde ZF y variantes para las 5 unidades de negocio.', 'zfb-modules' ),
-				'status'      => 'planned',
-			],
-			'stats' => [
-				'title'       => __( 'Módulo de Estadísticas', 'zfb-modules' ),
-				'category'    => __( 'Datos', 'zfb-modules' ),
-				'description' => __( 'Cuadrícula bento de cifras clave para la vista general y unidades de negocio.', 'zfb-modules' ),
-				'status'      => 'planned',
-			],
-			'cards' => [
-				'title'       => __( 'Tarjetas de Contenido', 'zfb-modules' ),
-				'category'    => __( 'Contenido', 'zfb-modules' ),
-				'description' => __( 'Tarjetas generales, artículos de blog, equipo, testimoniales y ecosistema con proporción fija.', 'zfb-modules' ),
-				'status'      => 'planned',
-			],
-			'navigation' => [
-				'title'       => __( 'Navegación y Footer', 'zfb-modules' ),
-				'category'    => __( 'Estructura', 'zfb-modules' ),
-				'description' => __( 'Barra superior, mega menú de unidades de negocio, cajón móvil multinivel y pie de página.', 'zfb-modules' ),
-				'status'      => 'planned',
-			],
-		];
+		return [];
 	}
 
 	/**
@@ -232,39 +201,45 @@ final class Admin_Panel {
 						<p><?php esc_html_e( 'Activa o desactiva cada módulo. Los módulos desactivados no cargan estilos ni scripts en el sitio.', 'zfb-modules' ); ?></p>
 					</div>
 
-					<div class="zfb-admin-grid">
-						<?php foreach ( $catalog as $slug => $module ) : ?>
-							<?php
-							$checked  = in_array( $slug, $active_modules, true );
-							$is_ready = 'ready' === $module['status'];
-							?>
-							<label class="zfb-admin-module-card <?php echo $checked ? 'is-active' : ''; ?>">
-								<div>
-									<div class="zfb-admin-module-top">
-										<span class="zfb-admin-pill"><?php echo esc_html( $module['category'] ); ?></span>
-										<span class="zfb-admin-status <?php echo $is_ready ? 'is-ready' : 'is-planned'; ?>">
-											<?php echo $is_ready ? esc_html__( 'Disponible', 'zfb-modules' ) : esc_html__( 'Próximamente', 'zfb-modules' ); ?>
+					<?php if ( empty( $catalog ) ) : ?>
+						<div class="zfb-admin-empty">
+							<p><?php esc_html_e( 'Aún no hay módulos construidos. Cada widget aparecerá aquí automáticamente al ser desarrollado.', 'zfb-modules' ); ?></p>
+						</div>
+					<?php else : ?>
+						<div class="zfb-admin-grid">
+							<?php foreach ( $catalog as $slug => $module ) : ?>
+								<?php
+								$checked  = in_array( $slug, $active_modules, true );
+								$is_ready = 'ready' === $module['status'];
+								?>
+								<label class="zfb-admin-module-card <?php echo $checked ? 'is-active' : ''; ?>">
+									<div>
+										<div class="zfb-admin-module-top">
+											<span class="zfb-admin-pill"><?php echo esc_html( $module['category'] ); ?></span>
+											<span class="zfb-admin-status <?php echo $is_ready ? 'is-ready' : 'is-planned'; ?>">
+												<?php echo $is_ready ? esc_html__( 'Disponible', 'zfb-modules' ) : esc_html__( 'Próximamente', 'zfb-modules' ); ?>
+											</span>
+										</div>
+										<h3><?php echo esc_html( $module['title'] ); ?></h3>
+										<p><?php echo esc_html( $module['description'] ); ?></p>
+									</div>
+
+									<div class="zfb-admin-module-footer">
+										<span class="zfb-admin-toggle-label"><?php echo $checked ? esc_html__( 'Activo', 'zfb-modules' ) : esc_html__( 'Inactivo', 'zfb-modules' ); ?></span>
+										<span class="zfb-switch">
+											<input
+												type="checkbox"
+												name="<?php echo esc_attr( self::OPTION_NAME ); ?>[active_modules][]"
+												value="<?php echo esc_attr( $slug ); ?>"
+												<?php checked( $checked ); ?>
+											/>
+											<span class="zfb-switch-track" aria-hidden="true"></span>
 										</span>
 									</div>
-									<h3><?php echo esc_html( $module['title'] ); ?></h3>
-									<p><?php echo esc_html( $module['description'] ); ?></p>
-								</div>
-
-								<div class="zfb-admin-module-footer">
-									<span class="zfb-admin-toggle-label"><?php echo $checked ? esc_html__( 'Activo', 'zfb-modules' ) : esc_html__( 'Inactivo', 'zfb-modules' ); ?></span>
-									<span class="zfb-switch">
-										<input
-											type="checkbox"
-											name="<?php echo esc_attr( self::OPTION_NAME ); ?>[active_modules][]"
-											value="<?php echo esc_attr( $slug ); ?>"
-											<?php checked( $checked ); ?>
-										/>
-										<span class="zfb-switch-track" aria-hidden="true"></span>
-									</span>
-								</div>
-							</label>
-						<?php endforeach; ?>
-					</div>
+								</label>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
 				</section>
 
 				<section class="zfb-admin-section">

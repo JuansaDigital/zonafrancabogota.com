@@ -173,6 +173,20 @@
 }
 
 /* Grid de módulos */
+.zfb-admin-empty {
+	background: #FAFAFB;
+	border: 1px dashed #D8D9DA;
+	border-radius: 12px;
+	padding: 28px 20px;
+	text-align: center;
+}
+
+.zfb-admin-empty p {
+	margin: 0;
+	font-size: 13.5px;
+	color: #67686A;
+}
+
 .zfb-admin-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
