@@ -313,12 +313,12 @@
    ============================================================================= */
 @media (min-width: 1920px) {
 	.zfb-cta-card {
-		min-height: clamp(28rem, 26vw, 42rem);
+		min-height: clamp(32rem, 30vw, 48rem);
 		padding: clamp(4.5rem, 4.2vw, 7rem) clamp(4.25rem, 4.5vw, 7.5rem);
 	}
 
 	.zfb-cta-content {
-		max-width: clamp(44rem, 44vw, 68rem);
+		max-width: clamp(60rem, 60vw, 86rem);
 	}
 
 	.zfb-cta a.zfb-cta-btn {

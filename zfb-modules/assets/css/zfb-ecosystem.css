@@ -561,13 +561,14 @@
    ============================================================================= */
 @media (min-width: 1920px) {
 	.zfb-eco-stage {
-		height: var(--zfb-eco-height, clamp(36rem, 36vw, 52rem));
+		height: var(--zfb-eco-height, clamp(42rem, 40vw, 60rem));
 		gap: clamp(1rem, 1vw, 1.5rem);
 	}
 
 	.zfb-eco-card {
-		width: clamp(5.25rem, 5vw, 7rem);
-		flex: 0 0 clamp(5.25rem, 5vw, 7rem);
+		width: clamp(5.75rem, 5.2vw, 7.5rem);
+		flex: 0 0 clamp(5.75rem, 5.2vw, 7.5rem);
+		border-radius: clamp(2.875rem, 2.6vw, 3.75rem);
 	}
 
 	.zfb-eco-card.is-active {
@@ -575,12 +576,44 @@
 		flex: 1 1 0%;
 	}
 
+	.zfb-eco-pill-title {
+		font-size: clamp(1.25rem, 1.15vw, 1.75rem);
+	}
+
+	.zfb-eco-pill-plus {
+		width: clamp(3rem, 2.8vw, 4.25rem);
+		height: clamp(3rem, 2.8vw, 4.25rem);
+	}
+
+	.zfb-eco-stat {
+		padding: clamp(0.75rem, 0.7vw, 1.125rem) clamp(1.25rem, 1.2vw, 1.75rem);
+		min-width: clamp(11rem, 10.5vw, 16rem);
+	}
+
+	.zfb-eco-stat-value {
+		font-size: clamp(1.625rem, 1.5vw, 2.35rem);
+	}
+
+	.zfb-eco-stat-label {
+		font-size: clamp(0.875rem, 0.8vw, 1.25rem);
+	}
+
 	.zfb-eco-panel {
-		max-width: clamp(26rem, 26vw, 38rem);
+		max-width: clamp(30rem, 28vw, 42rem);
+		padding: clamp(2.25rem, 2.1vw, 3.25rem);
 	}
 
 	.zfb-eco-panel-title {
-		font-size: clamp(1.75rem, 1.65vw, 2.5rem);
+		font-size: clamp(2rem, 1.85vw, 2.85rem);
+	}
+
+	.zfb-eco-panel-desc {
+		font-size: clamp(1.0625rem, 0.95vw, 1.45rem);
+	}
+
+	.zfb-eco a.zfb-eco-btn {
+		font-size: clamp(1rem, 0.92vw, 1.45rem);
+		padding: 0.45em 0.55em 0.45em 1.5em;
 	}
 }
 

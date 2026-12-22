@@ -184,3 +184,7 @@ zfb-modules/
 
 ## Estándar Global de Velocidad de Animaciones
 - **Valor por defecto obligatorio:** todas las animaciones y transiciones configurables del plugin (*text-roll* de botones, cápsulas de entrada/scroll, transiciones de acordeones/tarjetas y menús móviles) deben establecerse en **`700ms`** por defecto, manteniendo siempre su control editable en Elementor.
+
+## Estándar Widescreen (`≥ 1920px`) para Todos los Módulos
+- En `@media (min-width: 1920px)`, **ningún elemento interno clave** (alturas de bloque, tarjetas, descripciones, cifras/etiquetas estadísticas, títulos verticales, íconos y botones) debe quedarse con tamaño fijo de desktop (`1440px`).
+- Todo módulo nuevo debe escalar proporcionalmente en `clamp(rem, vw, rem)` tomando como referencia la proporción visual del **Hero** y sus botones (`font-size: clamp(1rem, 0.92vw, 1.45rem)`).
