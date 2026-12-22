@@ -716,18 +716,9 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 		$break_mode   = (string) ( $settings['accent_new_line'] ?? 'auto' );
 		$break_accent = 'auto' === $break_mode ? ( 'yes' === $preset['break_accent'] ) : ( 'yes' === $break_mode );
 
-		$bg_type     = (string) ( $settings['bg_type'] ?? 'image' );
-		$default_s1  = Plugin::get_default_media( 'hero-compact-consultoria.webp' );
-		$preset_img  = Plugin::get_default_media( (string) $preset['media_file'] );
-		$custom_img  = $settings['bg_image'] ?? [];
-		$custom_url  = is_array( $custom_img ) ? (string) ( $custom_img['url'] ?? '' ) : '';
-
-		// Si el usuario no cambió la imagen por defecto de style-1, usar la imagen propia del estilo elegido.
-		if ( '' === $custom_url || ( 'style-1' !== $style && $custom_url === (string) ( $default_s1['url'] ?? '' ) ) ) {
-			$bg_img_url = (string) ( $preset_img['url'] ?? '' );
-		} else {
-			$bg_img_url = $custom_url;
-		}
+		$bg_type    = (string) ( $settings['bg_type'] ?? 'image' );
+		$custom_img = $settings['bg_image'] ?? [];
+		$bg_img_url = is_array( $custom_img ) ? (string) ( $custom_img['url'] ?? '' ) : '';
 
 		$show_cta       = 'yes' === ( $settings['show_cta'] ?? '' );
 		$cta_text       = (string) ( $settings['cta_text'] ?? 'Conoce más' );
