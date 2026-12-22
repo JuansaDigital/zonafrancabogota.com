@@ -165,6 +165,18 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'title_suffix',
+			[
+				'label'       => esc_html__( 'Título — Parte final (blanco, opcional)', 'zfb-modules' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'dynamic'     => [ 'active' => true ],
+				'rows'        => 2,
+				'default'     => '',
+				'description' => esc_html__( 'Útil cuando el color destacado va en medio de la frase (ej: blanco + color + blanco).', 'zfb-modules' ),
+			]
+		);
+
+		$this->add_control(
 			'accent_new_line',
 			[
 				'label'   => esc_html__( 'Salto de línea antes de la parte destacada', 'zfb-modules' ),
@@ -707,6 +719,7 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 		$eyebrow      = (string) ( $settings['eyebrow'] ?? '' );
 		$title_main   = (string) ( $settings['title_main'] ?? '' );
 		$title_accent = (string) ( $settings['title_accent'] ?? '' );
+		$title_suffix = (string) ( $settings['title_suffix'] ?? '' );
 		$description  = (string) ( $settings['description'] ?? '' );
 
 		$title_tag = in_array( (string) ( $settings['title_tag'] ?? 'h1' ), [ 'h1', 'h2', 'h3' ], true )
@@ -779,7 +792,7 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 						</div>
 					<?php endif; ?>
 
-					<?php if ( '' !== trim( $title_main ) || '' !== trim( $title_accent ) ) : ?>
+					<?php if ( '' !== trim( $title_main ) || '' !== trim( $title_accent ) || '' !== trim( $title_suffix ) ) : ?>
 						<<?php echo esc_html( $title_tag ); ?> class="zfb-hc-title">
 							<?php if ( '' !== trim( $title_main ) ) : ?>
 								<span class="zfb-hc-title-main"><?php echo nl2br( esc_html( $title_main ) ); ?></span>
@@ -789,6 +802,12 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 									<?php echo ' '; ?>
 								<?php endif; ?>
 								<span class="zfb-hc-title-accent<?php echo $break_accent ? ' zfb-hc-title-break' : ''; ?>"><?php echo nl2br( esc_html( $title_accent ) ); ?></span>
+							<?php endif; ?>
+							<?php if ( '' !== trim( $title_suffix ) ) : ?>
+								<?php if ( '' !== trim( $title_main ) || '' !== trim( $title_accent ) ) : ?>
+									<?php echo ' '; ?>
+								<?php endif; ?>
+								<span class="zfb-hc-title-main"><?php echo nl2br( esc_html( $title_suffix ) ); ?></span>
 							<?php endif; ?>
 						</<?php echo esc_html( $title_tag ); ?>>
 					<?php endif; ?>
