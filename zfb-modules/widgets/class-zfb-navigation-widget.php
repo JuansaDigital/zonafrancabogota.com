@@ -729,6 +729,54 @@ final class Navigation_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'mobile_drawer_duration',
+			[
+				'label'      => esc_html__( 'Velocidad de animación móvil (ms)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'ms' ],
+				'range'      => [
+					'ms' => [ 'min' => 150, 'max' => 800, 'step' => 20 ],
+				],
+				'default'    => [ 'unit' => 'ms', 'size' => 320 ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav' => '--zfb-drawer-duration: {{SIZE}}ms;',
+				],
+			]
+		);
+
+		$this->add_control(
+			'mobile_cta_icon_box_size',
+			[
+				'label'      => esc_html__( 'Tamaño círculo icono Contacto', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem' ],
+				'range'      => [
+					'px'  => [ 'min' => 24, 'max' => 56 ],
+					'rem' => [ 'min' => 1.5, 'max' => 3.5, 'step' => 0.125 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-mobile-cta-icon' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'mobile_cta_icon_svg_size',
+			[
+				'label'      => esc_html__( 'Tamaño flecha icono Contacto', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem' ],
+				'range'      => [
+					'px'  => [ 'min' => 10, 'max' => 28 ],
+					'rem' => [ 'min' => 0.625, 'max' => 1.75, 'step' => 0.0625 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-mobile-cta-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
 		$this->end_controls_section();
 	}
 
