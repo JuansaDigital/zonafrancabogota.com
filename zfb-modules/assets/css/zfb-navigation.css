@@ -123,6 +123,8 @@
 }
 
 .zfb-nav .zfb-nav-cta {
+	position: relative;
+	overflow: hidden;
 	display: none;
 	align-items: center;
 	justify-content: center;
@@ -428,6 +430,8 @@
 
 	.zfb-nav .zfb-nav-link,
 	.zfb-nav button.zfb-nav-mega-trigger {
+		position: relative;
+		overflow: hidden;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
@@ -457,13 +461,13 @@
 		outline: none;
 	}
 
-	/* Animación vertical text-roll dentro de la píldora */
+	/* Animación vertical text-roll recortada al borde de la píldora */
 	.zfb-nav .zfb-nav-roll {
 		position: relative;
 		display: inline-block;
 		height: 1.3em;
 		line-height: 1.3em;
-		overflow: hidden;
+		overflow: visible;
 		vertical-align: middle;
 	}
 
@@ -479,7 +483,7 @@
 		content: attr(data-text);
 		position: absolute;
 		left: 0;
-		top: 100%;
+		top: 165%;
 		width: 100%;
 		height: 1.3em;
 		line-height: 1.3em;
@@ -495,6 +499,7 @@
 	}
 
 	.zfb-nav .zfb-nav-cta .zfb-nav-roll::after {
+		top: 190%;
 		color: var(--zfb-cta-hover-color, var(--zfb-white));
 	}
 
@@ -502,7 +507,7 @@
 	.zfb-nav .zfb-nav-cta:focus-visible .zfb-nav-roll-inner,
 	.zfb-nav .zfb-nav-cta:hover .zfb-nav-roll::after,
 	.zfb-nav .zfb-nav-cta:focus-visible .zfb-nav-roll::after {
-		transform: translateY(-100%);
+		transform: translateY(-190%);
 	}
 
 	.zfb-nav.is-no-roll .zfb-nav-roll::after {
@@ -529,7 +534,7 @@
 	.zfb-nav button.zfb-nav-mega-trigger:hover .zfb-nav-roll::after,
 	.zfb-nav button.zfb-nav-mega-trigger:focus-visible .zfb-nav-roll::after,
 	.zfb-nav button.zfb-nav-mega-trigger[aria-expanded="true"] .zfb-nav-roll::after {
-		transform: translateY(-100%);
+		transform: translateY(-165%);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
