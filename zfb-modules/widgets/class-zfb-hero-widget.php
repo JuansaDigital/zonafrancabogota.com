@@ -71,6 +71,7 @@ final class Hero_Widget extends Widget_Base {
 					'style-1' => esc_html__( 'Estilo 1: Principal', 'zfb-modules' ),
 					'style-2' => esc_html__( 'Estilo 2: Nosotros', 'zfb-modules' ),
 					'style-3' => esc_html__( 'Estilo 3: Cultura ZFB (con sello)', 'zfb-modules' ),
+					'style-4' => esc_html__( 'Estilo 4: Sostenibilidad', 'zfb-modules' ),
 				],
 			]
 		);
@@ -642,11 +643,12 @@ final class Hero_Widget extends Widget_Base {
 
 	protected function render(): void {
 		$settings           = $this->get_settings_for_display();
-		$hero_style         = in_array( (string) ( $settings['hero_style'] ?? 'style-1' ), [ 'style-1', 'style-2', 'style-3' ], true ) ? (string) $settings['hero_style'] : 'style-1';
+		$hero_style         = in_array( (string) ( $settings['hero_style'] ?? 'style-1' ), [ 'style-1', 'style-2', 'style-3', 'style-4' ], true ) ? (string) $settings['hero_style'] : 'style-1';
 		$default_images     = [
 			'style-1' => ZFB_MODULES_URL . 'assets/img/hero-zfb.webp',
 			'style-2' => ZFB_MODULES_URL . 'assets/img/hero-nosotros.webp',
 			'style-3' => ZFB_MODULES_URL . 'assets/img/hero-cultura.webp',
+			'style-4' => ZFB_MODULES_URL . 'assets/img/hero-sostenibilidad.webp',
 		];
 		$bg_url             = ! empty( $settings['bg_image']['url'] ) ? (string) $settings['bg_image']['url'] : $default_images[ $hero_style ];
 		$bg_alt             = (string) ( $settings['bg_image_alt'] ?? 'Grupo Zona Franca de Bogotá' );
