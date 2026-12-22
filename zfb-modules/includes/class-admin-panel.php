@@ -55,6 +55,12 @@ final class Admin_Panel {
 				'description' => __( 'Banner de llamado a la acción tematizable por unidad de negocio, con cápsulas animadas al hacer scroll y botón text-roll.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'ecosystem' => [
+				'title'       => __( 'ZFB Ecosistema', 'zfb-modules' ),
+				'category'    => __( 'Unidades de negocio', 'zfb-modules' ),
+				'description' => __( 'Acordeón interactivo de 5 unidades de negocio con temporizador configurable, barra de progreso, estadísticas y degradados por unidad.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 

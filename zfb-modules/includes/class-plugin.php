@@ -146,6 +146,16 @@ final class Plugin
 			['zfb-tokens'],
 			$hero_css_ver
 		);
+
+		$eco_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-ecosystem.css';
+		$eco_css_ver  = file_exists($eco_css_path) ? (string) filemtime($eco_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-ecosystem',
+			ZFB_MODULES_URL . 'assets/css/zfb-ecosystem.css',
+			['zfb-tokens'],
+			$eco_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -193,6 +203,17 @@ final class Plugin
 			$hero_js_ver,
 			true
 		);
+
+		$eco_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-ecosystem.js';
+		$eco_js_ver  = file_exists($eco_js_path) ? (string) filemtime($eco_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-ecosystem',
+			ZFB_MODULES_URL . 'assets/js/zfb-ecosystem.js',
+			[],
+			$eco_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -215,6 +236,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('cta')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-cta-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\CTA_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('ecosystem')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-ecosystem-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Ecosystem_Widget());
 		}
 	}
 
