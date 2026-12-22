@@ -138,9 +138,10 @@
 	z-index: 2;
 	width: 100%;
 	padding: 1.75rem 1.5rem;
-	background: linear-gradient(180deg, rgba(24, 30, 38, 0.45) 0%, rgba(16, 22, 30, 0.72) 100%);
-	-webkit-backdrop-filter: blur(14px);
-	backdrop-filter: blur(14px);
+	background: linear-gradient(180deg, rgba(110, 118, 128, 0.34) 0%, rgba(48, 54, 62, 0.56) 100%);
+	border-top: 1px solid rgba(255, 255, 255, 0.28);
+	-webkit-backdrop-filter: blur(18px) saturate(135%);
+	backdrop-filter: blur(18px) saturate(135%);
 	color: var(--zfb-white);
 }
 
