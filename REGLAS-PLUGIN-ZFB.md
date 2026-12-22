@@ -173,9 +173,9 @@ zfb-modules/
    - Trabajar al `100%` del ancho sin efecto caja (usando `--zfb-margin-x` / `--zfb-margin-x-wide`).
    - Incluir en **Estilo** de cada widget un selector de **Margen lateral** (`Default UI Kit`, `Wide`, `Hasta el borde / 0`) más un control deslizante responsive (**Margen horizontal manual**) para ajustar hasta el borde cuando se desee.
    - En `@media (min-width: 1920px)`, escalar textos, logos, botones, íconos y paddings proporcionalmente con `clamp(mín_rem, vw, máx_rem)` para monitores 2K/4K.
-4. **Micro-interacciones pulidas (CSS puro + JS vanilla):**
+4. **Micro-interacciones pulidas y Estándar Universal de Botones (CSS puro + JS vanilla):**
    - Curva estándar `cubic-bezier(0.22, 1, 0.36, 1)` y soporte a `@media (prefers-reduced-motion: reduce)`.
-   - En botones/enlaces con animación *text-roll*, el `overflow: hidden` va en la píldora completa para que el texto recorra el padding superior e inferior sin cortes prematuros.
+   - **Todo botón creado en cualquier widget** debe incluir la animación vertical *text-roll* recortada al borde completo de la píldora (`overflow: hidden` en el botón, no pegado al texto), junto con sus controles completos en **Estilo**: **Tipografía**, **Colores Normal y Hover** (texto y fondo), **Padding (responsive)**, **Radio de borde**, **Velocidad de animación (ms)** y, si lleva ícono, **tamaño del círculo y de la flecha**.
 5. **Despliegue y caché sin fricción:**
    - Usar `filemtime()` en `wp_register_style` y `wp_register_script` para cache-busting automático.
    - En cada cambio: validar sintaxis con `php -l`, limpiar caché (`wp elementor flush-css` + `wp cache flush`) y sincronizar con GitHub (`JuansaDigital/zonafrancabogota.com`).
