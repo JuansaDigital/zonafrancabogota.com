@@ -296,6 +296,19 @@ final class Hero_Widget extends Widget_Base {
 		);
 
 		$this->add_responsive_control(
+			'section_padding',
+			[
+				'label'              => esc_html__( 'Espaciado exterior (arriba / abajo)', 'zfb-modules' ),
+				'type'               => Controls_Manager::DIMENSIONS,
+				'allowed_dimensions' => [ 'top', 'bottom' ],
+				'size_units'         => [ 'rem', 'px' ],
+				'selectors'          => [
+					'{{WRAPPER}} .zfb-hero' => 'padding-top: {{TOP}}{{UNIT}}; padding-bottom: {{BOTTOM}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
 			'bg_position',
 			[
 				'label'     => esc_html__( 'Enfoque de la imagen de fondo', 'zfb-modules' ),
@@ -309,7 +322,7 @@ final class Hero_Widget extends Widget_Base {
 					'right center'  => esc_html__( 'Derecha', 'zfb-modules' ),
 				],
 				'selectors' => [
-					'{{WRAPPER}} .zfb-hero-bg' => 'object-position: {{VALUE}};',
+					'{{WRAPPER}} .zfb-hero-card > img.zfb-hero-bg' => 'object-position: {{VALUE}};',
 				],
 			]
 		);

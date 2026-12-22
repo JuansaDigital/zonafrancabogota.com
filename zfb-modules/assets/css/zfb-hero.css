@@ -6,7 +6,7 @@
 
 .zfb-hero {
 	width: 100%;
-	padding-block: 0.75rem 1.25rem;
+	padding-block: 1.25rem 1.75rem;
 }
 
 .zfb-hero-wrap {
@@ -28,11 +28,12 @@
 	background-color: var(--zfb-navy-900);
 }
 
-.zfb-hero-bg {
+.zfb-hero-card > img.zfb-hero-bg {
 	position: absolute;
 	inset: 0;
 	width: 100%;
 	height: 100%;
+	max-width: none;
 	object-fit: cover;
 	object-position: center;
 	z-index: 0;
