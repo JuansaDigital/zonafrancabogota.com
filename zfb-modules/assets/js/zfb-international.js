@@ -7,8 +7,9 @@
 
 	const PIN_SVG =
 		'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-		'<path d="M12 21C12 21 18 15.6 18 10.5C18 7.18629 15.3137 4.5 12 4.5C8.68629 4.5 6 7.18629 6 10.5C6 15.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
-		'<circle cx="12" cy="10.5" r="2.2" stroke="currentColor" stroke-width="1.8"/>' +
+		'<path d="M12 17.5C12 17.5 17 13.1 17 9.25C17 6.35 14.76 4 12 4C9.24 4 7 6.35 7 9.25C7 13.1 12 17.5 12 17.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+		'<circle cx="12" cy="9.25" r="1.9" fill="currentColor"/>' +
+		'<line x1="7.5" y1="20.25" x2="16.5" y2="20.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
 		'</svg>';
 
 	function initInternational(root) {
