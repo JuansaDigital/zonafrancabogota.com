@@ -181,3 +181,6 @@ zfb-modules/
 5. **Despliegue y caché sin fricción:**
    - Usar `filemtime()` en `wp_register_style` y `wp_register_script` para cache-busting automático.
    - En cada cambio: validar sintaxis con `php -l`, limpiar caché (`wp elementor flush-css` + `wp cache flush`) y sincronizar con GitHub (`JuansaDigital/zonafrancabogota.com`).
+
+## Estándar Global de Velocidad de Animaciones
+- **Valor por defecto obligatorio:** todas las animaciones y transiciones configurables del plugin (*text-roll* de botones, cápsulas de entrada/scroll, transiciones de acordeones/tarjetas y menús móviles) deben establecerse en **`700ms`** por defecto, manteniendo siempre su control editable en Elementor.

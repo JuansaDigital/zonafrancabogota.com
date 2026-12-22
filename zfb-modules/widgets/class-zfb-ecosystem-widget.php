@@ -378,7 +378,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 				'range'      => [
 					'ms' => [ 'min' => 250, 'max' => 1500, 'step' => 50 ],
 				],
-				'default'    => [ 'unit' => 'ms', 'size' => 600 ],
+				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
 				'selectors'  => [
 					'{{WRAPPER}} .zfb-eco-stage' => '--zfb-eco-transition: {{SIZE}}ms;',
 				],
@@ -803,7 +803,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 				'range'      => [
 					'ms' => [ 'min' => 100, 'max' => 800, 'step' => 25 ],
 				],
-				'default'    => [ 'unit' => 'ms', 'size' => 300 ],
+				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
 				'condition'  => [ 'enable_btn_roll' => 'yes' ],
 				'selectors'  => [
 					'{{WRAPPER}} .zfb-eco a.zfb-eco-btn' => '--zfb-btn-roll-duration: {{SIZE}}ms;',

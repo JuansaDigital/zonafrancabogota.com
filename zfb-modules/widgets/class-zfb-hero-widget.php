@@ -351,7 +351,7 @@ final class Hero_Widget extends Widget_Base {
 				'range'      => [
 					'ms' => [ 'min' => 300, 'max' => 1600, 'step' => 50 ],
 				],
-				'default'    => [ 'unit' => 'ms', 'size' => 900 ],
+				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
 				'condition'  => [ 'show_shapes' => 'yes' ],
 				'selectors'  => [
 					'{{WRAPPER}} .zfb-hero-card' => '--zfb-hero-shapes-duration: {{SIZE}}ms;',
@@ -630,7 +630,7 @@ final class Hero_Widget extends Widget_Base {
 				'range'      => [
 					'ms' => [ 'min' => 100, 'max' => 800, 'step' => 25 ],
 				],
-				'default'    => [ 'unit' => 'ms', 'size' => 300 ],
+				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
 				'condition'  => [ 'enable_btn_roll' => 'yes' ],
 				'selectors'  => [
 					'{{WRAPPER}} .zfb-hero a.zfb-hero-btn' => '--zfb-btn-roll-duration: {{SIZE}}ms;',
