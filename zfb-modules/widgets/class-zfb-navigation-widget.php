@@ -347,6 +347,46 @@ final class Navigation_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'content_margin_mode',
+			[
+				'label'     => esc_html__( 'Margen lateral del contenido', 'zfb-modules' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'default',
+				'options'   => [
+					'default' => esc_html__( 'Default UI Kit', 'zfb-modules' ),
+					'wide'    => esc_html__( 'Wide (más pegado al borde)', 'zfb-modules' ),
+					'flush'   => esc_html__( 'Hasta el borde (0)', 'zfb-modules' ),
+				],
+				'selectors_dictionary' => [
+					'default' => 'var(--zfb-margin-x)',
+					'wide'    => 'var(--zfb-margin-x-wide)',
+					'flush'   => '0px',
+				],
+				'selectors' => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-inner' => 'padding-inline: {{VALUE}};',
+				],
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_responsive_control(
+			'content_margin_custom',
+			[
+				'label'      => esc_html__( 'Margen horizontal manual (opcional)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px', 'vw' ],
+				'range'      => [
+					'rem' => [ 'min' => 0, 'max' => 10, 'step' => 0.25 ],
+					'px'  => [ 'min' => 0, 'max' => 160 ],
+					'vw'  => [ 'min' => 0, 'max' => 12, 'step' => 0.5 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-inner' => 'padding-inline: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
 		$this->end_controls_section();
 
 		/* =====================================================================

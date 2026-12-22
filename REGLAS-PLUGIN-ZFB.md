@@ -169,8 +169,9 @@ zfb-modules/
 2. **Controles completos (`Contenido` + `Estilo`) para Desktop y Móvil:**
    - Todo control de color, tipografía o espaciado en **Estilo** debe cubrir tanto la variante Desktop como la variante Móvil/Tablet.
    - Incluir controles de **velocidad de animación (ms)**, **espaciados móviles** y **tamaño de íconos** siempre que el módulo tenga micro-interacciones.
-3. **Full-Width + Escalado Proporcional en Widescreen (`≥ 1920px`):**
+3. **Full-Width + Escalado Proporcional en Widescreen (`≥ 1920px`) y Control de Borde:**
    - Trabajar al `100%` del ancho sin efecto caja (usando `--zfb-margin-x` / `--zfb-margin-x-wide`).
+   - Incluir en **Estilo** de cada widget un selector de **Margen lateral** (`Default UI Kit`, `Wide`, `Hasta el borde / 0`) más un control deslizante responsive (**Margen horizontal manual**) para ajustar hasta el borde cuando se desee.
    - En `@media (min-width: 1920px)`, escalar textos, logos, botones, íconos y paddings proporcionalmente con `clamp(mín_rem, vw, máx_rem)` para monitores 2K/4K.
 4. **Micro-interacciones pulidas (CSS puro + JS vanilla):**
    - Curva estándar `cubic-bezier(0.22, 1, 0.36, 1)` y soporte a `@media (prefers-reduced-motion: reduce)`.
