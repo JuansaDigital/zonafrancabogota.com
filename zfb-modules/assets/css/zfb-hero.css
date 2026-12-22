@@ -371,3 +371,184 @@
 		display: none;
 	}
 }
+
+/* =============================================================================
+   6. VARIANTES: ESTILO 2 (NOSOTROS) Y ESTILO 3 (CULTURA ZFB)
+   ============================================================================= */
+.zfb-hero-shape-4 {
+	display: none;
+}
+
+.zfb-hero-card.is-title-inline .zfb-hero-title-main,
+.zfb-hero-card.is-title-inline .zfb-hero-title-accent {
+	display: inline;
+}
+
+.zfb-hero-card.zfb-hero--style-2,
+.zfb-hero-card.zfb-hero--style-3 {
+	justify-content: flex-end;
+}
+
+.zfb-hero-card.zfb-hero--style-2 .zfb-hero-content,
+.zfb-hero-card.zfb-hero--style-3 .zfb-hero-content {
+	flex: 0 1 auto;
+	justify-content: flex-end;
+	gap: 1.5rem;
+}
+
+.zfb-hero-badge {
+	display: inline-flex;
+	align-items: center;
+	margin-bottom: 0.25rem;
+}
+
+.zfb-hero-badge img {
+	display: block;
+	width: 7.5rem;
+	height: auto;
+}
+
+/* Cápsulas Estilo 2 (Nosotros) en Móvil */
+.zfb-hero--style-2 .zfb-hero-shape-1 {
+	display: block;
+	top: 42%;
+	left: -18%;
+	width: 60%;
+	height: 22%;
+	background: linear-gradient(90deg, rgba(0, 105, 55, 0.36) 0%, rgba(0, 105, 55, 0.04) 100%);
+	transform: translate3d(-40%, 0, 0);
+}
+
+.zfb-hero--style-2 .zfb-hero-shape-2 {
+	bottom: -6%;
+	left: auto;
+	right: -12%;
+	width: 64%;
+	height: 24%;
+	background: linear-gradient(90deg, rgba(245, 217, 63, 0.42) 0%, rgba(245, 217, 63, 0.06) 100%);
+	transform: rotate(-45deg) translate3d(45%, 0, 0);
+}
+
+.zfb-hero--style-2.is-visible .zfb-hero-shape-1 {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+/* Cápsulas Estilo 3 (Cultura ZFB) en Móvil */
+.zfb-hero--style-3 .zfb-hero-shape-2 {
+	bottom: -8%;
+	left: auto;
+	right: -12%;
+	width: 66%;
+	height: 26%;
+	background: linear-gradient(90deg, rgba(245, 217, 63, 0.36) 0%, rgba(245, 217, 63, 0.04) 100%);
+	transform: rotate(-45deg) translate3d(45%, 0, 0);
+}
+
+@media (min-width: 768px) {
+	.zfb-hero-badge img {
+		width: 9.5rem;
+	}
+
+	/* Estilo 2 (Nosotros) Desktop: 4 cápsulas */
+	.zfb-hero--style-2 .zfb-hero-shape-1 {
+		top: 6%;
+		left: -6%;
+		width: 22%;
+		height: 30%;
+		background: linear-gradient(135deg, rgba(0, 105, 55, 0.38) 0%, rgba(0, 105, 55, 0.04) 100%);
+		transform: rotate(45deg) translate3d(-45%, -25%, 0);
+	}
+
+	.zfb-hero--style-2 .zfb-hero-shape-2 {
+		top: -12%;
+		bottom: auto;
+		left: 20%;
+		right: auto;
+		width: 24%;
+		height: 24%;
+		background: linear-gradient(90deg, rgba(245, 217, 63, 0.44) 0%, rgba(245, 217, 63, 0.06) 100%);
+		transform: rotate(-45deg) translate3d(0, -55%, 0);
+	}
+
+	.zfb-hero--style-2 .zfb-hero-shape-3 {
+		display: block;
+		top: 34%;
+		bottom: auto;
+		right: -4%;
+		width: 32%;
+		height: 22%;
+		background: linear-gradient(90deg, rgba(0, 105, 55, 0.36) 0%, rgba(0, 105, 55, 0.04) 100%);
+		transform: translate3d(45%, 0, 0);
+	}
+
+	.zfb-hero--style-2 .zfb-hero-shape-4 {
+		display: block;
+		bottom: -10%;
+		right: -4%;
+		width: 30%;
+		height: 24%;
+		background: linear-gradient(90deg, rgba(245, 217, 63, 0.48) 0%, rgba(245, 217, 63, 0.06) 100%);
+		transform: rotate(-45deg) translate3d(55%, 0, 0);
+		transition-delay: 220ms;
+	}
+
+	.zfb-hero--style-2.is-visible .zfb-hero-shape-1 {
+		opacity: 1;
+		transform: rotate(45deg) translate3d(0, 0, 0);
+	}
+
+	.zfb-hero--style-2.is-visible .zfb-hero-shape-4 {
+		opacity: 1;
+		transform: rotate(-45deg) translate3d(0, 0, 0);
+	}
+
+	/* Estilo 3 (Cultura ZFB) Desktop: 3 cápsulas a la derecha */
+	.zfb-hero--style-3 .zfb-hero-shape-1 {
+		display: none;
+	}
+
+	.zfb-hero--style-3 .zfb-hero-shape-2 {
+		top: -12%;
+		bottom: auto;
+		left: auto;
+		right: 4%;
+		width: 26%;
+		height: 24%;
+		background: linear-gradient(90deg, rgba(245, 217, 63, 0.44) 0%, rgba(245, 217, 63, 0.05) 100%);
+		transform: rotate(-45deg) translate3d(55%, 0, 0);
+	}
+
+	.zfb-hero--style-3 .zfb-hero-shape-3 {
+		display: block;
+		top: 34%;
+		bottom: auto;
+		right: -4%;
+		width: 32%;
+		height: 22%;
+		background: linear-gradient(90deg, rgba(0, 105, 55, 0.36) 0%, rgba(0, 105, 55, 0.04) 100%);
+		transform: translate3d(45%, 0, 0);
+	}
+
+	.zfb-hero--style-3 .zfb-hero-shape-4 {
+		display: block;
+		bottom: -12%;
+		right: -2%;
+		width: 32%;
+		height: 24%;
+		background: linear-gradient(90deg, rgba(0, 105, 55, 0.52) 0%, rgba(0, 105, 55, 0.06) 100%);
+		transform: rotate(-45deg) translate3d(55%, 0, 0);
+		transition-delay: 200ms;
+	}
+
+	.zfb-hero--style-3.is-visible .zfb-hero-shape-4 {
+		opacity: 1;
+		transform: rotate(-45deg) translate3d(0, 0, 0);
+	}
+}
+
+@media (min-width: 1920px) {
+	.zfb-hero-badge img {
+		width: clamp(9.5rem, 8.5vw, 14rem);
+	}
+}

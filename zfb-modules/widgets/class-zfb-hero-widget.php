@@ -62,11 +62,35 @@ final class Hero_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'hero_style',
+			[
+				'label'   => esc_html__( 'Estilo del Hero', 'zfb-modules' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'style-1',
+				'options' => [
+					'style-1' => esc_html__( 'Estilo 1: Principal', 'zfb-modules' ),
+					'style-2' => esc_html__( 'Estilo 2: Nosotros', 'zfb-modules' ),
+					'style-3' => esc_html__( 'Estilo 3: Cultura ZFB (con sello)', 'zfb-modules' ),
+				],
+			]
+		);
+
+		$this->add_control(
 			'bg_image',
 			[
-				'label'   => esc_html__( 'Imagen de fondo (usa foto aérea ZFB por defecto)', 'zfb-modules' ),
+				'label'   => esc_html__( 'Imagen de fondo (opcional, usa imagen por defecto del estilo)', 'zfb-modules' ),
 				'type'    => Controls_Manager::MEDIA,
 				'default' => [ 'url' => '' ],
+			]
+		);
+
+		$this->add_control(
+			'badge_logo',
+			[
+				'label'     => esc_html__( 'Sello / Logo sobre el título (opcional, usa Historias que inspiran)', 'zfb-modules' ),
+				'type'      => Controls_Manager::MEDIA,
+				'default'   => [ 'url' => '' ],
+				'condition' => [ 'hero_style' => 'style-3' ],
 			]
 		);
 
@@ -113,6 +137,16 @@ final class Hero_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'title_inline',
+			[
+				'label'        => esc_html__( 'Título destacado en la misma línea (inline)', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+			]
+		);
+
+		$this->add_control(
 			'description',
 			[
 				'label'   => esc_html__( 'Descripción', 'zfb-modules' ),
@@ -123,21 +157,33 @@ final class Hero_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'show_button',
+			[
+				'label'        => esc_html__( 'Mostrar botón', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'separator'    => 'before',
+			]
+		);
+
+		$this->add_control(
 			'btn_label',
 			[
 				'label'     => esc_html__( 'Texto del botón', 'zfb-modules' ),
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Conozca Grupo ZFB', 'zfb-modules' ),
-				'separator' => 'before',
+				'condition' => [ 'show_button' => 'yes' ],
 			]
 		);
 
 		$this->add_control(
 			'btn_url',
 			[
-				'label'   => esc_html__( 'Enlace del botón', 'zfb-modules' ),
-				'type'    => Controls_Manager::URL,
-				'default' => [ 'url' => '#nosotros' ],
+				'label'     => esc_html__( 'Enlace del botón', 'zfb-modules' ),
+				'type'      => Controls_Manager::URL,
+				'default'   => [ 'url' => '#nosotros' ],
+				'condition' => [ 'show_button' => 'yes' ],
 			]
 		);
 
@@ -280,10 +326,24 @@ final class Hero_Widget extends Widget_Base {
 			]
 		);
 
-		$this->end_controls_section();
+		$this->add_responsive_control(
+			'badge_logo_size',
+			[
+				'label'      => esc_html__( 'Tamaño del sello / logo (Estilo 3)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 4, 'max' => 16, 'step' => 0.25 ],
+					'px'  => [ 'min' => 64, 'max' => 256 ],
+				],
+				'condition'  => [ 'hero_style' => 'style-3' ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-hero-badge img' => 'width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
 
-		/* =====================================================================
-		   ESTILO 2: TIPOGRAFÍA Y COLORES
+		$this->end_controls_section();
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_typography',
@@ -514,12 +574,21 @@ final class Hero_Widget extends Widget_Base {
 
 	protected function render(): void {
 		$settings           = $this->get_settings_for_display();
-		$bg_url             = ! empty( $settings['bg_image']['url'] ) ? (string) $settings['bg_image']['url'] : ZFB_MODULES_URL . 'assets/img/hero-zfb.webp';
-		$bg_alt             = (string) ( $settings['bg_image_alt'] ?? 'Vista aérea de Zona Franca de Bogotá' );
+		$hero_style         = in_array( (string) ( $settings['hero_style'] ?? 'style-1' ), [ 'style-1', 'style-2', 'style-3' ], true ) ? (string) $settings['hero_style'] : 'style-1';
+		$default_images     = [
+			'style-1' => ZFB_MODULES_URL . 'assets/img/hero-zfb.webp',
+			'style-2' => ZFB_MODULES_URL . 'assets/img/hero-nosotros.webp',
+			'style-3' => ZFB_MODULES_URL . 'assets/img/hero-cultura.webp',
+		];
+		$bg_url             = ! empty( $settings['bg_image']['url'] ) ? (string) $settings['bg_image']['url'] : $default_images[ $hero_style ];
+		$bg_alt             = (string) ( $settings['bg_image_alt'] ?? 'Grupo Zona Franca de Bogotá' );
+		$badge_url          = ! empty( $settings['badge_logo']['url'] ) ? (string) $settings['badge_logo']['url'] : ZFB_MODULES_URL . 'assets/img/logo-cultura.png';
 		$title_1            = (string) ( $settings['title_line_1'] ?? '' );
 		$title_2            = (string) ( $settings['title_line_2'] ?? '' );
+		$title_inline       = 'yes' === ( $settings['title_inline'] ?? '' );
 		$title_tag          = in_array( (string) ( $settings['title_tag'] ?? 'h1' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['title_tag'] : 'h1';
 		$description        = (string) ( $settings['description'] ?? '' );
+		$show_button        = 'yes' === ( $settings['show_button'] ?? 'yes' );
 		$btn_label          = (string) ( $settings['btn_label'] ?? '' );
 		$btn_url            = ! empty( $settings['btn_url']['url'] ) ? (string) $settings['btn_url']['url'] : '#';
 		$btn_target         = ! empty( $settings['btn_url']['is_external'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
@@ -528,7 +597,7 @@ final class Hero_Widget extends Widget_Base {
 		$enable_roll_mobile = 'yes' === ( $settings['enable_btn_roll_mobile'] ?? '' );
 		$is_editor          = \Elementor\Plugin::$instance->editor->is_edit_mode();
 
-		$card_classes = 'zfb-hero-card';
+		$card_classes = 'zfb-hero-card zfb-hero--' . $hero_style;
 		if ( $is_editor ) {
 			$card_classes .= ' is-visible';
 		}
@@ -537,6 +606,9 @@ final class Hero_Widget extends Widget_Base {
 		}
 		if ( ! $enable_roll_mobile ) {
 			$card_classes .= ' is-no-roll-mobile';
+		}
+		if ( $title_inline ) {
+			$card_classes .= ' is-title-inline';
 		}
 		?>
 		<section class="zfb-module zfb-hero">
@@ -556,15 +628,22 @@ final class Hero_Widget extends Widget_Base {
 							<span class="zfb-hero-shape zfb-hero-shape-1"></span>
 							<span class="zfb-hero-shape zfb-hero-shape-2"></span>
 							<span class="zfb-hero-shape zfb-hero-shape-3"></span>
+							<span class="zfb-hero-shape zfb-hero-shape-4"></span>
 						</div>
 					<?php endif; ?>
 
 					<div class="zfb-hero-content">
+						<?php if ( 'style-3' === $hero_style ) : ?>
+							<div class="zfb-hero-badge">
+								<img src="<?php echo esc_url( $badge_url ); ?>" alt="<?php esc_attr_e( 'Grupo ZFB Historias que inspiran', 'zfb-modules' ); ?>" width="150" height="150" />
+							</div>
+						<?php endif; ?>
+
 						<div class="zfb-hero-text">
 							<?php if ( '' !== $title_1 || '' !== $title_2 ) : ?>
 								<<?php echo esc_html( $title_tag ); ?> class="zfb-hero-title">
 									<?php if ( '' !== $title_1 ) : ?>
-										<span class="zfb-hero-title-main"><?php echo esc_html( $title_1 ); ?></span>
+										<span class="zfb-hero-title-main"><?php echo esc_html( $title_1 ); ?></span><?php echo $title_inline ? ' ' : ''; ?>
 									<?php endif; ?>
 									<?php if ( '' !== $title_2 ) : ?>
 										<span class="zfb-hero-title-accent"><?php echo esc_html( $title_2 ); ?></span>
@@ -577,7 +656,7 @@ final class Hero_Widget extends Widget_Base {
 							<?php endif; ?>
 						</div>
 
-						<?php if ( '' !== $btn_label ) : ?>
+						<?php if ( $show_button && '' !== $btn_label ) : ?>
 							<a class="zfb-hero-btn" href="<?php echo esc_url( $btn_url ); ?>"<?php echo $btn_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 								<span class="zfb-hero-btn-roll" data-text="<?php echo esc_attr( $btn_label ); ?>">
 									<span class="zfb-hero-btn-roll-inner"><?php echo esc_html( $btn_label ); ?></span>
