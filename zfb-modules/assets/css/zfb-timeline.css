@@ -105,7 +105,8 @@
 }
 
 .zfb-tl-panels {
-	width: 100%;
+	width: calc(100% + 1.75rem);
+	margin-inline: -0.875rem;
 	overflow: hidden;
 }
 
@@ -120,6 +121,8 @@
 	flex: 0 0 100%;
 	width: 100%;
 	min-width: 0;
+	padding-inline: 0.875rem;
+	box-sizing: border-box;
 }
 
 .zfb-tl-era-title {
