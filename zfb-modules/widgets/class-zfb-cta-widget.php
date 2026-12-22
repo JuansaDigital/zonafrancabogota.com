@@ -166,7 +166,7 @@ final class CTA_Widget extends Widget_Base {
 			[
 				'label'                => esc_html__( 'Margen lateral del bloque', 'zfb-modules' ),
 				'type'                 => Controls_Manager::SELECT,
-				'default'              => 'default',
+				'default'              => 'wide',
 				'options'              => [
 					'default' => esc_html__( 'Default UI Kit', 'zfb-modules' ),
 					'wide'    => esc_html__( 'Wide (más pegado al borde)', 'zfb-modules' ),

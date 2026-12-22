@@ -10,7 +10,7 @@
 
 .zfb-cta-wrap {
 	width: 100%;
-	padding-inline: var(--zfb-margin-x);
+	padding-inline: var(--zfb-margin-x-wide);
 }
 
 .zfb-cta-card {
