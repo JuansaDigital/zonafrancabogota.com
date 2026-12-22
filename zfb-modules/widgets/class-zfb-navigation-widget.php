@@ -507,6 +507,7 @@ final class Navigation_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Color de texto (Hover)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta' => '--zfb-cta-hover-color: {{VALUE}};',
 					'{{WRAPPER}} .zfb-nav .zfb-nav-cta:hover' => 'color: {{VALUE}};',
 				],
 			]
@@ -547,6 +548,22 @@ final class Navigation_Widget extends Widget_Base {
 				],
 				'selectors'  => [
 					'{{WRAPPER}} .zfb-nav .zfb-nav-cta' => 'border-radius: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'cta_roll_duration',
+			[
+				'label'      => esc_html__( 'Velocidad de animación (ms)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'ms' ],
+				'range'      => [
+					'ms' => [ 'min' => 100, 'max' => 800, 'step' => 25 ],
+				],
+				'default'    => [ 'unit' => 'ms', 'size' => 300 ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta' => '--zfb-cta-roll-duration: {{SIZE}}ms;',
 				],
 			]
 		);
@@ -852,7 +869,9 @@ final class Navigation_Widget extends Widget_Base {
 					<div class="zfb-nav-actions">
 						<?php if ( '' !== $cta_label ) : ?>
 							<a class="zfb-nav-cta" href="<?php echo esc_url( $cta_href ); ?>">
-								<?php echo esc_html( $cta_label ); ?>
+								<span class="zfb-nav-roll" data-text="<?php echo esc_attr( $cta_label ); ?>">
+									<span class="zfb-nav-roll-inner"><?php echo esc_html( $cta_label ); ?></span>
+								</span>
 							</a>
 						<?php endif; ?>
 
