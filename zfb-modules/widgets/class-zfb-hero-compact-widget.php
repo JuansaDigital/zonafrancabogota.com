@@ -124,10 +124,10 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 		$this->add_control(
 			'eyebrow',
 			[
-				'label'       => esc_html__( 'Eyebrow (dejar vacío para usar el del estilo)', 'zfb-modules' ),
+				'label'       => esc_html__( 'Eyebrow', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
-				'default'     => '',
+				'default'     => 'CONSULTORÍA LEGAL Y EMPRESARIAL',
 				'label_block' => true,
 			]
 		);
@@ -145,23 +145,22 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 		$this->add_control(
 			'title_main',
 			[
-				'label'       => esc_html__( 'Título — Parte principal (blanco)', 'zfb-modules' ),
-				'type'        => Controls_Manager::TEXTAREA,
-				'dynamic'     => [ 'active' => true ],
-				'rows'        => 2,
-				'default'     => '',
-				'description' => esc_html__( 'Si se deja vacío, toma el texto por defecto del estilo elegido.', 'zfb-modules' ),
+				'label'   => esc_html__( 'Título — Parte principal (blanco)', 'zfb-modules' ),
+				'type'    => Controls_Manager::TEXTAREA,
+				'dynamic' => [ 'active' => true ],
+				'rows'    => 2,
+				'default' => 'De las oportunidades',
 			]
 		);
 
 		$this->add_control(
 			'title_accent',
 			[
-				'label'       => esc_html__( 'Título — Parte destacada (color acento)', 'zfb-modules' ),
-				'type'        => Controls_Manager::TEXTAREA,
-				'dynamic'     => [ 'active' => true ],
-				'rows'        => 2,
-				'default'     => '',
+				'label'   => esc_html__( 'Título — Parte destacada (color acento)', 'zfb-modules' ),
+				'type'    => Controls_Manager::TEXTAREA,
+				'dynamic' => [ 'active' => true ],
+				'rows'    => 2,
+				'default' => 'a los resultados',
 			]
 		);
 
@@ -196,12 +195,11 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 		$this->add_control(
 			'description',
 			[
-				'label'       => esc_html__( 'Descripción', 'zfb-modules' ),
-				'type'        => Controls_Manager::TEXTAREA,
-				'dynamic'     => [ 'active' => true ],
-				'rows'        => 4,
-				'default'     => '',
-				'description' => esc_html__( 'Si se deja vacío, toma la descripción por defecto del estilo elegido.', 'zfb-modules' ),
+				'label'   => esc_html__( 'Descripción', 'zfb-modules' ),
+				'type'    => Controls_Manager::TEXTAREA,
+				'dynamic' => [ 'active' => true ],
+				'rows'    => 4,
+				'default' => 'Consultoría multidisciplinaria con valor agregado para temas legales, comercio exterior, estructuración de proyectos, optimización de operaciones y soluciones empresariales ajustadas a cada empresa.',
 			]
 		);
 
@@ -412,6 +410,56 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'content_valign',
+			[
+				'label'     => esc_html__( 'Alineación vertical del contenido', 'zfb-modules' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => [
+					''           => esc_html__( 'Por defecto', 'zfb-modules' ),
+					'flex-start' => esc_html__( 'Arriba', 'zfb-modules' ),
+					'center'     => esc_html__( 'Centro', 'zfb-modules' ),
+					'flex-end'   => esc_html__( 'Abajo', 'zfb-modules' ),
+				],
+				'selectors' => [
+					'{{WRAPPER}} .zfb-hc-card' => 'justify-content: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'content_max_width',
+			[
+				'label'      => esc_html__( 'Ancho máximo del bloque de texto', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px', '%' ],
+				'range'      => [
+					'rem' => [ 'min' => 20, 'max' => 90 ],
+					'px'  => [ 'min' => 300, 'max' => 1400, 'step' => 10 ],
+					'%'   => [ 'min' => 30, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-hc-content' => 'max-width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'content_gap',
+			[
+				'label'      => esc_html__( 'Espacio entre textos (gap)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 0, 'max' => 4, 'step' => 0.1 ],
+					'px'  => [ 'min' => 0, 'max' => 64 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-hc-content' => 'gap: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
 		$this->add_control(
 			'overlay_color',
 			[
@@ -419,6 +467,18 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-hc-overlay' => 'background: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'overlay_opacity',
+			[
+				'label'     => esc_html__( 'Opacidad del overlay', 'zfb-modules' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => [ 'px' => [ 'min' => 0, 'max' => 1, 'step' => 0.05 ] ],
+				'selectors' => [
+					'{{WRAPPER}} .zfb-hc-overlay' => 'opacity: {{SIZE}};',
 				],
 			]
 		);
@@ -644,10 +704,10 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 		$preset = $presets[ $style ];
 
 		$hide_eyebrow = 'yes' === ( $settings['hide_eyebrow'] ?? '' );
-		$eyebrow      = '' !== trim( (string) ( $settings['eyebrow'] ?? '' ) ) ? (string) $settings['eyebrow'] : (string) $preset['eyebrow'];
-		$title_main   = '' !== trim( (string) ( $settings['title_main'] ?? '' ) ) ? (string) $settings['title_main'] : (string) $preset['title_main'];
-		$title_accent = '' !== trim( (string) ( $settings['title_accent'] ?? '' ) ) ? (string) $settings['title_accent'] : (string) $preset['title_accent'];
-		$description  = '' !== trim( (string) ( $settings['description'] ?? '' ) ) ? (string) $settings['description'] : (string) $preset['description'];
+		$eyebrow      = (string) ( $settings['eyebrow'] ?? '' );
+		$title_main   = (string) ( $settings['title_main'] ?? '' );
+		$title_accent = (string) ( $settings['title_accent'] ?? '' );
+		$description  = (string) ( $settings['description'] ?? '' );
 
 		$title_tag = in_array( (string) ( $settings['title_tag'] ?? 'h1' ), [ 'h1', 'h2', 'h3' ], true )
 			? (string) $settings['title_tag']
