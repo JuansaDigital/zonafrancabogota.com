@@ -46,7 +46,7 @@ class Text_Tag extends Tag {
 			[
 				'label'   => esc_html__( 'Campo ZFB', 'zfb-modules' ),
 				'type'    => Controls_Manager::SELECT,
-				'options' => Content_Types::get_all_fields_options( [ 'text', 'textarea', 'wysiwyg', 'number', 'date', 'select', 'checkbox', 'relation' ] ),
+				'options' => Content_Types::get_all_fields_options( [ 'text', 'textarea', 'wysiwyg', 'number', 'date', 'select', 'checkbox', 'relation', 'repeater' ] ),
 				'default' => '',
 			]
 		);
@@ -70,8 +70,22 @@ class Text_Tag extends Tag {
 			return;
 		}
 		$value = get_post_meta( get_the_ID(), sanitize_key( $key ), true );
-		if ( is_numeric( $value ) && 'relation' === Content_Types::get_field_type( $key ) ) {
+		$type  = Content_Types::get_field_type( $key );
+		if ( is_numeric( $value ) && 'relation' === $type ) {
 			echo esc_html( get_the_title( absint( $value ) ) );
+			return;
+		}
+		if ( 'repeater' === $type && is_string( $value ) ) {
+			$items = json_decode( $value, true );
+			if ( is_array( $items ) && ! empty( $items ) ) {
+				echo '<ul class="zfb-repeater-list">';
+				foreach ( $items as $it ) {
+					$lbl = esc_html( (string) ( $it['label'] ?? '' ) );
+					$val = esc_html( (string) ( $it['value'] ?? '' ) );
+					echo '<li>' . ( '' !== $lbl && '' !== $val ? '<strong>' . $lbl . ':</strong> ' . $val : $lbl . $val ) . '</li>';
+				}
+				echo '</ul>';
+			}
 			return;
 		}
 		if ( is_scalar( $value ) ) {

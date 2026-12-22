@@ -16,10 +16,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class Content_Types {
 
-	public const OPTION_CPTS   = 'zfb_modules_cpts';
-	public const OPTION_GROUPS = 'zfb_modules_field_groups';
-	public const MENU_SLUG     = 'zfb-modules-content';
-	public const FLUSH_FLAG    = 'zfb_modules_flush_rewrites';
+	public const OPTION_CPTS    = 'zfb_modules_cpts';
+	public const OPTION_GROUPS  = 'zfb_modules_field_groups';
+	public const OPTION_GLOBALS = 'zfb_modules_global_options';
+	public const MENU_SLUG      = 'zfb-modules-content';
+	public const FLUSH_FLAG     = 'zfb_modules_flush_rewrites';
 
 	public function __construct() {
 		add_action( 'init', [ $this, 'register_dynamic_post_types' ], 5 );
@@ -32,8 +33,31 @@ final class Content_Types {
 			add_action( 'admin_post_zfb_delete_cpt', [ $this, 'handle_delete_cpt' ] );
 			add_action( 'admin_post_zfb_save_field_group', [ $this, 'handle_save_field_group' ] );
 			add_action( 'admin_post_zfb_delete_field_group', [ $this, 'handle_delete_field_group' ] );
+			add_action( 'admin_post_zfb_save_global_options', [ $this, 'handle_save_global_options' ] );
+			add_action( 'admin_post_zfb_export_json', [ $this, 'handle_export_json' ] );
+			add_action( 'admin_post_zfb_import_json', [ $this, 'handle_import_json' ] );
 			add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_assets' ] );
 		}
+	}
+
+	/**
+	 * @return array<string, array<string, string>>
+	 */
+	public static function get_global_options(): array {
+		$opts = get_option( self::OPTION_GLOBALS, [] );
+		return is_array( $opts ) ? $opts : [];
+	}
+
+	/**
+	 * @return array<string, string>
+	 */
+	public static function get_global_options_select(): array {
+		$out = [ '' => __( '— Seleccionar opción global —', 'zfb-modules' ) ];
+		foreach ( self::get_global_options() as $key => $item ) {
+			$label       = (string) ( $item['label'] ?? $key );
+			$out[ $key ] = sprintf( '%s (%s)', $label, $key );
+		}
+		return $out;
 	}
 
 	/**
@@ -365,6 +389,25 @@ final class Content_Types {
 					echo '</select>';
 					break;
 
+				case 'repeater':
+					$rep_items = is_string( $value ) && '' !== $value ? json_decode( $value, true ) : [];
+					if ( ! is_array( $rep_items ) || empty( $rep_items ) ) {
+						$rep_items = [ [ 'label' => '', 'value' => '' ] ];
+					}
+					echo '<div class="zfb-rep-field" data-key="' . esc_attr( $key ) . '" style="display:grid;gap:8px;">';
+					echo '<div class="zfb-rep-rows" style="display:grid;gap:6px;">';
+					foreach ( $rep_items as $ri ) {
+						echo '<div class="zfb-rep-row" style="display:grid;grid-template-columns:1fr 1.5fr auto;gap:6px;">';
+						printf( '<input type="text" name="zfb_meta_rep[%1$s][label][]" value="%2$s" placeholder="Etiqueta" />', esc_attr( $key ), esc_attr( (string) ( $ri['label'] ?? '' ) ) );
+						printf( '<input type="text" name="zfb_meta_rep[%1$s][value][]" value="%2$s" placeholder="Valor" />', esc_attr( $key ), esc_attr( (string) ( $ri['value'] ?? '' ) ) );
+						echo '<button type="button" class="button zfb-rep-del">×</button>';
+						echo '</div>';
+					}
+					echo '</div>';
+					echo '<div><button type="button" class="button zfb-rep-add">+ ' . esc_html__( 'Añadir fila', 'zfb-modules' ) . '</button></div>';
+					echo '</div>';
+					break;
+
 				default:
 					printf(
 						'<input type="text" id="zfb_f_%1$s" name="%2$s" value="%3$s" class="large-text" />',
@@ -413,6 +456,22 @@ final class Content_Types {
 				if ( 'checkbox' === $type ) {
 					$val = ! empty( $posted[ $key ] ) ? '1' : '0';
 					update_post_meta( $post_id, $key, $val );
+					continue;
+				}
+
+				if ( 'repeater' === $type ) {
+					$rep_post = isset( $_POST['zfb_meta_rep'][ $key ] ) && is_array( $_POST['zfb_meta_rep'][ $key ] ) ? wp_unslash( $_POST['zfb_meta_rep'][ $key ] ) : [];
+					$r_labels = is_array( $rep_post['label'] ?? null ) ? $rep_post['label'] : [];
+					$r_values = is_array( $rep_post['value'] ?? null ) ? $rep_post['value'] : [];
+					$out_rep  = [];
+					foreach ( $r_labels as $idx => $rl ) {
+						$cl = sanitize_text_field( (string) $rl );
+						$cv = sanitize_text_field( (string) ( $r_values[ $idx ] ?? '' ) );
+						if ( '' !== $cl || '' !== $cv ) {
+							$out_rep[] = [ 'label' => $cl, 'value' => $cv ];
+						}
+					}
+					update_post_meta( $post_id, $key, wp_json_encode( $out_rep, JSON_UNESCAPED_UNICODE ) );
 					continue;
 				}
 
@@ -532,6 +591,18 @@ final class Content_Types {
 						wrap.find('.zfb-gallery-ids').val('');
 						wrap.find('.zfb-gallery-thumbs').empty();
 						$(this).hide();
+					});
+					$(document).on('click','.zfb-rep-add',function(e){
+						e.preventDefault();
+						var rows=$(this).closest('.zfb-rep-field').find('.zfb-rep-rows');
+						var clone=rows.find('.zfb-rep-row').first().clone();
+						clone.find('input').val('');
+						rows.append(clone);
+					});
+					$(document).on('click','.zfb-rep-del',function(e){
+						e.preventDefault();
+						var rows=$(this).closest('.zfb-rep-rows');
+						if(rows.find('.zfb-rep-row').length>1){ $(this).closest('.zfb-rep-row').remove(); }
 					});
 				});"
 			);
@@ -668,15 +739,94 @@ final class Content_Types {
 		exit;
 	}
 
+	public function handle_save_global_options(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sin permisos.', 'zfb-modules' ) );
+		}
+		check_admin_referer( 'zfb_save_globals_action', 'zfb_globals_nonce' );
+
+		$keys   = isset( $_POST['g_key'] ) && is_array( $_POST['g_key'] ) ? wp_unslash( $_POST['g_key'] ) : [];
+		$labels = isset( $_POST['g_label'] ) && is_array( $_POST['g_label'] ) ? wp_unslash( $_POST['g_label'] ) : [];
+		$values = isset( $_POST['g_value'] ) && is_array( $_POST['g_value'] ) ? wp_unslash( $_POST['g_value'] ) : [];
+
+		$out = [];
+		foreach ( $labels as $i => $raw_label ) {
+			$l = sanitize_text_field( (string) $raw_label );
+			$k = sanitize_key( (string) ( $keys[ $i ] ?? '' ) );
+			if ( '' === $k && '' !== $l ) {
+				$k = sanitize_key( sanitize_title( $l ) );
+			}
+			if ( '' === $k ) {
+				continue;
+			}
+			$out[ $k ] = [
+				'key'   => $k,
+				'label' => '' !== $l ? $l : $k,
+				'value' => sanitize_text_field( (string) ( $values[ $i ] ?? '' ) ),
+			];
+		}
+
+		update_option( self::OPTION_GLOBALS, $out );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::MENU_SLUG . '&tab=globals&saved=1' ) );
+		exit;
+	}
+
+	public function handle_export_json(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sin permisos.', 'zfb-modules' ) );
+		}
+		check_admin_referer( 'zfb_export_json_action' );
+
+		$payload = [
+			'version'        => ZFB_MODULES_VERSION,
+			'exported_at'    => gmdate( 'c' ),
+			'cpts'           => self::get_cpts(),
+			'field_groups'   => self::get_field_groups(),
+			'global_options' => self::get_global_options(),
+		];
+
+		nocache_headers();
+		header( 'Content-Type: application/json; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="zfb-content-types-' . gmdate( 'Y-m-d' ) . '.json"' );
+		echo wp_json_encode( $payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+
+	public function handle_import_json(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sin permisos.', 'zfb-modules' ) );
+		}
+		check_admin_referer( 'zfb_import_json_action', 'zfb_import_nonce' );
+
+		$raw = trim( (string) wp_unslash( $_POST['zfb_import_payload'] ?? '' ) );
+		$data = json_decode( $raw, true );
+		if ( is_array( $data ) ) {
+			if ( isset( $data['cpts'] ) && is_array( $data['cpts'] ) ) {
+				update_option( self::OPTION_CPTS, $data['cpts'] );
+				set_transient( self::FLUSH_FLAG, 1, 60 );
+			}
+			if ( isset( $data['field_groups'] ) && is_array( $data['field_groups'] ) ) {
+				update_option( self::OPTION_GROUPS, $data['field_groups'] );
+			}
+			if ( isset( $data['global_options'] ) && is_array( $data['global_options'] ) ) {
+				update_option( self::OPTION_GLOBALS, $data['global_options'] );
+			}
+		}
+
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::MENU_SLUG . '&tab=globals&saved=1' ) );
+		exit;
+	}
+
 	public function render_admin_page(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 
-		$tab        = isset( $_GET['tab'] ) && 'fields' === $_GET['tab'] ? 'fields' : 'cpts';
-		$cpts       = self::get_cpts();
-		$groups     = self::get_field_groups();
-		$all_pts    = get_post_types( [ 'public' => true ], 'objects' );
+		$tab         = isset( $_GET['tab'] ) && in_array( $_GET['tab'], [ 'cpts', 'fields', 'globals' ], true ) ? (string) $_GET['tab'] : 'cpts';
+		$cpts        = self::get_cpts();
+		$groups      = self::get_field_groups();
+		$globals     = self::get_global_options();
+		$all_pts     = get_post_types( [ 'public' => true ], 'objects' );
 		$field_types = [
 			'text'     => __( 'Texto', 'zfb-modules' ),
 			'textarea' => __( 'Área de texto', 'zfb-modules' ),
@@ -689,6 +839,7 @@ final class Content_Types {
 			'date'     => __( 'Fecha', 'zfb-modules' ),
 			'select'   => __( 'Selector (opciones)', 'zfb-modules' ),
 			'relation' => __( 'Relación con Post Type', 'zfb-modules' ),
+			'repeater' => __( 'Lista repetible (Repeater)', 'zfb-modules' ),
 			'color'    => __( 'Color', 'zfb-modules' ),
 			'checkbox' => __( 'Checkbox (Sí/No)', 'zfb-modules' ),
 		];
@@ -717,6 +868,9 @@ final class Content_Types {
 				</a>
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::MENU_SLUG . '&tab=fields' ) ); ?>" class="nav-tab <?php echo 'fields' === $tab ? 'nav-tab-active' : ''; ?>">
 					<?php esc_html_e( 'Campos Personalizados', 'zfb-modules' ); ?> (<?php echo count( $groups ); ?>)
+				</a>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::MENU_SLUG . '&tab=globals' ) ); ?>" class="nav-tab <?php echo 'globals' === $tab ? 'nav-tab-active' : ''; ?>">
+					<?php esc_html_e( 'Opciones Globales y JSON', 'zfb-modules' ); ?> (<?php echo count( $globals ); ?>)
 				</a>
 			</nav>
 
@@ -800,7 +954,7 @@ final class Content_Types {
 						</table>
 					<?php endif; ?>
 				</section>
-			<?php else : ?>
+			<?php elseif ( 'fields' === $tab ) : ?>
 				<section class="zfb-admin-card" style="margin-bottom:20px;">
 					<h2 style="margin-top:0;"><?php echo $edit_fg ? esc_html__( 'Editar Grupo de Campos', 'zfb-modules' ) : esc_html__( 'Crear Grupo de Campos Personalizados', 'zfb-modules' ); ?></h2>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -908,6 +1062,66 @@ final class Content_Types {
 					wrap.addEventListener('click', function(e){
 						if (e.target.classList.contains('zfb-remove-row') && wrap.querySelectorAll('.zfb-field-row').length > 1) {
 							e.target.closest('.zfb-field-row').remove();
+						}
+					});
+				})();
+				</script>
+			<?php elseif ( 'globals' === $tab ) : ?>
+				<section class="zfb-admin-card" style="margin-bottom:20px;">
+					<h2 style="margin-top:0;"><?php esc_html_e( 'Opciones Globales del Sitio (Options Page)', 'zfb-modules' ); ?></h2>
+					<p><?php esc_html_e( 'Define datos globales (teléfono, WhatsApp, dirección, enlaces) y úsalos en cualquier página con la Etiqueta Dinámica "ZFB Opción Global".', 'zfb-modules' ); ?></p>
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<input type="hidden" name="action" value="zfb_save_global_options" />
+						<?php wp_nonce_field( 'zfb_save_globals_action', 'zfb_globals_nonce' ); ?>
+						<?php $g_rows = ! empty( $globals ) ? array_values( $globals ) : [ [ 'label' => '', 'key' => '', 'value' => '' ] ]; ?>
+						<div id="zfb-globals-repeater" style="display:grid;gap:10px;margin-bottom:14px;">
+							<?php foreach ( $g_rows as $gr ) : ?>
+								<div class="zfb-global-row" style="display:grid;grid-template-columns:1fr 0.8fr 1.6fr auto;gap:8px;align-items:center;">
+									<input type="text" name="g_label[]" placeholder="Nombre (ej: Teléfono principal)" value="<?php echo esc_attr( (string) ( $gr['label'] ?? '' ) ); ?>" />
+									<input type="text" name="g_key[]" placeholder="Clave (ej: telefono)" value="<?php echo esc_attr( (string) ( $gr['key'] ?? '' ) ); ?>" />
+									<input type="text" name="g_value[]" placeholder="Valor (ej: +57 (601) 404 6644)" value="<?php echo esc_attr( (string) ( $gr['value'] ?? '' ) ); ?>" />
+									<button type="button" class="button zfb-remove-global">×</button>
+								</div>
+							<?php endforeach; ?>
+						</div>
+						<p><button type="button" class="button" id="zfb-add-global-row">+ <?php esc_html_e( 'Añadir opción global', 'zfb-modules' ); ?></button></p>
+						<?php submit_button( __( 'Guardar Opciones Globales', 'zfb-modules' ), 'primary zfb-admin-submit' ); ?>
+					</form>
+				</section>
+
+				<section class="zfb-admin-card">
+					<h2 style="margin-top:0;"><?php esc_html_e( 'Exportar / Importar configuración (JSON)', 'zfb-modules' ); ?></h2>
+					<p><?php esc_html_e( 'Migra todos tus Post Types, Grupos de Campos y Opciones Globales entre staging y producción en un clic.', 'zfb-modules' ); ?></p>
+					<p>
+						<a class="button button-secondary" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=zfb_export_json' ), 'zfb_export_json_action' ) ); ?>">
+							<?php esc_html_e( 'Descargar JSON de respaldo', 'zfb-modules' ); ?>
+						</a>
+					</p>
+					<hr />
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<input type="hidden" name="action" value="zfb_import_json" />
+						<?php wp_nonce_field( 'zfb_import_json_action', 'zfb_import_nonce' ); ?>
+						<p><label for="zfb_import_payload"><strong><?php esc_html_e( 'Pegar JSON para importar:', 'zfb-modules' ); ?></strong></label></p>
+						<textarea id="zfb_import_payload" name="zfb_import_payload" rows="6" class="large-text code" placeholder="{ &quot;cpts&quot;: {}, &quot;field_groups&quot;: {}, &quot;global_options&quot;: {} }"></textarea>
+						<?php submit_button( __( 'Importar JSON', 'zfb-modules' ), 'primary zfb-admin-submit' ); ?>
+					</form>
+				</section>
+
+				<script>
+				(function(){
+					var wrap = document.getElementById('zfb-globals-repeater');
+					var addBtn = document.getElementById('zfb-add-global-row');
+					if (!wrap || !addBtn) return;
+					addBtn.addEventListener('click', function(){
+						var first = wrap.querySelector('.zfb-global-row');
+						if (!first) return;
+						var clone = first.cloneNode(true);
+						clone.querySelectorAll('input').forEach(function(i){ i.value = ''; });
+						wrap.appendChild(clone);
+					});
+					wrap.addEventListener('click', function(e){
+						if (e.target.classList.contains('zfb-remove-global') && wrap.querySelectorAll('.zfb-global-row').length > 1) {
+							e.target.closest('.zfb-global-row').remove();
 						}
 					});
 				})();
