@@ -342,7 +342,7 @@ final class Navigation_Widget extends Widget_Base {
 					'px'  => [ 'min' => 24, 'max' => 80 ],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .zfb-nav-logo img' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .zfb-nav .zfb-nav-logo img' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -952,10 +952,10 @@ final class Navigation_Widget extends Widget_Base {
 			</div>
 
 			<!-- Drawer Móvil / Tablet Multinivel (3 niveles automáticos desde WordPress Menús) -->
-			<div class="zfb-nav-drawer" id="<?php echo esc_attr( $widget_id . '-drawer' ); ?>" hidden data-zfb-drawer>
+			<div class="zfb-nav-drawer" id="<?php echo esc_attr( $widget_id . '-drawer' ); ?>" aria-hidden="true" data-zfb-drawer>
 				<div class="zfb-nav-drawer-body">
 					<!-- Nivel 1 -->
-					<div class="zfb-nav-panel is-active" data-zfb-panel="root">
+					<div class="zfb-nav-panel is-active" data-zfb-panel="root" data-zfb-depth="0">
 						<ul class="zfb-nav-mobile-list">
 							<?php foreach ( $menu_tree as $item ) : ?>
 								<li>
@@ -992,7 +992,7 @@ final class Navigation_Widget extends Widget_Base {
 						<?php if ( empty( $item['children'] ) ) : ?>
 							<?php continue; ?>
 						<?php endif; ?>
-						<div class="zfb-nav-panel" data-zfb-panel="<?php echo esc_attr( 'l2-' . $item['id'] ); ?>" hidden>
+						<div class="zfb-nav-panel" data-zfb-panel="<?php echo esc_attr( 'l2-' . $item['id'] ); ?>" data-zfb-depth="1" aria-hidden="true">
 							<button type="button" class="zfb-nav-back" data-zfb-goto="root">
 								<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 									<path d="M10 4L6 8L10 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1034,7 +1034,7 @@ final class Navigation_Widget extends Widget_Base {
 							<?php if ( empty( $col['children'] ) ) : ?>
 								<?php continue; ?>
 							<?php endif; ?>
-							<div class="zfb-nav-panel" data-zfb-panel="<?php echo esc_attr( 'l3-' . $col['id'] ); ?>" hidden>
+							<div class="zfb-nav-panel" data-zfb-panel="<?php echo esc_attr( 'l3-' . $col['id'] ); ?>" data-zfb-depth="2" aria-hidden="true">
 								<button type="button" class="zfb-nav-back" data-zfb-goto="<?php echo esc_attr( 'l2-' . $item['id'] ); ?>">
 									<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 										<path d="M10 4L6 8L10 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>

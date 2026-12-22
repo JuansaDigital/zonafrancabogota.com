@@ -48,10 +48,19 @@
 		}
 
 		function showPanel(name) {
+			var targetDepth = 0;
 			panels.forEach(function (panel) {
-				var match = panel.getAttribute('data-zfb-panel') === name;
-				panel.hidden = !match;
-				panel.classList.toggle('is-active', match);
+				if (panel.getAttribute('data-zfb-panel') === name) {
+					targetDepth = parseInt(panel.getAttribute('data-zfb-depth') || '0', 10);
+				}
+			});
+
+			panels.forEach(function (panel) {
+				var isMatch = panel.getAttribute('data-zfb-panel') === name;
+				var depth = parseInt(panel.getAttribute('data-zfb-depth') || '0', 10);
+				panel.classList.toggle('is-active', isMatch);
+				panel.classList.toggle('is-prev', !isMatch && depth < targetDepth);
+				panel.setAttribute('aria-hidden', isMatch ? 'false' : 'true');
 			});
 		}
 
@@ -66,7 +75,8 @@
 			}
 			root.classList.toggle('is-drawer-open', open);
 			drawerToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-			drawer.hidden = !open;
+			drawer.classList.toggle('is-open', open);
+			drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
 			document.body.style.overflow = open ? 'hidden' : '';
 		}
 
@@ -118,7 +128,7 @@
 		document.addEventListener('keydown', function (e) {
 			if (e.key === 'Escape') {
 				closeAllMegas();
-				if (drawer && !drawer.hidden) {
+				if (drawer && drawer.classList.contains('is-open')) {
 					setDrawerOpen(false);
 				}
 			}
