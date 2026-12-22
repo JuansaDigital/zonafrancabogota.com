@@ -295,6 +295,25 @@ final class Hero_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'bg_position',
+			[
+				'label'     => esc_html__( 'Enfoque de la imagen de fondo', 'zfb-modules' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'center center',
+				'options'   => [
+					'center center' => esc_html__( 'Centro', 'zfb-modules' ),
+					'center top'    => esc_html__( 'Arriba', 'zfb-modules' ),
+					'center bottom' => esc_html__( 'Abajo', 'zfb-modules' ),
+					'left center'   => esc_html__( 'Izquierda', 'zfb-modules' ),
+					'right center'  => esc_html__( 'Derecha', 'zfb-modules' ),
+				],
+				'selectors' => [
+					'{{WRAPPER}} .zfb-hero-bg' => 'object-position: {{VALUE}};',
+				],
+			]
+		);
+
 		$this->add_control(
 			'overlay_opacity',
 			[
@@ -469,6 +488,39 @@ final class Hero_Widget extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-hero a.zfb-hero-btn:hover' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'btn_border_color',
+			[
+				'label'     => esc_html__( 'Color de borde del botón', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-hero a.zfb-hero-btn' => 'border-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'btn_icon_bg',
+			[
+				'label'     => esc_html__( 'Fondo del círculo ícono', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-hero .zfb-hero-btn-icon' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'btn_icon_color',
+			[
+				'label'     => esc_html__( 'Color de la flecha', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-hero .zfb-hero-btn-icon' => 'color: {{VALUE}};',
 				],
 			]
 		);
