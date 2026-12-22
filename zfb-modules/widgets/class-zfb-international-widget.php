@@ -163,20 +163,22 @@ class ZFB_International_Widget extends Widget_Base {
 		$repeater->add_control(
 			'lat',
 			[
-				'label'   => esc_html__( 'Latitud', 'zfb-modules' ),
-				'type'    => Controls_Manager::NUMBER,
-				'step'    => 0.01,
-				'default' => 4.71,
+				'label'       => esc_html__( 'Latitud', 'zfb-modules' ),
+				'type'        => Controls_Manager::NUMBER,
+				'step'        => 0.01,
+				'default'     => '',
+				'placeholder' => '4.71',
 			]
 		);
 
 		$repeater->add_control(
 			'lng',
 			[
-				'label'   => esc_html__( 'Longitud', 'zfb-modules' ),
-				'type'    => Controls_Manager::NUMBER,
-				'step'    => 0.01,
-				'default' => -74.07,
+				'label'       => esc_html__( 'Longitud', 'zfb-modules' ),
+				'type'        => Controls_Manager::NUMBER,
+				'step'        => 0.01,
+				'default'     => '',
+				'placeholder' => '-74.07',
 			]
 		);
 
@@ -405,12 +407,18 @@ class ZFB_International_Widget extends Widget_Base {
 			$fb        = $fallback_coords[ $idx ] ?? [ 'lat' => 4.7, 'lng' => -74.1, 'zoom' => 6 ];
 			$has_lat   = isset( $country['lat'] ) && '' !== (string) $country['lat'];
 			$has_lng   = isset( $country['lng'] ) && '' !== (string) $country['lng'];
+			$lat_val   = $has_lat ? (float) $country['lat'] : (float) $fb['lat'];
+			$lng_val   = $has_lng ? (float) $country['lng'] : (float) $fb['lng'];
+			if ( 5 !== $idx && abs( $lat_val - 4.71 ) < 0.02 && abs( $lng_val + 74.07 ) < 0.02 ) {
+				$lat_val = (float) $fb['lat'];
+				$lng_val = (float) $fb['lng'];
+			}
 			$payload[] = [
 				'name' => (string) ( $country['name'] ?? '' ),
 				'desc' => (string) ( $country['description'] ?? '' ),
 				'img'  => ! empty( $country['image']['url'] ) ? (string) $country['image']['url'] : '',
-				'lat'  => $has_lat ? (float) $country['lat'] : (float) $fb['lat'],
-				'lng'  => $has_lng ? (float) $country['lng'] : (float) $fb['lng'],
+				'lat'  => $lat_val,
+				'lng'  => $lng_val,
 				'zoom' => isset( $country['zoom']['size'] ) && (int) $country['zoom']['size'] >= 3 ? (int) $country['zoom']['size'] : (int) $fb['zoom'],
 			];
 		}
