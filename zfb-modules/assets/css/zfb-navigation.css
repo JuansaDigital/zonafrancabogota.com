@@ -30,6 +30,8 @@
    1. FRANJA SUPERIOR (TOP BAR)
    ============================================================================= */
 .zfb-nav-topbar {
+	position: relative;
+	z-index: 91;
 	background: var(--zfb-green-500);
 	color: var(--zfb-white);
 	font-size: 0.75rem;
@@ -90,6 +92,7 @@
    ============================================================================= */
 .zfb-nav-bar {
 	position: relative;
+	z-index: 91;
 	background: var(--zfb-white);
 	border-bottom: 1px solid var(--zfb-gray-200);
 }
