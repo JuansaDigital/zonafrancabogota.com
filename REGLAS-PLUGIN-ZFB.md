@@ -192,3 +192,9 @@ zfb-modules/
 
 ## Etiquetas Dinámicas (Dynamic Tags) en Todos los Widgets
 - Todo control de contenido tipo `TEXT`, `TEXTAREA`, `WYSIWYG`, `URL` y `MEDIA` en cualquier widget ZFB debe incluir `'dynamic' => [ 'active' => true ]` para permitir vincularlo a **ZFB Campos Dinámicos** y campos nativos de WordPress/Elementor.
+
+## Gestión de Imágenes en Biblioteca de Medios (WordPress)
+- Toda imagen por defecto de un módulo nuevo debe:
+  1. Copiarse a `zfb-modules/assets/img/` en formato optimizado (`WebP`/`SVG`).
+  2. Importarse automáticamente a la **Biblioteca de Medios** de WordPress (`zfb_modules_media_ids`) al desplegar.
+  3. Preseleccionarse en el control `Controls_Manager::MEDIA` del widget usando `\ZFB_Modules\Plugin::get_default_media( 'archivo.webp' )` para que aparezca lista con su miniatura en Elementor y organizada en Medios.
