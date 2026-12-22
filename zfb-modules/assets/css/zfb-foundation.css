@@ -1,0 +1,290 @@
+/**
+ * ZFB Fundación — Tarjeta editorial sobre fotografía en cover.
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ */
+
+.zfb-found {
+	width: 100%;
+	padding-block: 2rem 2.5rem;
+}
+
+.zfb-found-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+.zfb-found-frame {
+	position: relative;
+	width: 100%;
+	border-radius: var(--zfb-radius-l);
+	overflow: hidden;
+	padding: 0.875rem;
+	display: flex;
+	align-items: stretch;
+	background-color: var(--zfb-green-700, #004d28);
+}
+
+.zfb-found-frame > img.zfb-found-bg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: center;
+	z-index: 0;
+}
+
+.zfb-found-card {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	background-color: var(--zfb-white);
+	border-radius: var(--zfb-radius-m);
+	padding: 1.75rem 1.375rem 1.5rem;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	box-shadow: 0 12px 32px rgba(1, 11, 24, 0.08);
+}
+
+.zfb-found-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 1.25rem;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-eyebrow);
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--zfb-gray-600);
+}
+
+.zfb-found-dot {
+	width: 0.55rem;
+	height: 0.55rem;
+	border-radius: 50%;
+	background-color: var(--e-global-color-accent, var(--zfb-yellow-500));
+	flex-shrink: 0;
+}
+
+.zfb-found-title {
+	margin: 0 0 1.25rem;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-headline-l);
+	font-weight: 400;
+	line-height: 1.18;
+	letter-spacing: -0.02em;
+	color: var(--e-global-color-primary, var(--zfb-green-500));
+}
+
+.zfb-found-body {
+	margin: 0 0 1.75rem;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-m);
+	font-weight: 400;
+	line-height: 1.6;
+	color: var(--zfb-gray-600);
+	max-width: 52ch;
+}
+
+.zfb-found-body p {
+	margin: 0 0 1rem;
+}
+
+.zfb-found-body p:last-child {
+	margin-bottom: 0;
+}
+
+/* =============================================================================
+   BOTÓN CTA (ESTÁNDAR UNIVERSAL ZFB: TEXT-ROLL + CÍRCULO BLANCO FLECHA VERDE)
+   ============================================================================= */
+.zfb-found a.zfb-found-btn {
+	position: relative;
+	overflow: hidden;
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	width: 100%;
+	min-height: 54px;
+	padding: 0.625rem 0.625rem 0.625rem 1.5rem;
+	background-color: var(--e-global-color-primary, var(--zfb-green-500));
+	color: var(--zfb-white);
+	border-radius: 9999px;
+	text-decoration: none;
+	font-family: var(--zfb-font-family);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.3;
+	transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.zfb-found a.zfb-found-btn:hover,
+.zfb-found a.zfb-found-btn:focus-visible {
+	background-color: var(--zfb-green-600);
+	color: var(--zfb-btn-hover-color, var(--zfb-white));
+}
+
+.zfb-found .zfb-found-btn-roll {
+	position: relative;
+	display: inline-block;
+	line-height: 1.3;
+	text-align: left;
+}
+
+.zfb-found .zfb-found-btn-roll-inner {
+	display: block;
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-found .zfb-found-btn-roll::after {
+	content: attr(data-text);
+	position: absolute;
+	left: 0;
+	top: 190%;
+	width: 100%;
+	color: var(--zfb-btn-hover-color, currentColor);
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	pointer-events: none;
+}
+
+.zfb-found a.zfb-found-btn:hover .zfb-found-btn-roll-inner,
+.zfb-found a.zfb-found-btn:focus-visible .zfb-found-btn-roll-inner,
+.zfb-found a.zfb-found-btn:hover .zfb-found-btn-roll::after,
+.zfb-found a.zfb-found-btn:focus-visible .zfb-found-btn-roll::after {
+	transform: translateY(-190%);
+}
+
+.zfb-found-frame.is-no-roll .zfb-found-btn-roll::after {
+	display: none;
+}
+
+.zfb-found-frame.is-no-roll a.zfb-found-btn:hover .zfb-found-btn-roll-inner,
+.zfb-found-frame.is-no-roll a.zfb-found-btn:focus-visible .zfb-found-btn-roll-inner {
+	transform: none;
+}
+
+@media (max-width: 767px) {
+	.zfb-found-frame.is-no-roll-mobile .zfb-found-btn-roll::after {
+		display: none;
+	}
+
+	.zfb-found-frame.is-no-roll-mobile a.zfb-found-btn:hover .zfb-found-btn-roll-inner,
+	.zfb-found-frame.is-no-roll-mobile a.zfb-found-btn:focus-visible .zfb-found-btn-roll-inner {
+		transform: none;
+	}
+}
+
+.zfb-found .zfb-found-btn-icon {
+	width: 2.4em;
+	height: 2.4em;
+	border-radius: 50%;
+	background-color: var(--zfb-white);
+	color: var(--e-global-color-primary, var(--zfb-green-500));
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.zfb-found .zfb-found-btn-icon svg {
+	width: 1.05em;
+	height: 1.05em;
+	display: block;
+}
+
+/* =============================================================================
+   TABLET (>= 768px) Y DESKTOP (>= 1025px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	.zfb-found-frame {
+		padding: 1.5rem;
+	}
+
+	.zfb-found-card {
+		padding: 2.5rem 2.25rem;
+	}
+
+	.zfb-found a.zfb-found-btn {
+		width: auto;
+		justify-content: center;
+		padding: 0.45rem 0.55rem 0.45rem 1.5rem;
+	}
+
+	.zfb-found .zfb-found-btn-roll {
+		height: 1.3em;
+		line-height: 1.3em;
+	}
+
+	.zfb-found .zfb-found-btn-roll-inner,
+	.zfb-found .zfb-found-btn-roll::after {
+		height: 1.3em;
+		line-height: 1.3em;
+	}
+}
+
+@media (min-width: 1025px) {
+	.zfb-found {
+		padding-block: 3rem 3.5rem;
+	}
+
+	.zfb-found-frame {
+		padding: 1.75rem;
+		min-height: 36rem;
+		align-items: stretch;
+	}
+
+	.zfb-found-frame.zfb-found--right {
+		justify-content: flex-end;
+	}
+
+	.zfb-found-card {
+		width: 48%;
+		max-width: 39rem;
+		padding: 3rem 3rem 2.75rem;
+		justify-content: center;
+	}
+
+	.zfb-found-body {
+		margin-bottom: 2.25rem;
+	}
+}
+
+/* =============================================================================
+   WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-found-frame {
+		padding: clamp(1.75rem, 1.8vw, 2.75rem);
+		min-height: clamp(40rem, 38vw, 56rem);
+	}
+
+	.zfb-found-card {
+		max-width: clamp(39rem, 42vw, 58rem);
+		padding: clamp(3rem, 3.2vw, 5rem);
+	}
+
+	.zfb-found-dot {
+		width: clamp(0.6rem, 0.55vw, 0.85rem);
+		height: clamp(0.6rem, 0.55vw, 0.85rem);
+	}
+
+	.zfb-found a.zfb-found-btn {
+		font-size: clamp(1rem, 0.92vw, 1.45rem);
+		padding: 0.45em 0.55em 0.45em 1.5em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-found .zfb-found-btn-roll-inner,
+	.zfb-found .zfb-found-btn-roll::after {
+		transition: none;
+	}
+	.zfb-found .zfb-found-btn-roll::after {
+		display: none;
+	}
+}

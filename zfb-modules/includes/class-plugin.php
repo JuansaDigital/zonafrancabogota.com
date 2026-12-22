@@ -166,6 +166,16 @@ final class Plugin
 			['zfb-tokens'],
 			$stats_css_ver
 		);
+
+		$found_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-foundation.css';
+		$found_css_ver  = file_exists($found_css_path) ? (string) filemtime($found_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-foundation',
+			ZFB_MODULES_URL . 'assets/css/zfb-foundation.css',
+			['zfb-tokens'],
+			$found_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -267,6 +277,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('stats')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-stats-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Stats_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('foundation')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-foundation-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Foundation_Widget());
 		}
 	}
 

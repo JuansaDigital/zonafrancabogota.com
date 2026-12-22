@@ -67,6 +67,12 @@ final class Admin_Panel {
 				'description' => __( 'Grid Bento de cifras clave en 2 estilos (General y Negocios), con cápsulas animadas al hacer scroll y panel Glassmorphism.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'foundation' => [
+				'title'       => __( 'ZFB Fundación', 'zfb-modules' ),
+				'category'    => __( 'Sostenibilidad', 'zfb-modules' ),
+				'description' => __( 'Tarjeta editorial flotante sobre fotografía en cover con eyebrow, editor de párrafos y botón CTA text-roll.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 
