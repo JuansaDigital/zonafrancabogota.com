@@ -430,6 +430,34 @@ final class Navigation_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'enable_text_roll',
+			[
+				'label'        => esc_html__( 'Animación text-roll al hacer hover', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'separator'    => 'before',
+			]
+		);
+
+		$this->add_control(
+			'text_roll_duration',
+			[
+				'label'      => esc_html__( 'Velocidad de animación (ms)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'ms' ],
+				'range'      => [
+					'ms' => [ 'min' => 100, 'max' => 800, 'step' => 25 ],
+				],
+				'default'    => [ 'unit' => 'ms', 'size' => 300 ],
+				'condition'  => [ 'enable_text_roll' => 'yes' ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav' => '--zfb-nav-roll-duration: {{SIZE}}ms;',
+				],
+			]
+		);
+
 		$this->end_controls_section();
 
 		/* =====================================================================
@@ -735,16 +763,24 @@ final class Navigation_Widget extends Widget_Base {
 	protected function render(): void {
 		$settings    = $this->get_settings_for_display();
 		$widget_id   = 'zfb-nav-' . $this->get_id();
-		$is_sticky   = 'yes' === ( $settings['sticky_header'] ?? 'yes' );
-		$show_topbar = 'yes' === ( $settings['show_topbar'] ?? 'yes' );
-		$logo_url    = ! empty( $settings['logo']['url'] ) ? (string) $settings['logo']['url'] : ZFB_MODULES_URL . 'assets/img/logo-zfb.svg';
-		$home_href   = ! empty( $settings['logo_url']['url'] ) ? (string) $settings['logo_url']['url'] : home_url( '/' );
-		$cta_label   = (string) ( $settings['cta_label'] ?? 'Contacto' );
-		$cta_href    = ! empty( $settings['cta_url']['url'] ) ? (string) $settings['cta_url']['url'] : '#';
-		$menu_id     = (int) ( $settings['wp_menu'] ?? 0 );
-		$menu_tree   = $this->build_menu_tree( $menu_id );
+		$is_sticky        = 'yes' === ( $settings['sticky_header'] ?? 'yes' );
+		$enable_text_roll = 'yes' === ( $settings['enable_text_roll'] ?? 'yes' );
+		$show_topbar      = 'yes' === ( $settings['show_topbar'] ?? 'yes' );
+		$logo_url         = ! empty( $settings['logo']['url'] ) ? (string) $settings['logo']['url'] : ZFB_MODULES_URL . 'assets/img/logo-zfb.svg';
+		$home_href        = ! empty( $settings['logo_url']['url'] ) ? (string) $settings['logo_url']['url'] : home_url( '/' );
+		$cta_label        = (string) ( $settings['cta_label'] ?? 'Contacto' );
+		$cta_href         = ! empty( $settings['cta_url']['url'] ) ? (string) $settings['cta_url']['url'] : '#';
+		$menu_id          = (int) ( $settings['wp_menu'] ?? 0 );
+		$menu_tree        = $this->build_menu_tree( $menu_id );
+		$header_classes   = 'zfb-module zfb-nav';
+		if ( $is_sticky ) {
+			$header_classes .= ' is-sticky';
+		}
+		if ( ! $enable_text_roll ) {
+			$header_classes .= ' is-no-roll';
+		}
 		?>
-		<header class="zfb-module zfb-nav <?php echo $is_sticky ? 'is-sticky' : ''; ?>" id="<?php echo esc_attr( $widget_id ); ?>" data-zfb-nav>
+		<header class="<?php echo esc_attr( $header_classes ); ?>" id="<?php echo esc_attr( $widget_id ); ?>" data-zfb-nav>
 			<?php if ( $show_topbar ) : ?>
 				<div class="zfb-nav-topbar">
 					<div class="zfb-nav-inner">
