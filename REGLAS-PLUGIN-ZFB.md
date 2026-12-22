@@ -188,3 +188,4 @@ zfb-modules/
 ## Estándar Widescreen (`≥ 1920px`) para Todos los Módulos
 - En `@media (min-width: 1920px)`, **ningún elemento interno clave** (alturas de bloque, tarjetas, descripciones, cifras/etiquetas estadísticas, títulos verticales, íconos y botones) debe quedarse con tamaño fijo de desktop (`1440px`).
 - Todo módulo nuevo debe escalar proporcionalmente en `clamp(rem, vw, rem)` tomando como referencia la proporción visual del **Hero** y sus botones (`font-size: clamp(1rem, 0.92vw, 1.45rem)`).
+- **Checklist obligatorio Widescreen (`≥ 1920px`):** verificar explícitamente **flechas circulares + SVGs internos (`width: 42%` / `em`)**, subtítulos, años/etiquetas, steppers, espaciados entre columnas y márgenes verticales para que el módulo completo escale al unísono en 1920px, 2K y 4K.

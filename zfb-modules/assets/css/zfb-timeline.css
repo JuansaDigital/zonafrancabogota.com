@@ -78,6 +78,12 @@
 	transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
 }
 
+.zfb-tl button.zfb-tl-arrow svg {
+	width: 42%;
+	height: 42%;
+	display: block;
+}
+
 .zfb-tl button.zfb-tl-arrow:hover:not(:disabled),
 .zfb-tl button.zfb-tl-arrow:focus-visible:not(:disabled) {
 	background-color: var(--zfb-tl-accent) !important;
@@ -380,38 +386,80 @@
    5. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
    ============================================================================= */
 @media (min-width: 1920px) {
+	.zfb-tl {
+		padding-block: clamp(4rem, 4vw, 6.5rem);
+	}
+
+	.zfb-tl-header {
+		margin-bottom: clamp(3.25rem, 3.2vw, 5rem);
+	}
+
+	.zfb-tl-desc {
+		font-size: clamp(1.125rem, 1.05vw, 1.6rem);
+		max-width: 68ch;
+	}
+
+	.zfb-tl-arrows {
+		gap: clamp(0.75rem, 0.75vw, 1.25rem);
+	}
+
+	.zfb-tl button.zfb-tl-arrow {
+		width: clamp(3.25rem, 3vw, 4.75rem);
+		height: clamp(3.25rem, 3vw, 4.75rem);
+	}
+
 	.zfb-tl-body {
-		gap: clamp(3.5rem, 3.8vw, 6rem);
+		gap: clamp(4rem, 4vw, 6.5rem);
 	}
 
 	.zfb-tl-stepper {
-		flex: 0 0 clamp(14rem, 14vw, 20rem);
+		flex: 0 0 clamp(16rem, 16vw, 24rem);
+		padding-top: clamp(3.75rem, 3.6vw, 5.5rem);
+	}
+
+	.zfb-tl-steps {
+		gap: clamp(2.5rem, 2.5vw, 4rem);
 	}
 
 	.zfb-tl-step-num {
-		width: clamp(2.75rem, 2.6vw, 3.75rem);
-		height: clamp(2.75rem, 2.6vw, 3.75rem);
-		font-size: clamp(1rem, 0.95vw, 1.4rem);
+		width: clamp(3.25rem, 3vw, 4.5rem);
+		height: clamp(3.25rem, 3vw, 4.5rem);
+		font-size: clamp(1.125rem, 1.05vw, 1.6rem);
 	}
 
 	.zfb-tl-track {
-		left: clamp(1.375rem, 1.3vw, 1.875rem);
+		top: clamp(5.375rem, 5.1vw, 7.75rem);
+		bottom: clamp(1.625rem, 1.5vw, 2.25rem);
+		left: clamp(1.625rem, 1.5vw, 2.25rem);
 	}
 
 	.zfb-tl-step-range {
-		font-size: clamp(1.125rem, 1.05vw, 1.625rem);
+		font-size: clamp(1.25rem, 1.18vw, 1.85rem);
+	}
+
+	.zfb-tl-era-title {
+		font-size: clamp(2.25rem, 2.1vw, 3.25rem);
+		margin-bottom: clamp(1.5rem, 1.5vw, 2.5rem);
 	}
 
 	.zfb-tl-grid {
-		gap: clamp(1.75rem, 1.8vw, 2.75rem);
+		gap: clamp(2rem, 2vw, 3.25rem);
+	}
+
+	.zfb-tl-item-media {
+		margin-bottom: clamp(1.25rem, 1.2vw, 2rem);
+	}
+
+	.zfb-tl-item-year {
+		font-size: clamp(1.0625rem, 0.98vw, 1.5rem);
 	}
 
 	.zfb-tl-item-title {
-		font-size: clamp(1.125rem, 1.05vw, 1.55rem);
+		font-size: clamp(1.25rem, 1.18vw, 1.85rem);
 	}
 
 	.zfb-tl-item-desc {
-		font-size: clamp(0.9375rem, 0.9vw, 1.35rem);
+		font-size: clamp(1.0625rem, 0.98vw, 1.5rem);
 	}
 }
 
