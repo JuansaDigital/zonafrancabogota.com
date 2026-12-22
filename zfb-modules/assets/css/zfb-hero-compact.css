@@ -305,7 +305,7 @@
 	}
 
 	.zfb-hc-content {
-		max-width: 46rem;
+		max-width: 58rem;
 		gap: 1.25rem;
 	}
 }
@@ -319,7 +319,7 @@
 	}
 
 	.zfb-hc-content {
-		max-width: clamp(48rem, 48vw, 72rem);
+		max-width: clamp(58rem, 58vw, 84rem);
 		gap: clamp(1.25rem, 1.3vw, 2rem);
 	}
 
