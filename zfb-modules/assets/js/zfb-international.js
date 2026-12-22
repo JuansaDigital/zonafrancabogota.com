@@ -48,14 +48,32 @@
 			scrollWheelZoom: false,
 			doubleClickZoom: false,
 			dragging: true,
-			attributionControl: true,
+			attributionControl: false,
 		});
 
-		window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
-			maxZoom: 12,
-			minZoom: 3,
-		}).addTo(map);
+		const activeISO = ['USA', 'MEX', 'GTM', 'JAM', 'PAN', 'COL'];
+		const geoUrl = root.dataset.geojson || '';
+		if (geoUrl) {
+			fetch(geoUrl)
+				.then((r) => r.json())
+				.then((geojson) => {
+					window.L.geoJSON(geojson, {
+						interactive: false,
+						style: (feature) => {
+							const p = (feature && feature.properties) || {};
+							const iso = p.ISO_A3 || p['ISO3166-1-Alpha-3'] || '';
+							const isZfb = activeISO.indexOf(iso) !== -1;
+							return {
+								fillColor: isZfb ? '#FFFFFF' : '#E5E7E6',
+								fillOpacity: 1,
+								color: '#B5C2C7',
+								weight: isZfb ? 1.2 : 0.9,
+							};
+						},
+					}).addTo(map);
+				})
+				.catch(() => {});
+		}
 
 		const pinButtons = [];
 

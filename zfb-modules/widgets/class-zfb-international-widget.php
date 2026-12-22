@@ -403,7 +403,7 @@ class ZFB_International_Widget extends Widget_Base {
 			];
 		}
 		?>
-		<section class="zfb-module zfb-intl" data-zfb-international data-countries="<?php echo esc_attr( wp_json_encode( $payload ) ); ?>">
+		<section class="zfb-module zfb-intl" data-zfb-international data-countries="<?php echo esc_attr( wp_json_encode( $payload ) ); ?>" data-geojson="<?php echo esc_url( ZFB_MODULES_URL . 'assets/data/americas.geojson' ); ?>">
 			<div class="zfb-intl-wrap">
 				<?php if ( '' !== $heading || '' !== $description ) : ?>
 					<header class="zfb-intl-header">
