@@ -475,7 +475,7 @@ final class Navigation_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'cta_typography',
-				'selector' => '{{WRAPPER}} .zfb-nav .zfb-nav-cta',
+				'selector' => '{{WRAPPER}} .zfb-nav .zfb-nav-cta, {{WRAPPER}} .zfb-nav a.zfb-nav-mobile-cta',
 			]
 		);
 
@@ -485,7 +485,7 @@ final class Navigation_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Color de texto', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .zfb-nav .zfb-nav-cta, {{WRAPPER}} .zfb-nav .zfb-nav-mobile-cta' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta, {{WRAPPER}} .zfb-nav a.zfb-nav-mobile-cta' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -709,6 +709,22 @@ final class Navigation_Widget extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-nav .zfb-nav-mobile-link, {{WRAPPER}} .zfb-nav button.zfb-nav-mobile-link, {{WRAPPER}} .zfb-nav .zfb-nav-mobile-sublist a' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'mobile_links_gap',
+			[
+				'label'      => esc_html__( 'Espacio entre enlaces móviles', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 0, 'max' => 3, 'step' => 0.125 ],
+					'px'  => [ 'min' => 0, 'max' => 48 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav .zfb-nav-mobile-list, {{WRAPPER}} .zfb-nav .zfb-nav-mobile-sublist' => 'gap: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
