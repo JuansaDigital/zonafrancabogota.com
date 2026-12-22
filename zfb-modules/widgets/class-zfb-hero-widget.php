@@ -398,24 +398,24 @@ final class Hero_Widget extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'title_color',
 			[
 				'label'     => esc_html__( 'Color título (Línea 1)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .zfb-hero-title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-hero-card .zfb-hero-title' => 'color: {{VALUE}};',
 				],
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'title_accent_color',
 			[
 				'label'     => esc_html__( 'Color título destacado (Línea 2)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .zfb-hero-title-accent' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-hero-card .zfb-hero-title-accent' => 'color: {{VALUE}};',
 				],
 			]
 		);

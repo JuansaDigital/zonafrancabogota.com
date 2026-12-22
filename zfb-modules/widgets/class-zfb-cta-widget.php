@@ -295,7 +295,7 @@ final class CTA_Widget extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'title_color',
 			[
 				'label'     => esc_html__( 'Color título (Línea 1)', 'zfb-modules' ),
@@ -306,7 +306,7 @@ final class CTA_Widget extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'title_accent_color',
 			[
 				'label'     => esc_html__( 'Color título destacado (Línea 2)', 'zfb-modules' ),

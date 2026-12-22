@@ -209,6 +209,11 @@
 }
 
 @media (max-width: 767px) {
+	.zfb-hero--style-3 .zfb-hero-title-accent,
+	.zfb-hero--style-4 .zfb-hero-title-accent {
+		color: var(--zfb-white);
+	}
+
 	.zfb-hero-card.is-no-roll-mobile .zfb-hero-btn-roll::after {
 		display: none;
 	}
