@@ -42,7 +42,7 @@ class Url_Tag extends Tag {
 			[
 				'label'   => esc_html__( 'Campo URL ZFB', 'zfb-modules' ),
 				'type'    => Controls_Manager::SELECT,
-				'options' => Content_Types::get_all_fields_options( [ 'url', 'text' ] ),
+				'options' => Content_Types::get_all_fields_options( [ 'url', 'file', 'text', 'relation' ] ),
 				'default' => '',
 			]
 		);
@@ -54,6 +54,21 @@ class Url_Tag extends Tag {
 			return;
 		}
 		$value = get_post_meta( get_the_ID(), sanitize_key( $key ), true );
+		$type  = Content_Types::get_field_type( $key );
+		if ( 'file' === $type && is_numeric( $value ) ) {
+			$file_url = wp_get_attachment_url( absint( $value ) );
+			if ( $file_url ) {
+				echo esc_url( (string) $file_url );
+			}
+			return;
+		}
+		if ( 'relation' === $type && is_numeric( $value ) ) {
+			$permalink = get_permalink( absint( $value ) );
+			if ( $permalink ) {
+				echo esc_url( (string) $permalink );
+			}
+			return;
+		}
 		if ( is_string( $value ) && '' !== $value ) {
 			echo esc_url( $value );
 		}

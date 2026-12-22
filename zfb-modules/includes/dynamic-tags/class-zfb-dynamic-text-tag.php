@@ -46,7 +46,7 @@ class Text_Tag extends Tag {
 			[
 				'label'   => esc_html__( 'Campo ZFB', 'zfb-modules' ),
 				'type'    => Controls_Manager::SELECT,
-				'options' => Content_Types::get_all_fields_options( [ 'text', 'textarea', 'number', 'date', 'select', 'checkbox' ] ),
+				'options' => Content_Types::get_all_fields_options( [ 'text', 'textarea', 'wysiwyg', 'number', 'date', 'select', 'checkbox', 'relation' ] ),
 				'default' => '',
 			]
 		);
@@ -70,6 +70,10 @@ class Text_Tag extends Tag {
 			return;
 		}
 		$value = get_post_meta( get_the_ID(), sanitize_key( $key ), true );
+		if ( is_numeric( $value ) && 'relation' === Content_Types::get_field_type( $key ) ) {
+			echo esc_html( get_the_title( absint( $value ) ) );
+			return;
+		}
 		if ( is_scalar( $value ) ) {
 			echo wp_kses_post( (string) $value );
 		}

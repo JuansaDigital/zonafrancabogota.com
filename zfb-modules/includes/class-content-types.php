@@ -79,6 +79,21 @@ final class Content_Types {
 		return $options;
 	}
 
+	/**
+	 * Devuelve el tipo de campo registrado para una clave meta dada.
+	 */
+	public static function get_field_type( string $meta_key ): string {
+		$meta_key = sanitize_key( $meta_key );
+		foreach ( self::get_field_groups() as $group ) {
+			foreach ( (array) ( $group['fields'] ?? [] ) as $field ) {
+				if ( ( $field['key'] ?? '' ) === $meta_key ) {
+					return (string) ( $field['type'] ?? 'text' );
+				}
+			}
+		}
+		return 'text';
+	}
+
 	public function register_dynamic_post_types(): void {
 		$cpts = self::get_cpts();
 		foreach ( $cpts as $slug => $cpt ) {
@@ -277,6 +292,79 @@ final class Content_Types {
 					echo '</div>';
 					break;
 
+				case 'file':
+					$file_id   = absint( $value );
+					$file_url  = $file_id ? (string) wp_get_attachment_url( $file_id ) : '';
+					$file_name = $file_id ? basename( (string) get_attached_file( $file_id ) ) : '';
+					echo '<div class="zfb-file-field" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">';
+					printf( '<input type="hidden" id="zfb_f_%1$s" name="%2$s" value="%3$d" class="zfb-file-id" />', esc_attr( $key ), $name, $file_id );
+					printf(
+						'<a href="%1$s" target="_blank" rel="noopener noreferrer" class="zfb-file-name" style="%2$s">%3$s</a>',
+						esc_url( $file_url ),
+						'' === $file_url ? 'display:none;' : '',
+						esc_html( $file_name )
+					);
+					echo '<button type="button" class="button zfb-file-select">' . esc_html__( 'Elegir archivo / PDF', 'zfb-modules' ) . '</button>';
+					echo '<button type="button" class="button zfb-file-clear"' . ( '' === $file_url ? ' style="display:none;"' : '' ) . '>' . esc_html__( 'Quitar', 'zfb-modules' ) . '</button>';
+					echo '</div>';
+					break;
+
+				case 'gallery':
+					$ids = array_filter( array_map( 'absint', explode( ',', (string) $value ) ) );
+					echo '<div class="zfb-gallery-field" style="display:flex;flex-direction:column;gap:8px;">';
+					printf( '<input type="hidden" id="zfb_f_%1$s" name="%2$s" value="%3$s" class="zfb-gallery-ids" />', esc_attr( $key ), $name, esc_attr( implode( ',', $ids ) ) );
+					echo '<div class="zfb-gallery-thumbs" style="display:flex;gap:8px;flex-wrap:wrap;">';
+					foreach ( $ids as $gid_item ) {
+						$thumb = (string) wp_get_attachment_image_url( $gid_item, 'thumbnail' );
+						if ( '' !== $thumb ) {
+							printf( '<img src="%s" style="width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid #dcdcde;" alt="" />', esc_url( $thumb ) );
+						}
+					}
+					echo '</div><div>';
+					echo '<button type="button" class="button zfb-gallery-select" style="margin-right:6px;">' . esc_html__( 'Elegir imágenes', 'zfb-modules' ) . '</button>';
+					echo '<button type="button" class="button zfb-gallery-clear"' . ( empty( $ids ) ? ' style="display:none;"' : '' ) . '>' . esc_html__( 'Limpiar galería', 'zfb-modules' ) . '</button>';
+					echo '</div></div>';
+					break;
+
+				case 'wysiwyg':
+					wp_editor(
+						(string) $value,
+						'zfb_ed_' . $key,
+						[
+							'textarea_name' => $name,
+							'textarea_rows' => 6,
+							'media_buttons' => false,
+						]
+					);
+					break;
+
+				case 'relation':
+					$target_pt = sanitize_key( trim( $opts ) );
+					if ( '' === $target_pt || ! post_type_exists( $target_pt ) ) {
+						$target_pt = 'post';
+					}
+					$rel_posts = get_posts(
+						[
+							'post_type'      => $target_pt,
+							'posts_per_page' => 100,
+							'post_status'    => 'publish',
+							'orderby'        => 'title',
+							'order'          => 'ASC',
+						]
+					);
+					printf( '<select id="zfb_f_%1$s" name="%2$s" class="regular-text">', esc_attr( $key ), $name );
+					echo '<option value="">— Seleccionar —</option>';
+					foreach ( $rel_posts as $rp ) {
+						printf(
+							'<option value="%1$d" %2$s>%3$s</option>',
+							(int) $rp->ID,
+							selected( absint( $value ), (int) $rp->ID, false ),
+							esc_html( $rp->post_title )
+						);
+					}
+					echo '</select>';
+					break;
+
 				default:
 					printf(
 						'<input type="text" id="zfb_f_%1$s" name="%2$s" value="%3$s" class="large-text" />',
@@ -337,11 +425,20 @@ final class Content_Types {
 					case 'textarea':
 						$clean = sanitize_textarea_field( $raw );
 						break;
+					case 'wysiwyg':
+						$clean = wp_kses_post( $raw );
+						break;
 					case 'url':
 						$clean = esc_url_raw( $raw );
 						break;
 					case 'image':
+					case 'file':
+					case 'relation':
 						$clean = (string) absint( $raw );
+						break;
+					case 'gallery':
+						$ids   = array_filter( array_map( 'absint', explode( ',', $raw ) ) );
+						$clean = implode( ',', $ids );
 						break;
 					case 'color':
 						$clean = sanitize_hex_color( $raw ) ?: '';
@@ -390,6 +487,50 @@ final class Content_Types {
 						var wrap=$(this).closest('.zfb-media-field');
 						wrap.find('.zfb-media-id').val('');
 						wrap.find('.zfb-media-preview').hide().attr('src','');
+						$(this).hide();
+					});
+					$(document).on('click','.zfb-file-select',function(e){
+						e.preventDefault();
+						var wrap=$(this).closest('.zfb-file-field');
+						var frame=wp.media({title:'Seleccionar archivo / PDF',button:{text:'Usar archivo'},multiple:false});
+						frame.on('select',function(){
+							var att=frame.state().get('selection').first().toJSON();
+							wrap.find('.zfb-file-id').val(att.id);
+							wrap.find('.zfb-file-name').attr('href',att.url).text(att.filename||att.title).show();
+							wrap.find('.zfb-file-clear').show();
+						});
+						frame.open();
+					});
+					$(document).on('click','.zfb-file-clear',function(e){
+						e.preventDefault();
+						var wrap=$(this).closest('.zfb-file-field');
+						wrap.find('.zfb-file-id').val('');
+						wrap.find('.zfb-file-name').hide().text('');
+						$(this).hide();
+					});
+					$(document).on('click','.zfb-gallery-select',function(e){
+						e.preventDefault();
+						var wrap=$(this).closest('.zfb-gallery-field');
+						var frame=wp.media({title:'Seleccionar imágenes de galería',button:{text:'Usar galería'},multiple:true,library:{type:'image'}});
+						frame.on('select',function(){
+							var ids=[], html='';
+							frame.state().get('selection').each(function(att){
+								var j=att.toJSON();
+								ids.push(j.id);
+								var url=(j.sizes&&j.sizes.thumbnail)?j.sizes.thumbnail.url:j.url;
+								html+='<img src=\"'+url+'\" style=\"width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid #dcdcde;\" alt=\"\" />';
+							});
+							wrap.find('.zfb-gallery-ids').val(ids.join(','));
+							wrap.find('.zfb-gallery-thumbs').html(html);
+							wrap.find('.zfb-gallery-clear').show();
+						});
+						frame.open();
+					});
+					$(document).on('click','.zfb-gallery-clear',function(e){
+						e.preventDefault();
+						var wrap=$(this).closest('.zfb-gallery-field');
+						wrap.find('.zfb-gallery-ids').val('');
+						wrap.find('.zfb-gallery-thumbs').empty();
 						$(this).hide();
 					});
 				});"
@@ -539,14 +680,22 @@ final class Content_Types {
 		$field_types = [
 			'text'     => __( 'Texto', 'zfb-modules' ),
 			'textarea' => __( 'Área de texto', 'zfb-modules' ),
+			'wysiwyg'  => __( 'Editor enriquecido (WYSIWYG)', 'zfb-modules' ),
 			'number'   => __( 'Número', 'zfb-modules' ),
 			'url'      => __( 'URL / Enlace', 'zfb-modules' ),
 			'image'    => __( 'Imagen (Media WP)', 'zfb-modules' ),
+			'gallery'  => __( 'Galería de imágenes', 'zfb-modules' ),
+			'file'     => __( 'Archivo / PDF descargable', 'zfb-modules' ),
 			'date'     => __( 'Fecha', 'zfb-modules' ),
 			'select'   => __( 'Selector (opciones)', 'zfb-modules' ),
+			'relation' => __( 'Relación con Post Type', 'zfb-modules' ),
 			'color'    => __( 'Color', 'zfb-modules' ),
 			'checkbox' => __( 'Checkbox (Sí/No)', 'zfb-modules' ),
 		];
+		$edit_cpt_slug = isset( $_GET['edit_cpt'] ) ? sanitize_key( (string) wp_unslash( $_GET['edit_cpt'] ) ) : '';
+		$edit_cpt      = ( '' !== $edit_cpt_slug && isset( $cpts[ $edit_cpt_slug ] ) ) ? $cpts[ $edit_cpt_slug ] : null;
+		$edit_fg_id    = isset( $_GET['edit_fg'] ) ? sanitize_key( (string) wp_unslash( $_GET['edit_fg'] ) ) : '';
+		$edit_fg       = ( '' !== $edit_fg_id && isset( $groups[ $edit_fg_id ] ) ) ? $groups[ $edit_fg_id ] : null;
 		?>
 		<div class="wrap zfb-admin-wrap">
 			<header class="zfb-admin-header">
@@ -577,46 +726,50 @@ final class Content_Types {
 
 			<?php if ( 'cpts' === $tab ) : ?>
 				<section class="zfb-admin-card" style="margin-bottom:20px;">
-					<h2 style="margin-top:0;"><?php esc_html_e( 'Crear Custom Post Type', 'zfb-modules' ); ?></h2>
+					<h2 style="margin-top:0;"><?php echo $edit_cpt ? esc_html__( 'Editar Custom Post Type', 'zfb-modules' ) : esc_html__( 'Crear Custom Post Type', 'zfb-modules' ); ?></h2>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 						<input type="hidden" name="action" value="zfb_save_cpt" />
 						<?php wp_nonce_field( 'zfb_save_cpt_action', 'zfb_cpt_nonce' ); ?>
+						<?php $cur_sup = $edit_cpt ? (array) ( $edit_cpt['supports'] ?? [] ) : [ 'title', 'editor', 'thumbnail', 'excerpt' ]; ?>
 						<table class="form-table">
 							<tr>
 								<th><label for="cpt_label"><?php esc_html_e( 'Nombre plural', 'zfb-modules' ); ?></label></th>
-								<td><input type="text" id="cpt_label" name="cpt_label" class="regular-text" required placeholder="Ej: Proyectos" /></td>
+								<td><input type="text" id="cpt_label" name="cpt_label" class="regular-text" required placeholder="Ej: Proyectos" value="<?php echo esc_attr( (string) ( $edit_cpt['label'] ?? '' ) ); ?>" /></td>
 							</tr>
 							<tr>
 								<th><label for="cpt_singular"><?php esc_html_e( 'Nombre singular', 'zfb-modules' ); ?></label></th>
-								<td><input type="text" id="cpt_singular" name="cpt_singular" class="regular-text" placeholder="Ej: Proyecto" /></td>
+								<td><input type="text" id="cpt_singular" name="cpt_singular" class="regular-text" placeholder="Ej: Proyecto" value="<?php echo esc_attr( (string) ( $edit_cpt['singular'] ?? '' ) ); ?>" /></td>
 							</tr>
 							<tr>
 								<th><label for="cpt_slug"><?php esc_html_e( 'Slug (URL)', 'zfb-modules' ); ?></label></th>
-								<td><input type="text" id="cpt_slug" name="cpt_slug" class="regular-text" required placeholder="Ej: proyectos" /></td>
+								<td><input type="text" id="cpt_slug" name="cpt_slug" class="regular-text" required placeholder="Ej: proyectos" value="<?php echo esc_attr( (string) ( $edit_cpt['slug'] ?? '' ) ); ?>" <?php echo $edit_cpt ? 'readonly' : ''; ?> /></td>
 							</tr>
 							<tr>
 								<th><label for="cpt_icon"><?php esc_html_e( 'Ícono Dashicon', 'zfb-modules' ); ?></label></th>
-								<td><input type="text" id="cpt_icon" name="cpt_icon" class="regular-text" value="dashicons-building" /></td>
+								<td><input type="text" id="cpt_icon" name="cpt_icon" class="regular-text" value="<?php echo esc_attr( (string) ( $edit_cpt['icon'] ?? 'dashicons-building' ) ); ?>" /></td>
 							</tr>
 							<tr>
 								<th><?php esc_html_e( 'Soportes', 'zfb-modules' ); ?></th>
 								<td>
-									<label style="margin-right:12px;"><input type="checkbox" name="cpt_supports[]" value="title" checked /> Título</label>
-									<label style="margin-right:12px;"><input type="checkbox" name="cpt_supports[]" value="editor" checked /> Editor</label>
-									<label style="margin-right:12px;"><input type="checkbox" name="cpt_supports[]" value="thumbnail" checked /> Imagen destacada</label>
-									<label style="margin-right:12px;"><input type="checkbox" name="cpt_supports[]" value="excerpt" checked /> Extracto</label>
-									<label><input type="checkbox" name="cpt_has_archive" value="1" checked /> Archivo (/slug/)</label>
+									<label style="margin-right:12px;"><input type="checkbox" name="cpt_supports[]" value="title" <?php checked( in_array( 'title', $cur_sup, true ) ); ?> /> Título</label>
+									<label style="margin-right:12px;"><input type="checkbox" name="cpt_supports[]" value="editor" <?php checked( in_array( 'editor', $cur_sup, true ) ); ?> /> Editor</label>
+									<label style="margin-right:12px;"><input type="checkbox" name="cpt_supports[]" value="thumbnail" <?php checked( in_array( 'thumbnail', $cur_sup, true ) ); ?> /> Imagen destacada</label>
+									<label style="margin-right:12px;"><input type="checkbox" name="cpt_supports[]" value="excerpt" <?php checked( in_array( 'excerpt', $cur_sup, true ) ); ?> /> Extracto</label>
+									<label><input type="checkbox" name="cpt_has_archive" value="1" <?php checked( ! $edit_cpt || ! empty( $edit_cpt['has_archive'] ) ); ?> /> Archivo (/slug/)</label>
 								</td>
 							</tr>
 							<tr>
 								<th><label for="cpt_tax_label"><?php esc_html_e( 'Taxonomía opcional', 'zfb-modules' ); ?></label></th>
 								<td>
-									<input type="text" id="cpt_tax_label" name="cpt_tax_label" placeholder="Ej: Categorías de Proyecto" style="margin-right:8px;" />
-									<input type="text" name="cpt_tax_slug" placeholder="Slug ej: categoria-proyecto" />
+									<input type="text" id="cpt_tax_label" name="cpt_tax_label" placeholder="Ej: Categorías de Proyecto" value="<?php echo esc_attr( (string) ( $edit_cpt['taxonomy_label'] ?? '' ) ); ?>" style="margin-right:8px;" />
+									<input type="text" name="cpt_tax_slug" placeholder="Slug ej: categoria-proyecto" value="<?php echo esc_attr( (string) ( $edit_cpt['taxonomy_slug'] ?? '' ) ); ?>" />
 								</td>
 							</tr>
 						</table>
-						<?php submit_button( __( 'Guardar Post Type', 'zfb-modules' ), 'primary zfb-admin-submit' ); ?>
+						<?php submit_button( $edit_cpt ? __( 'Actualizar Post Type', 'zfb-modules' ) : __( 'Guardar Post Type', 'zfb-modules' ), 'primary zfb-admin-submit', 'submit', false ); ?>
+						<?php if ( $edit_cpt ) : ?>
+							<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::MENU_SLUG . '&tab=cpts' ) ); ?>" class="button" style="margin-left:8px;"><?php esc_html_e( 'Cancelar', 'zfb-modules' ); ?></a>
+						<?php endif; ?>
 					</form>
 				</section>
 
@@ -634,6 +787,9 @@ final class Content_Types {
 										<td><code><?php echo esc_html( (string) $slug ); ?></code></td>
 										<td><?php echo ! empty( $cpt['taxonomy_label'] ) ? esc_html( (string) $cpt['taxonomy_label'] ) . ' (<code>' . esc_html( (string) $cpt['taxonomy_slug'] ) . '</code>)' : '—'; ?></td>
 										<td>
+											<a class="button button-small" style="margin-right:6px;" href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::MENU_SLUG . '&tab=cpts&edit_cpt=' . rawurlencode( (string) $slug ) ) ); ?>">
+												<?php esc_html_e( 'Editar', 'zfb-modules' ); ?>
+											</a>
 											<a class="button button-small" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=zfb_delete_cpt&slug=' . rawurlencode( (string) $slug ) ), 'zfb_delete_cpt_action' ) ); ?>" onclick="return confirm('¿Eliminar este Post Type?');">
 												<?php esc_html_e( 'Eliminar', 'zfb-modules' ); ?>
 											</a>
@@ -646,14 +802,16 @@ final class Content_Types {
 				</section>
 			<?php else : ?>
 				<section class="zfb-admin-card" style="margin-bottom:20px;">
-					<h2 style="margin-top:0;"><?php esc_html_e( 'Crear Grupo de Campos Personalizados', 'zfb-modules' ); ?></h2>
+					<h2 style="margin-top:0;"><?php echo $edit_fg ? esc_html__( 'Editar Grupo de Campos', 'zfb-modules' ) : esc_html__( 'Crear Grupo de Campos Personalizados', 'zfb-modules' ); ?></h2>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 						<input type="hidden" name="action" value="zfb_save_field_group" />
+						<input type="hidden" name="fg_id" value="<?php echo esc_attr( $edit_fg_id ); ?>" />
 						<?php wp_nonce_field( 'zfb_save_fg_action', 'zfb_fg_nonce' ); ?>
+						<?php $cur_pts = $edit_fg ? (array) ( $edit_fg['post_types'] ?? [] ) : []; ?>
 						<table class="form-table">
 							<tr>
 								<th><label for="fg_title"><?php esc_html_e( 'Nombre del grupo', 'zfb-modules' ); ?></label></th>
-								<td><input type="text" id="fg_title" name="fg_title" class="regular-text" required placeholder="Ej: Datos del Proyecto" /></td>
+								<td><input type="text" id="fg_title" name="fg_title" class="regular-text" required placeholder="Ej: Datos del Proyecto" value="<?php echo esc_attr( (string) ( $edit_fg['title'] ?? '' ) ); ?>" /></td>
 							</tr>
 							<tr>
 								<th><?php esc_html_e( 'Asignar a Post Types', 'zfb-modules' ); ?></th>
@@ -661,7 +819,7 @@ final class Content_Types {
 									<?php foreach ( $all_pts as $pt_slug => $pt_obj ) : ?>
 										<?php if ( 'attachment' === $pt_slug ) { continue; } ?>
 										<label style="margin-right:14px;display:inline-block;margin-bottom:6px;">
-											<input type="checkbox" name="fg_post_types[]" value="<?php echo esc_attr( $pt_slug ); ?>" />
+											<input type="checkbox" name="fg_post_types[]" value="<?php echo esc_attr( $pt_slug ); ?>" <?php checked( in_array( $pt_slug, $cur_pts, true ) ); ?> />
 											<?php echo esc_html( $pt_obj->labels->name ); ?> (<code><?php echo esc_html( $pt_slug ); ?></code>)
 										</label>
 									<?php endforeach; ?>
@@ -670,22 +828,32 @@ final class Content_Types {
 						</table>
 
 						<h3><?php esc_html_e( 'Campos del grupo', 'zfb-modules' ); ?></h3>
+						<?php
+						$rows = ( $edit_fg && ! empty( $edit_fg['fields'] ) )
+							? (array) $edit_fg['fields']
+							: [ [ 'label' => '', 'key' => '', 'type' => 'text', 'options' => '' ] ];
+						?>
 						<div id="zfb-fields-repeater" style="display:grid;gap:10px;margin-bottom:14px;">
-							<div class="zfb-field-row" style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr auto;gap:8px;align-items:center;">
-								<input type="text" name="field_label[]" placeholder="Etiqueta (ej: Área m²)" required />
-								<input type="text" name="field_key[]" placeholder="Slug meta (ej: zfb_area)" />
-								<select name="field_type[]">
-									<?php foreach ( $field_types as $t_key => $t_label ) : ?>
-										<option value="<?php echo esc_attr( $t_key ); ?>"><?php echo esc_html( $t_label ); ?></option>
-									<?php endforeach; ?>
-								</select>
-								<input type="text" name="field_options[]" placeholder="Opciones (solo Select, separadas por salto)" />
-								<button type="button" class="button zfb-remove-row">×</button>
-							</div>
+							<?php foreach ( $rows as $row ) : ?>
+								<div class="zfb-field-row" style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr auto;gap:8px;align-items:center;">
+									<input type="text" name="field_label[]" placeholder="Etiqueta (ej: Área m²)" value="<?php echo esc_attr( (string) ( $row['label'] ?? '' ) ); ?>" required />
+									<input type="text" name="field_key[]" placeholder="Slug meta (ej: zfb_area)" value="<?php echo esc_attr( (string) ( $row['key'] ?? '' ) ); ?>" />
+									<select name="field_type[]">
+										<?php foreach ( $field_types as $t_key => $t_label ) : ?>
+											<option value="<?php echo esc_attr( $t_key ); ?>" <?php selected( (string) ( $row['type'] ?? 'text' ), $t_key ); ?>><?php echo esc_html( $t_label ); ?></option>
+										<?php endforeach; ?>
+									</select>
+									<input type="text" name="field_options[]" placeholder="Opciones (Select) o slug Post Type (Relación)" value="<?php echo esc_attr( (string) ( $row['options'] ?? '' ) ); ?>" />
+									<button type="button" class="button zfb-remove-row">×</button>
+								</div>
+							<?php endforeach; ?>
 						</div>
 						<p><button type="button" class="button" id="zfb-add-field-row">+ <?php esc_html_e( 'Añadir campo', 'zfb-modules' ); ?></button></p>
 
-						<?php submit_button( __( 'Guardar Grupo de Campos', 'zfb-modules' ), 'primary zfb-admin-submit' ); ?>
+						<?php submit_button( $edit_fg ? __( 'Actualizar Grupo de Campos', 'zfb-modules' ) : __( 'Guardar Grupo de Campos', 'zfb-modules' ), 'primary zfb-admin-submit', 'submit', false ); ?>
+						<?php if ( $edit_fg ) : ?>
+							<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::MENU_SLUG . '&tab=fields' ) ); ?>" class="button" style="margin-left:8px;"><?php esc_html_e( 'Cancelar', 'zfb-modules' ); ?></a>
+						<?php endif; ?>
 					</form>
 				</section>
 
@@ -711,6 +879,9 @@ final class Content_Types {
 											?>
 										</td>
 										<td>
+											<a class="button button-small" style="margin-right:6px;" href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::MENU_SLUG . '&tab=fields&edit_fg=' . rawurlencode( (string) $gid ) ) ); ?>">
+												<?php esc_html_e( 'Editar', 'zfb-modules' ); ?>
+											</a>
 											<a class="button button-small" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=zfb_delete_field_group&id=' . rawurlencode( (string) $gid ) ), 'zfb_delete_fg_action' ) ); ?>" onclick="return confirm('¿Eliminar este grupo de campos?');">
 												<?php esc_html_e( 'Eliminar', 'zfb-modules' ); ?>
 											</a>

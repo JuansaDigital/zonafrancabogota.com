@@ -301,11 +301,13 @@ final class Plugin
 		require_once ZFB_MODULES_PATH . 'includes/dynamic-tags/class-zfb-dynamic-image-tag.php';
 		require_once ZFB_MODULES_PATH . 'includes/dynamic-tags/class-zfb-dynamic-url-tag.php';
 		require_once ZFB_MODULES_PATH . 'includes/dynamic-tags/class-zfb-dynamic-color-tag.php';
+		require_once ZFB_MODULES_PATH . 'includes/dynamic-tags/class-zfb-dynamic-gallery-tag.php';
 
 		$dynamic_tags_manager->register(new \ZFB_Modules\Dynamic_Tags\Text_Tag());
 		$dynamic_tags_manager->register(new \ZFB_Modules\Dynamic_Tags\Image_Tag());
 		$dynamic_tags_manager->register(new \ZFB_Modules\Dynamic_Tags\Url_Tag());
 		$dynamic_tags_manager->register(new \ZFB_Modules\Dynamic_Tags\Color_Tag());
+		$dynamic_tags_manager->register(new \ZFB_Modules\Dynamic_Tags\Gallery_Tag());
 	}
 
 	public function admin_notice_missing_elementor(): void
