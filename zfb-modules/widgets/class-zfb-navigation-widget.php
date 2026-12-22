@@ -633,6 +633,22 @@ final class Navigation_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'mega_menu_duration',
+			[
+				'label'      => esc_html__( 'Velocidad de apertura (ms)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'ms' ],
+				'range'      => [
+					'ms' => [ 'min' => 200, 'max' => 1500, 'step' => 50 ],
+				],
+				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-nav-mega' => '--zfb-mega-duration: {{SIZE}}ms;',
+				],
+			]
+		);
+
 		$this->add_responsive_control(
 			'mega_padding',
 			[
