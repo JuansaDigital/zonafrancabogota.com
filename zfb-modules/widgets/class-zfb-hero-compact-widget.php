@@ -122,6 +122,17 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'mini_mode',
+			[
+				'label'        => esc_html__( 'Modo Mini Reducido (altura tipo banner)', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+				'description'  => esc_html__( 'Activa una altura más compacta (~32svh en PC) ideal para banners de subpáginas como Bodegas.', 'zfb-modules' ),
+			]
+		);
+
+		$this->add_control(
 			'eyebrow',
 			[
 				'label'       => esc_html__( 'Eyebrow', 'zfb-modules' ),
@@ -742,6 +753,9 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 		$enable_roll_mb = 'yes' === ( $settings['enable_btn_roll_mobile'] ?? '' );
 
 		$root_classes = 'zfb-module zfb-hc zfb-hc--' . $style;
+		if ( 'yes' === ( $settings['mini_mode'] ?? '' ) ) {
+			$root_classes .= ' is-mini';
+		}
 		if ( ! $enable_roll ) {
 			$root_classes .= ' is-no-roll';
 		}
