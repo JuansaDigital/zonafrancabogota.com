@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget Elementor: ZFB InternacionalizaciÃ³n (Mapa interactivo con zoom y panel Glassmorphism).
+ * Widget Elementor: ZFB Internacionalización (Mapa interactivo con zoom y panel Glassmorphism).
  *
  * @package ZFB_Modules
  */
@@ -25,7 +25,7 @@ class ZFB_International_Widget extends Widget_Base {
 	}
 
 	public function get_title(): string {
-		return esc_html__( 'ZFB InternacionalizaciÃ³n', 'zfb-modules' );
+		return esc_html__( 'ZFB Internacionalización', 'zfb-modules' );
 	}
 
 	public function get_icon(): string {
@@ -63,11 +63,11 @@ class ZFB_International_Widget extends Widget_Base {
 		$this->add_control(
 			'heading',
 			[
-				'label'       => esc_html__( 'TÃ­tulo', 'zfb-modules' ),
+				'label'       => esc_html__( 'Título', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'        => 2,
-				'default'     => "Una visiÃ³n empresarial\nde alcance internacional",
+				'default'     => "Una visión empresarial\nde alcance internacional",
 				'label_block' => true,
 			]
 		);
@@ -75,7 +75,7 @@ class ZFB_International_Widget extends Widget_Base {
 		$this->add_control(
 			'heading_tag',
 			[
-				'label'   => esc_html__( 'Etiqueta HTML del tÃ­tulo', 'zfb-modules' ),
+				'label'   => esc_html__( 'Etiqueta HTML del título', 'zfb-modules' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h2',
 				'options' => [
@@ -89,11 +89,11 @@ class ZFB_International_Widget extends Widget_Base {
 		$this->add_control(
 			'description',
 			[
-				'label'       => esc_html__( 'DescripciÃ³n', 'zfb-modules' ),
+				'label'       => esc_html__( 'Descripción', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'        => 4,
-				'default'     => 'Grupo ZFB amplÃ­a su presencia mÃ¡s allÃ¡ de las fronteras colombianas, llevando experiencia y conocimiento en soluciones inmobiliarias y de comercio exterior a nuevos mercados, consolidando su proyecciÃ³n internacional.',
+				'default'     => 'Grupo ZFB amplía su presencia más allá de las fronteras colombianas, llevando experiencia y conocimiento en soluciones inmobiliarias y de comercio exterior a nuevos mercados, consolidando su proyección internacional.',
 				'label_block' => true,
 			]
 		);
@@ -102,7 +102,7 @@ class ZFB_International_Widget extends Widget_Base {
 			'custom_map',
 			[
 				'label'       => esc_html__( 'Mapa personalizado (SVG o imagen opcional)', 'zfb-modules' ),
-				'description' => esc_html__( 'Si se deja vacÃ­o, usa el mapa vectorial SVG nativo de Grupo ZFB.', 'zfb-modules' ),
+				'description' => esc_html__( 'Si se deja vacío, usa el mapa vectorial SVG nativo de Grupo ZFB.', 'zfb-modules' ),
 				'type'        => Controls_Manager::MEDIA,
 				'dynamic'     => [ 'active' => true ],
 				'default'     => [ 'url' => '' ],
@@ -112,7 +112,7 @@ class ZFB_International_Widget extends Widget_Base {
 		$this->add_control(
 			'back_label',
 			[
-				'label'   => esc_html__( 'Texto del botÃ³n Volver', 'zfb-modules' ),
+				'label'   => esc_html__( 'Texto del botón Volver', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 				'default' => 'Volver',
@@ -122,12 +122,12 @@ class ZFB_International_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   CONTENIDO 2: PAÃSES (REPEATER)
+		   CONTENIDO 2: PAÍSES (REPEATER)
 		   ===================================================================== */
 		$this->start_controls_section(
 			'section_countries',
 			[
-				'label' => esc_html__( 'PaÃ­ses en el mapa', 'zfb-modules' ),
+				'label' => esc_html__( 'Países en el mapa', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -137,7 +137,7 @@ class ZFB_International_Widget extends Widget_Base {
 		$repeater->add_control(
 			'name',
 			[
-				'label'       => esc_html__( 'Nombre del paÃ­s', 'zfb-modules' ),
+				'label'       => esc_html__( 'Nombre del país', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 				'default'     => 'Colombia',
@@ -148,7 +148,7 @@ class ZFB_International_Widget extends Widget_Base {
 		$repeater->add_control(
 			'description',
 			[
-				'label'       => esc_html__( 'DescripciÃ³n', 'zfb-modules' ),
+				'label'       => esc_html__( 'Descripción', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'        => 4,
@@ -202,41 +202,41 @@ class ZFB_International_Widget extends Widget_Base {
 		$this->add_control(
 			'countries',
 			[
-				'label'       => esc_html__( 'PaÃ­ses', 'zfb-modules' ),
+				'label'       => esc_html__( 'Países', 'zfb-modules' ),
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'title_field' => '{{{ name }}}',
 				'default'     => [
 					[
 						'name'        => 'Estados Unidos',
-						'description' => 'DiversificaciÃ³n del portafolio internacional a travÃ©s de vehÃ­culos de inversiÃ³n inmobiliaria, de la mano de aliados estratÃ©gicos especializados, accediendo a nuevas oportunidades de negocio y generaciÃ³n de valor en uno de los mercados mÃ¡s consolidados del mundo.',
+						'description' => 'Diversificación del portafolio internacional a través de vehículos de inversión inmobiliaria, de la mano de aliados estratégicos especializados, accediendo a nuevas oportunidades de negocio y generación de valor en uno de los mercados más consolidados del mundo.',
 						'lat'         => 38.5,
 						'lng'         => -97.0,
 						'zoom'        => [ 'size' => 5 ],
 					],
 					[
-						'name'        => 'MÃ©xico',
-						'description' => 'Promueve la internacionalizaciÃ³n y la expansiÃ³n de negocios en uno de los mercados mÃ¡s estratÃ©gicos de AmÃ©rica Latina.',
+						'name'        => 'México',
+						'description' => 'Promueve la internacionalización y la expansión de negocios en uno de los mercados más estratégicos de América Latina.',
 						'lat'         => 23.6,
 						'lng'         => -102.5,
 						'zoom'        => [ 'size' => 5 ],
 					],
 					[
 						'name'        => 'Guatemala',
-						'description' => 'Ofrece consultorÃ­a especializada en gerencia de proyectos de construcciÃ³n, aportando experiencia tÃ©cnica y estratÃ©gica para garantizar una gestiÃ³n eficiente de las inversiones.',
+						'description' => 'Ofrece consultoría especializada en gerencia de proyectos de construcción, aportando experiencia técnica y estratégica para garantizar una gestión eficiente de las inversiones.',
 						'lat'         => 15.6,
 						'lng'         => -90.3,
 						'zoom'        => [ 'size' => 7 ],
 					],
 					[
 						'name'        => 'Jamaica',
-						'description' => 'Aporta su experiencia en consultorÃ­a para la ejecuciÃ³n de proyectos constructivos, consolidando su presencia en el Caribe.',
+						'description' => 'Aporta su experiencia en consultoría para la ejecución de proyectos constructivos, consolidando su presencia en el Caribe.',
 						'lat'         => 18.1,
 						'lng'         => -77.3,
 						'zoom'        => [ 'size' => 7 ],
 					],
 					[
-						'name'        => 'PanamÃ¡',
+						'name'        => 'Panamá',
 						'description' => 'Desarrolla la gerencia de proyectos y soluciones especializadas dentro y fuera de zonas francas, aprovechando su conectividad global.',
 						'lat'         => 8.6,
 						'lng'         => -80.1,
@@ -244,7 +244,7 @@ class ZFB_International_Widget extends Widget_Base {
 					],
 					[
 						'name'        => 'Colombia',
-						'description' => 'LÃ­der en el desarrollo y operaciÃ³n de zonas francas, con soluciones integrales en consultorÃ­a empresarial, gestiÃ³n inmobiliaria, gerencia de proyectos y construcciÃ³n.',
+						'description' => 'Líder en el desarrollo y operación de zonas francas, con soluciones integrales en consultoría empresarial, gestión inmobiliaria, gerencia de proyectos y construcción.',
 						'lat'         => 4.7,
 						'lng'         => -74.1,
 						'zoom'        => [ 'size' => 6 ],
@@ -358,12 +358,12 @@ class ZFB_International_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 2: TIPOGRAFÃA
+		   ESTILO 2: TIPOGRAFÍA
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_typography',
 			[
-				'label' => esc_html__( 'TipografÃ­a y colores', 'zfb-modules' ),
+				'label' => esc_html__( 'Tipografía y colores', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -372,7 +372,7 @@ class ZFB_International_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'heading_typography',
-				'label'    => esc_html__( 'TipografÃ­a del tÃ­tulo', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía del título', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-intl-heading',
 			]
 		);
@@ -380,7 +380,7 @@ class ZFB_International_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'heading_color',
 			[
-				'label'     => esc_html__( 'Color del tÃ­tulo', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color del título', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-intl-heading' => 'color: {{VALUE}};',
@@ -392,7 +392,7 @@ class ZFB_International_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'desc_typography',
-				'label'    => esc_html__( 'TipografÃ­a de descripciÃ³n', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía de descripción', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-intl-desc',
 			]
 		);
@@ -460,7 +460,7 @@ class ZFB_International_Widget extends Widget_Base {
 					<div class="zfb-intl-stage" data-intl-stage>
 						<div class="zfb-intl-map" data-intl-map aria-label="<?php esc_attr_e( 'Mapa de presencia internacional Grupo ZFB', 'zfb-modules' ); ?>"></div>
 
-						<!-- Tarjeta flotante de paÃ­s (Glassmorphism) -->
+						<!-- Tarjeta flotante de país (Glassmorphism) -->
 						<aside class="zfb-intl-card" data-intl-card aria-hidden="true">
 							<div class="zfb-intl-card-media" data-intl-media>
 								<img src="" alt="" class="zfb-intl-card-img" data-intl-img style="display:none;" />

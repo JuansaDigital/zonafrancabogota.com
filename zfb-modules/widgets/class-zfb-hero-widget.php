@@ -1,8 +1,8 @@
 <?php
 /**
  * Widget de Elementor: ZFB Hero Principal.
- * Incluye foto LCP optimizada, 3 cÃ¡psulas animadas de entrada, altura en vh/dvh
- * y botÃ³n con Glassmorphism en mÃ³vil + sÃ³lido blanco con text-roll en desktop.
+ * Incluye foto LCP optimizada, 3 cápsulas animadas de entrada, altura en vh/dvh
+ * y botón con Glassmorphism en móvil + sólido blanco con text-roll en desktop.
  *
  * @package ZFB_Modules
  */
@@ -120,17 +120,17 @@ final class Hero_Widget extends Widget_Base {
 				'label'   => esc_html__( 'Imagen de fondo / Respaldo (poster)', 'zfb-modules' ),
 				'type'    => Controls_Manager::MEDIA,
 				'dynamic'     => [ 'active' => true ],
-				'default' => [ 'url' => '' ],
+				'default' => \ZFB_Modules\Plugin::get_default_media( 'hero-zfb.webp' ),
 			]
 		);
 
 		$this->add_control(
 			'badge_logo',
 			[
-				'label'     => esc_html__( 'Sello / Logo sobre el tÃ­tulo (opcional, usa Historias que inspiran)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Sello / Logo sobre el título (opcional, usa Historias que inspiran)', 'zfb-modules' ),
 				'type'      => Controls_Manager::MEDIA,
 				'dynamic'     => [ 'active' => true ],
-				'default'   => [ 'url' => '' ],
+				'default'   => \ZFB_Modules\Plugin::get_default_media( 'logo-cultura.png' ),
 				'condition' => [ 'hero_style' => 'style-3' ],
 			]
 		);
@@ -141,14 +141,14 @@ final class Hero_Widget extends Widget_Base {
 				'label'   => esc_html__( 'Texto alternativo (SEO alt)', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
-				'default' => esc_html__( 'Vista aÃ©rea de Zona Franca de BogotÃ¡', 'zfb-modules' ),
+				'default' => esc_html__( 'Vista aérea de Zona Franca de Bogotá', 'zfb-modules' ),
 			]
 		);
 
 		$this->add_control(
 			'title_line_1',
 			[
-				'label'     => esc_html__( 'TÃ­tulo (LÃ­nea 1)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Título (Línea 1)', 'zfb-modules' ),
 				'type'      => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 				'default'   => esc_html__( 'Ecosistema empresarial que', 'zfb-modules' ),
@@ -159,17 +159,17 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_control(
 			'title_line_2',
 			[
-				'label'   => esc_html__( 'TÃ­tulo destacado (LÃ­nea 2)', 'zfb-modules' ),
+				'label'   => esc_html__( 'Título destacado (Línea 2)', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
-				'default' => esc_html__( 'impulsa el desarrollo del paÃ­s', 'zfb-modules' ),
+				'default' => esc_html__( 'impulsa el desarrollo del país', 'zfb-modules' ),
 			]
 		);
 
 		$this->add_control(
 			'title_tag',
 			[
-				'label'   => esc_html__( 'Etiqueta HTML del tÃ­tulo', 'zfb-modules' ),
+				'label'   => esc_html__( 'Etiqueta HTML del título', 'zfb-modules' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h1',
 				'options' => [
@@ -183,7 +183,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_control(
 			'title_inline',
 			[
-				'label'        => esc_html__( 'TÃ­tulo destacado en la misma lÃ­nea (inline)', 'zfb-modules' ),
+				'label'        => esc_html__( 'Título destacado en la misma línea (inline)', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -193,18 +193,18 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_control(
 			'description',
 			[
-				'label'   => esc_html__( 'DescripciÃ³n', 'zfb-modules' ),
+				'label'   => esc_html__( 'Descripción', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'    => 4,
-				'default' => esc_html__( 'Grupo ZFB integra operaciÃ³n de zonas francas, construcciÃ³n y comercializaciÃ³n de infraestructura inmobiliaria industrial y logÃ­stica, y consultorÃ­a especializada para acompaÃ±ar a las empresas en todas las etapas de su operaciÃ³n.', 'zfb-modules' ),
+				'default' => esc_html__( 'Grupo ZFB integra operación de zonas francas, construcción y comercialización de infraestructura inmobiliaria industrial y logística, y consultoría especializada para acompañar a las empresas en todas las etapas de su operación.', 'zfb-modules' ),
 			]
 		);
 
 		$this->add_control(
 			'show_button',
 			[
-				'label'        => esc_html__( 'Mostrar botÃ³n', 'zfb-modules' ),
+				'label'        => esc_html__( 'Mostrar botón', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -215,7 +215,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_control(
 			'btn_label',
 			[
-				'label'     => esc_html__( 'Texto del botÃ³n', 'zfb-modules' ),
+				'label'     => esc_html__( 'Texto del botón', 'zfb-modules' ),
 				'type'      => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 				'default'   => esc_html__( 'Conozca Grupo ZFB', 'zfb-modules' ),
@@ -226,7 +226,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_control(
 			'btn_url',
 			[
-				'label'     => esc_html__( 'Enlace del botÃ³n', 'zfb-modules' ),
+				'label'     => esc_html__( 'Enlace del botón', 'zfb-modules' ),
 				'type'      => Controls_Manager::URL,
 				'dynamic'     => [ 'active' => true ],
 				'default'   => [ 'url' => '#nosotros' ],
@@ -237,7 +237,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_control(
 			'show_shapes',
 			[
-				'label'        => esc_html__( 'Mostrar cÃ¡psulas animadas de entrada', 'zfb-modules' ),
+				'label'        => esc_html__( 'Mostrar cápsulas animadas de entrada', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -248,12 +248,12 @@ final class Hero_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 1: CONTENEDOR, ALTURA Y MÃRGENES
+		   ESTILO 1: CONTENEDOR, ALTURA Y MÁRGENES
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_container',
 			[
-				'label' => esc_html__( 'Contenedor, altura y mÃ¡rgenes', 'zfb-modules' ),
+				'label' => esc_html__( 'Contenedor, altura y márgenes', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -266,7 +266,7 @@ final class Hero_Widget extends Widget_Base {
 				'default'              => 'wide',
 				'options'              => [
 					'default' => esc_html__( 'Default UI Kit', 'zfb-modules' ),
-					'wide'    => esc_html__( 'Wide (mÃ¡s pegado al borde)', 'zfb-modules' ),
+					'wide'    => esc_html__( 'Wide (más pegado al borde)', 'zfb-modules' ),
 					'flush'   => esc_html__( 'Hasta el borde (0)', 'zfb-modules' ),
 				],
 				'selectors_dictionary' => [
@@ -300,7 +300,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'hero_min_height',
 			[
-				'label'      => esc_html__( 'Altura mÃ­nima (vh / dvh / px)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Altura mínima (vh / dvh / px)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'vh', 'dvh', 'px' ],
 				'range'      => [
@@ -391,7 +391,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_control(
 			'shapes_duration',
 			[
-				'label'      => esc_html__( 'Velocidad animaciÃ³n cÃ¡psulas (ms)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Velocidad animación cápsulas (ms)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
@@ -408,7 +408,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'badge_logo_size',
 			[
-				'label'      => esc_html__( 'TamaÃ±o del sello / logo (Estilo 3)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Tamaño del sello / logo (Estilo 3)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'rem', 'px' ],
 				'range'      => [
@@ -425,12 +425,12 @@ final class Hero_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 2: TIPOGRAFÃA Y COLORES
+		   ESTILO 2: TIPOGRAFÍA Y COLORES
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_typography',
 			[
-				'label' => esc_html__( 'TÃ­tulo y descripciÃ³n', 'zfb-modules' ),
+				'label' => esc_html__( 'Título y descripción', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -439,7 +439,7 @@ final class Hero_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'label'    => esc_html__( 'TipografÃ­a del tÃ­tulo', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía del título', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-hero-title',
 			]
 		);
@@ -447,7 +447,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'title_color',
 			[
-				'label'     => esc_html__( 'Color tÃ­tulo (LÃ­nea 1)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color título (Línea 1)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-hero-card .zfb-hero-title' => 'color: {{VALUE}};',
@@ -458,7 +458,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'title_accent_color',
 			[
-				'label'     => esc_html__( 'Color tÃ­tulo destacado (LÃ­nea 2)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color título destacado (Línea 2)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-hero-card .zfb-hero-title-accent' => 'color: {{VALUE}};',
@@ -470,7 +470,7 @@ final class Hero_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'desc_typography',
-				'label'    => esc_html__( 'TipografÃ­a descripciÃ³n', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía descripción', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-hero-desc',
 			]
 		);
@@ -478,7 +478,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_control(
 			'desc_color',
 			[
-				'label'     => esc_html__( 'Color descripciÃ³n', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color descripción', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-hero-desc' => 'color: {{VALUE}};',
@@ -489,12 +489,12 @@ final class Hero_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 3: BOTÃ“N HERO (ESTÃNDAR UNIVERSAL + GLASSMORPHISM MÃ“VIL)
+		   ESTILO 3: BOTÓN HERO (ESTÁNDAR UNIVERSAL + GLASSMORPHISM MÓVIL)
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_button',
 			[
-				'label' => esc_html__( 'BotÃ³n Hero', 'zfb-modules' ),
+				'label' => esc_html__( 'Botón Hero', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -555,7 +555,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_control(
 			'btn_border_color',
 			[
-				'label'     => esc_html__( 'Color de borde del botÃ³n', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color de borde del botón', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-hero a.zfb-hero-btn' => 'border-color: {{VALUE}};',
@@ -566,7 +566,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_control(
 			'btn_icon_bg',
 			[
-				'label'     => esc_html__( 'Fondo del cÃ­rculo Ã­cono', 'zfb-modules' ),
+				'label'     => esc_html__( 'Fondo del círculo ícono', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-hero .zfb-hero-btn-icon' => 'background-color: {{VALUE}};',
@@ -616,7 +616,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'btn_icon_box_size',
 			[
-				'label'      => esc_html__( 'TamaÃ±o del cÃ­rculo Ã­cono', 'zfb-modules' ),
+				'label'      => esc_html__( 'Tamaño del círculo ícono', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'rem' ],
 				'range'      => [
@@ -632,7 +632,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'btn_icon_svg_size',
 			[
-				'label'      => esc_html__( 'TamaÃ±o de la flecha', 'zfb-modules' ),
+				'label'      => esc_html__( 'Tamaño de la flecha', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'rem' ],
 				'range'      => [
@@ -648,7 +648,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_control(
 			'enable_btn_roll',
 			[
-				'label'        => esc_html__( 'AnimaciÃ³n text-roll al hacer hover', 'zfb-modules' ),
+				'label'        => esc_html__( 'Animación text-roll al hacer hover', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -659,7 +659,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_control(
 			'enable_btn_roll_mobile',
 			[
-				'label'        => esc_html__( 'AnimaciÃ³n text-roll en mÃ³vil', 'zfb-modules' ),
+				'label'        => esc_html__( 'Animación text-roll en móvil', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -670,7 +670,7 @@ final class Hero_Widget extends Widget_Base {
 		$this->add_control(
 			'btn_roll_duration',
 			[
-				'label'      => esc_html__( 'Velocidad de animaciÃ³n (ms)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Velocidad de animación (ms)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
@@ -714,7 +714,7 @@ final class Hero_Widget extends Widget_Base {
 			'style-4' => ZFB_MODULES_URL . 'assets/img/hero-sostenibilidad.webp',
 		];
 		$bg_url             = ! empty( $settings['bg_image']['url'] ) ? (string) $settings['bg_image']['url'] : $default_images[ $hero_style ];
-		$bg_alt             = (string) ( $settings['bg_image_alt'] ?? 'Grupo Zona Franca de BogotÃ¡' );
+		$bg_alt             = (string) ( $settings['bg_image_alt'] ?? 'Grupo Zona Franca de Bogotá' );
 		$badge_url          = ! empty( $settings['badge_logo']['url'] ) ? (string) $settings['badge_logo']['url'] : ZFB_MODULES_URL . 'assets/img/logo-cultura.png';
 		$title_1            = (string) ( $settings['title_line_1'] ?? '' );
 		$title_2            = (string) ( $settings['title_line_2'] ?? '' );

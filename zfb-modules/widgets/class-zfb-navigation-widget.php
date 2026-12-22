@@ -1,8 +1,8 @@
 <?php
 /**
- * Widget de Elementor: ZFB NavegaciÃ³n conectado a Apariencia -> MenÃºs de WordPress.
- * Soporta 3 niveles (Barra principal, Mega MenÃº de columnas con descripciÃ³n y Subenlaces)
- * mÃ¡s botÃ³n Contacto configurable desde el widget.
+ * Widget de Elementor: ZFB Navegación conectado a Apariencia -> Menús de WordPress.
+ * Soporta 3 niveles (Barra principal, Mega Menú de columnas con descripción y Subenlaces)
+ * más botón Contacto configurable desde el widget.
  *
  * @package ZFB_Modules
  */
@@ -26,7 +26,7 @@ final class Navigation_Widget extends Widget_Base {
 	}
 
 	public function get_title(): string {
-		return esc_html__( 'ZFB NavegaciÃ³n', 'zfb-modules' );
+		return esc_html__( 'ZFB Navegación', 'zfb-modules' );
 	}
 
 	public function get_icon(): string {
@@ -50,13 +50,13 @@ final class Navigation_Widget extends Widget_Base {
 	}
 
 	/**
-	 * Devuelve los menÃºs registrados en WordPress (Apariencia -> MenÃºs).
+	 * Devuelve los menús registrados en WordPress (Apariencia -> Menús).
 	 *
 	 * @return array<string, string>
 	 */
 	private function get_available_menus(): array {
 		$menus   = wp_get_nav_menus();
-		$options = [ '' => esc_html__( 'Seleccionar menÃº...', 'zfb-modules' ) ];
+		$options = [ '' => esc_html__( 'Seleccionar menú...', 'zfb-modules' ) ];
 
 		if ( ! is_wp_error( $menus ) && ! empty( $menus ) ) {
 			foreach ( $menus as $menu ) {
@@ -69,12 +69,12 @@ final class Navigation_Widget extends Widget_Base {
 
 	protected function register_controls(): void {
 		/* =====================================================================
-		   1. MENÃš DE WORDPRESS
+		   1. MENÚ DE WORDPRESS
 		   ===================================================================== */
 		$this->start_controls_section(
 			'section_menu',
 			[
-				'label' => esc_html__( 'MenÃº de WordPress', 'zfb-modules' ),
+				'label' => esc_html__( 'Menú de WordPress', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -85,23 +85,23 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'wp_menu',
 			[
-				'label'       => esc_html__( 'MenÃº (Apariencia â†’ MenÃºs)', 'zfb-modules' ),
+				'label'       => esc_html__( 'Menú (Apariencia → Menús)', 'zfb-modules' ),
 				'type'        => Controls_Manager::SELECT,
 				'options'     => $menus,
 				'default'     => $default_menu,
-				'description' => esc_html__( 'Nivel 1: enlaces principales. Nivel 2: columnas del Mega MenÃº (usa el campo DescripciÃ³n del Ã­tem en WordPress). Nivel 3: subenlaces.', 'zfb-modules' ),
+				'description' => esc_html__( 'Nivel 1: enlaces principales. Nivel 2: columnas del Mega Menú (usa el campo Descripción del ítem en WordPress). Nivel 3: subenlaces.', 'zfb-modules' ),
 			]
 		);
 
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   2. MARCA Y BOTÃ“N CONTACTO
+		   2. MARCA Y BOTÓN CONTACTO
 		   ===================================================================== */
 		$this->start_controls_section(
 			'section_brand',
 			[
-				'label' => esc_html__( 'Marca y botÃ³n Contacto', 'zfb-modules' ),
+				'label' => esc_html__( 'Marca y botón Contacto', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -129,7 +129,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'cta_label',
 			[
-				'label'   => esc_html__( 'Texto botÃ³n Contacto', 'zfb-modules' ),
+				'label'   => esc_html__( 'Texto botón Contacto', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 				'default' => esc_html__( 'Contacto', 'zfb-modules' ),
@@ -139,7 +139,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'cta_url',
 			[
-				'label'   => esc_html__( 'Enlace botÃ³n Contacto', 'zfb-modules' ),
+				'label'   => esc_html__( 'Enlace botón Contacto', 'zfb-modules' ),
 				'type'    => Controls_Manager::URL,
 				'dynamic'     => [ 'active' => true ],
 				'default' => [ 'url' => '#contacto' ],
@@ -185,7 +185,7 @@ final class Navigation_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Texto informativo', 'zfb-modules' ),
 				'type'      => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
-				'default'   => esc_html__( 'Grupo Zona Franca de BogotÃ¡ Â· Impulsamos empresas en Colombia desde hace 35 aÃ±os', 'zfb-modules' ),
+				'default'   => esc_html__( 'Grupo Zona Franca de Bogotá · Impulsamos empresas en Colombia desde hace 35 años', 'zfb-modules' ),
 				'condition' => [ 'show_topbar' => 'yes' ],
 			]
 		);
@@ -226,7 +226,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'lang_es_url',
 			[
-				'label'     => esc_html__( 'URL EspaÃ±ol (ES)', 'zfb-modules' ),
+				'label'     => esc_html__( 'URL Español (ES)', 'zfb-modules' ),
 				'type'      => Controls_Manager::URL,
 				'dynamic'     => [ 'active' => true ],
 				'default'   => [ 'url' => '#' ],
@@ -237,7 +237,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'lang_en_url',
 			[
-				'label'     => esc_html__( 'URL InglÃ©s (EN)', 'zfb-modules' ),
+				'label'     => esc_html__( 'URL Inglés (EN)', 'zfb-modules' ),
 				'type'      => Controls_Manager::URL,
 				'dynamic'     => [ 'active' => true ],
 				'default'   => [ 'url' => '#' ],
@@ -327,7 +327,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'navbar_height',
 			[
-				'label'      => esc_html__( 'Altura mÃ­nima de barra', 'zfb-modules' ),
+				'label'      => esc_html__( 'Altura mínima de barra', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'rem', 'px' ],
 				'range'      => [
@@ -364,7 +364,7 @@ final class Navigation_Widget extends Widget_Base {
 				'default'   => 'default',
 				'options'   => [
 					'default' => esc_html__( 'Default UI Kit', 'zfb-modules' ),
-					'wide'    => esc_html__( 'Wide (mÃ¡s pegado al borde)', 'zfb-modules' ),
+					'wide'    => esc_html__( 'Wide (más pegado al borde)', 'zfb-modules' ),
 					'flush'   => esc_html__( 'Hasta el borde (0)', 'zfb-modules' ),
 				],
 				'selectors_dictionary' => [
@@ -399,12 +399,12 @@ final class Navigation_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 3: ENLACES DEL MENÃš
+		   ESTILO 3: ENLACES DEL MENÚ
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_nav_links',
 			[
-				'label' => esc_html__( 'Enlaces del menÃº', 'zfb-modules' ),
+				'label' => esc_html__( 'Enlaces del menú', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -443,7 +443,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'nav_link_hover_bg',
 			[
-				'label'     => esc_html__( 'Fondo pÃ­ldora hover / activo', 'zfb-modules' ),
+				'label'     => esc_html__( 'Fondo píldora hover / activo', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-nav .zfb-nav-link:hover, {{WRAPPER}} .zfb-nav .zfb-nav-link:focus-visible, {{WRAPPER}} .zfb-nav button.zfb-nav-mega-trigger:hover, {{WRAPPER}} .zfb-nav button.zfb-nav-mega-trigger[aria-expanded="true"]' => 'background-color: {{VALUE}};',
@@ -482,7 +482,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'enable_text_roll',
 			[
-				'label'        => esc_html__( 'AnimaciÃ³n text-roll al hacer hover', 'zfb-modules' ),
+				'label'        => esc_html__( 'Animación text-roll al hacer hover', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -493,7 +493,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'text_roll_duration',
 			[
-				'label'      => esc_html__( 'Velocidad de animaciÃ³n (ms)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Velocidad de animación (ms)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
@@ -510,12 +510,12 @@ final class Navigation_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 4: BOTÃ“N CONTACTO
+		   ESTILO 4: BOTÓN CONTACTO
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_cta',
 			[
-				'label' => esc_html__( 'BotÃ³n Contacto', 'zfb-modules' ),
+				'label' => esc_html__( 'Botón Contacto', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -605,7 +605,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'cta_roll_duration',
 			[
-				'label'      => esc_html__( 'Velocidad de animaciÃ³n (ms)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Velocidad de animación (ms)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
@@ -621,12 +621,12 @@ final class Navigation_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 5: MEGA MENÃš
+		   ESTILO 5: MEGA MENÚ
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_megamenu',
 			[
-				'label' => esc_html__( 'Mega MenÃº', 'zfb-modules' ),
+				'label' => esc_html__( 'Mega Menú', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -673,7 +673,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'mega_title_color',
 			[
-				'label'     => esc_html__( 'Color tÃ­tulo columna', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color título columna', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-nav .zfb-nav-mega-title' => 'color: {{VALUE}};',
@@ -685,7 +685,7 @@ final class Navigation_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'mega_title_typography',
-				'label'    => esc_html__( 'TipografÃ­a tÃ­tulo columna', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía título columna', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-nav .zfb-nav-mega-title',
 			]
 		);
@@ -693,7 +693,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'mega_desc_color',
 			[
-				'label'     => esc_html__( 'Color descripciÃ³n', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color descripción', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-nav .zfb-nav-mega-desc' => 'color: {{VALUE}};',
@@ -705,7 +705,7 @@ final class Navigation_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'mega_desc_typography',
-				'label'    => esc_html__( 'TipografÃ­a descripciÃ³n', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía descripción', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-nav .zfb-nav-mega-desc',
 			]
 		);
@@ -735,12 +735,12 @@ final class Navigation_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 6: MENÃš MÃ“VIL / TABLET
+		   ESTILO 6: MENÚ MÓVIL / TABLET
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_mobile',
 			[
-				'label' => esc_html__( 'MenÃº MÃ³vil / Tablet', 'zfb-modules' ),
+				'label' => esc_html__( 'Menú Móvil / Tablet', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -759,7 +759,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'drawer_bg',
 			[
-				'label'     => esc_html__( 'Fondo del cajÃ³n mÃ³vil', 'zfb-modules' ),
+				'label'     => esc_html__( 'Fondo del cajón móvil', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-nav .zfb-nav-drawer' => 'background-color: {{VALUE}};',
@@ -770,7 +770,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'mobile_link_color',
 			[
-				'label'     => esc_html__( 'Color enlaces mÃ³viles', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color enlaces móviles', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-nav .zfb-nav-mobile-link, {{WRAPPER}} .zfb-nav button.zfb-nav-mobile-link, {{WRAPPER}} .zfb-nav .zfb-nav-mobile-sublist a' => 'color: {{VALUE}};',
@@ -781,7 +781,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'mobile_links_gap',
 			[
-				'label'      => esc_html__( 'Espacio entre enlaces mÃ³viles', 'zfb-modules' ),
+				'label'      => esc_html__( 'Espacio entre enlaces móviles', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'rem', 'px' ],
 				'range'      => [
@@ -797,7 +797,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'mobile_drawer_duration',
 			[
-				'label'      => esc_html__( 'Velocidad de animaciÃ³n mÃ³vil (ms)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Velocidad de animación móvil (ms)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
@@ -813,7 +813,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'mobile_cta_icon_box_size',
 			[
-				'label'      => esc_html__( 'TamaÃ±o cÃ­rculo icono Contacto', 'zfb-modules' ),
+				'label'      => esc_html__( 'Tamaño círculo icono Contacto', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'rem' ],
 				'range'      => [
@@ -829,7 +829,7 @@ final class Navigation_Widget extends Widget_Base {
 		$this->add_control(
 			'mobile_cta_icon_svg_size',
 			[
-				'label'      => esc_html__( 'TamaÃ±o flecha icono Contacto', 'zfb-modules' ),
+				'label'      => esc_html__( 'Tamaño flecha icono Contacto', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'rem' ],
 				'range'      => [
@@ -846,7 +846,7 @@ final class Navigation_Widget extends Widget_Base {
 	}
 
 	/**
-	 * Construye el Ã¡rbol de 3 niveles a partir de un menÃº de WordPress.
+	 * Construye el árbol de 3 niveles a partir de un menú de WordPress.
 	 *
 	 * @param int $menu_id
 	 * @return array<int, array<string, mixed>>
@@ -953,10 +953,10 @@ final class Navigation_Widget extends Widget_Base {
 			<div class="zfb-nav-bar">
 				<div class="zfb-nav-inner zfb-nav-bar-inner">
 					<a class="zfb-nav-logo" href="<?php echo esc_url( $home_href ); ?>" aria-label="<?php esc_attr_e( 'Ir al inicio', 'zfb-modules' ); ?>">
-						<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php esc_attr_e( 'Grupo Zona Franca de BogotÃ¡', 'zfb-modules' ); ?>" width="96" height="53" />
+						<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php esc_attr_e( 'Grupo Zona Franca de Bogotá', 'zfb-modules' ); ?>" width="96" height="53" />
 					</a>
 
-					<nav class="zfb-nav-desktop" aria-label="<?php esc_attr_e( 'NavegaciÃ³n principal', 'zfb-modules' ); ?>">
+					<nav class="zfb-nav-desktop" aria-label="<?php esc_attr_e( 'Navegación principal', 'zfb-modules' ); ?>">
 						<?php if ( ! empty( $menu_tree ) ) : ?>
 							<ul class="zfb-nav-list">
 								<?php foreach ( $menu_tree as $item ) : ?>
@@ -992,7 +992,7 @@ final class Navigation_Widget extends Widget_Base {
 								<?php endforeach; ?>
 							</ul>
 						<?php elseif ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) : ?>
-							<span class="zfb-nav-empty-hint"><?php esc_html_e( 'Selecciona un menÃº de WordPress en la configuraciÃ³n del widget.', 'zfb-modules' ); ?></span>
+							<span class="zfb-nav-empty-hint"><?php esc_html_e( 'Selecciona un menú de WordPress en la configuración del widget.', 'zfb-modules' ); ?></span>
 						<?php endif; ?>
 					</nav>
 
@@ -1010,7 +1010,7 @@ final class Navigation_Widget extends Widget_Base {
 							class="zfb-nav-burger"
 							aria-expanded="false"
 							aria-controls="<?php echo esc_attr( $widget_id . '-drawer' ); ?>"
-							aria-label="<?php esc_attr_e( 'Abrir menÃº', 'zfb-modules' ); ?>"
+							aria-label="<?php esc_attr_e( 'Abrir menú', 'zfb-modules' ); ?>"
 							data-zfb-drawer-toggle
 						>
 							<span class="zfb-nav-burger-line"></span>
@@ -1020,7 +1020,7 @@ final class Navigation_Widget extends Widget_Base {
 					</div>
 				</div>
 
-				<!-- Mega MenÃºs Desktop (generados por cada Ã­tem Nivel 1 con hijos) -->
+				<!-- Mega Menús Desktop (generados por cada ítem Nivel 1 con hijos) -->
 				<?php foreach ( $menu_tree as $item ) : ?>
 					<?php if ( empty( $item['children'] ) ) : ?>
 						<?php continue; ?>
@@ -1064,7 +1064,7 @@ final class Navigation_Widget extends Widget_Base {
 				<?php endforeach; ?>
 			</div>
 
-			<!-- Drawer MÃ³vil / Tablet Multinivel (3 niveles automÃ¡ticos desde WordPress MenÃºs) -->
+			<!-- Drawer Móvil / Tablet Multinivel (3 niveles automáticos desde WordPress Menús) -->
 			<div class="zfb-nav-drawer" id="<?php echo esc_attr( $widget_id . '-drawer' ); ?>" aria-hidden="true" data-zfb-drawer>
 				<div class="zfb-nav-drawer-body">
 					<!-- Nivel 1 -->
@@ -1161,7 +1161,7 @@ final class Navigation_Widget extends Widget_Base {
 								<?php endif; ?>
 
 								<a class="zfb-nav-mobile-more" href="<?php echo esc_url( $col['url'] ); ?>">
-									<span><?php esc_html_e( 'Conozca mÃ¡s', 'zfb-modules' ); ?></span>
+									<span><?php esc_html_e( 'Conozca más', 'zfb-modules' ); ?></span>
 									<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 										<path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 									</svg>

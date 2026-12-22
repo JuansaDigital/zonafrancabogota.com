@@ -1,7 +1,7 @@
 <?php
 /**
- * Widget de Elementor: ZFB CTA (General y Unidades de Negocio) con animaciÃ³n scroll de cÃ¡psulas
- * y botÃ³n bajo EstÃ¡ndar Universal ZFB (text-roll + controles completos).
+ * Widget de Elementor: ZFB CTA (General y Unidades de Negocio) con animación scroll de cápsulas
+ * y botón bajo Estándar Universal ZFB (text-roll + controles completos).
  *
  * @package ZFB_Modules
  */
@@ -50,7 +50,7 @@ final class CTA_Widget extends Widget_Base {
 
 	protected function register_controls(): void {
 		/* =====================================================================
-		   CONTENIDO 1: CONFIGURACIÃ“N GENERAL Y TEXTOS
+		   CONTENIDO 1: CONFIGURACIÓN GENERAL Y TEXTOS
 		   ===================================================================== */
 		$this->start_controls_section(
 			'section_content',
@@ -68,10 +68,10 @@ final class CTA_Widget extends Widget_Base {
 				'default' => 'general',
 				'options' => [
 					'general'      => esc_html__( 'General (Verde ZF)', 'zfb-modules' ),
-					'consultoria'  => esc_html__( 'ConsultorÃ­a (Naranja)', 'zfb-modules' ),
-					'operador'     => esc_html__( 'OperaciÃ³n de Zonas Francas (Azul pizarra)', 'zfb-modules' ),
-					'inmobiliario' => esc_html__( 'Gestor Inmobiliario (Verde petrÃ³leo)', 'zfb-modules' ),
-					'constructora' => esc_html__( 'Gerencia de Proyectos y ConstrucciÃ³n (Rojo naranja)', 'zfb-modules' ),
+					'consultoria'  => esc_html__( 'Consultoría (Naranja)', 'zfb-modules' ),
+					'operador'     => esc_html__( 'Operación de Zonas Francas (Azul pizarra)', 'zfb-modules' ),
+					'inmobiliario' => esc_html__( 'Gestor Inmobiliario (Verde petróleo)', 'zfb-modules' ),
+					'constructora' => esc_html__( 'Gerencia de Proyectos y Construcción (Rojo naranja)', 'zfb-modules' ),
 				],
 			]
 		);
@@ -79,17 +79,17 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_control(
 			'title_line_1',
 			[
-				'label'   => esc_html__( 'TÃ­tulo (LÃ­nea 1)', 'zfb-modules' ),
+				'label'   => esc_html__( 'Título (Línea 1)', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
-				'default' => esc_html__( 'Hablemos del prÃ³ximo paso', 'zfb-modules' ),
+				'default' => esc_html__( 'Hablemos del próximo paso', 'zfb-modules' ),
 			]
 		);
 
 		$this->add_control(
 			'title_line_2',
 			[
-				'label'   => esc_html__( 'TÃ­tulo destacado (LÃ­nea 2)', 'zfb-modules' ),
+				'label'   => esc_html__( 'Título destacado (Línea 2)', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 				'default' => esc_html__( 'de su empresa', 'zfb-modules' ),
@@ -99,7 +99,7 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_control(
 			'title_tag',
 			[
-				'label'   => esc_html__( 'Etiqueta HTML del tÃ­tulo', 'zfb-modules' ),
+				'label'   => esc_html__( 'Etiqueta HTML del título', 'zfb-modules' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h2',
 				'options' => [
@@ -113,18 +113,18 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_control(
 			'subtitle',
 			[
-				'label'   => esc_html__( 'SubtÃ­tulo', 'zfb-modules' ),
+				'label'   => esc_html__( 'Subtítulo', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'    => 2,
-				'default' => esc_html__( 'CuÃ©ntenos cuÃ¡l es su necesidad y reciba orientaciÃ³n.', 'zfb-modules' ),
+				'default' => esc_html__( 'Cuéntenos cuál es su necesidad y reciba orientación.', 'zfb-modules' ),
 			]
 		);
 
 		$this->add_control(
 			'btn_label',
 			[
-				'label'     => esc_html__( 'Texto del botÃ³n', 'zfb-modules' ),
+				'label'     => esc_html__( 'Texto del botón', 'zfb-modules' ),
 				'type'      => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 				'default'   => esc_html__( 'Quiero ser contactado', 'zfb-modules' ),
@@ -135,7 +135,7 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_control(
 			'btn_url',
 			[
-				'label'   => esc_html__( 'Enlace del botÃ³n', 'zfb-modules' ),
+				'label'   => esc_html__( 'Enlace del botón', 'zfb-modules' ),
 				'type'    => Controls_Manager::URL,
 				'dynamic'     => [ 'active' => true ],
 				'default' => [ 'url' => '#contacto' ],
@@ -156,12 +156,12 @@ final class CTA_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 1: CONTENEDOR, MÃRGENES Y ANIMACIÃ“N DE FONDO
+		   ESTILO 1: CONTENEDOR, MÁRGENES Y ANIMACIÓN DE FONDO
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_container',
 			[
-				'label' => esc_html__( 'Contenedor y mÃ¡rgenes', 'zfb-modules' ),
+				'label' => esc_html__( 'Contenedor y márgenes', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -174,7 +174,7 @@ final class CTA_Widget extends Widget_Base {
 				'default'              => 'wide',
 				'options'              => [
 					'default' => esc_html__( 'Default UI Kit', 'zfb-modules' ),
-					'wide'    => esc_html__( 'Wide (mÃ¡s pegado al borde)', 'zfb-modules' ),
+					'wide'    => esc_html__( 'Wide (más pegado al borde)', 'zfb-modules' ),
 					'flush'   => esc_html__( 'Hasta el borde (0)', 'zfb-modules' ),
 				],
 				'selectors_dictionary' => [
@@ -235,7 +235,7 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'card_min_height',
 			[
-				'label'      => esc_html__( 'Altura mÃ­nima', 'zfb-modules' ),
+				'label'      => esc_html__( 'Altura mínima', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'rem', 'px', 'vh' ],
 				'range'      => [
@@ -264,7 +264,7 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_control(
 			'shapes_duration',
 			[
-				'label'      => esc_html__( 'Velocidad animaciÃ³n formas (ms)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Velocidad animación formas (ms)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
@@ -281,12 +281,12 @@ final class CTA_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 2: TIPOGRAFÃA Y COLORES
+		   ESTILO 2: TIPOGRAFÍA Y COLORES
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_typography',
 			[
-				'label' => esc_html__( 'TÃ­tulo y subtÃ­tulo', 'zfb-modules' ),
+				'label' => esc_html__( 'Título y subtítulo', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -295,7 +295,7 @@ final class CTA_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'label'    => esc_html__( 'TipografÃ­a del tÃ­tulo', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía del título', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-cta-title',
 			]
 		);
@@ -303,7 +303,7 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'title_color',
 			[
-				'label'     => esc_html__( 'Color tÃ­tulo (LÃ­nea 1)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color título (Línea 1)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-cta-title' => 'color: {{VALUE}};',
@@ -314,7 +314,7 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'title_accent_color',
 			[
-				'label'     => esc_html__( 'Color tÃ­tulo destacado (LÃ­nea 2)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color título destacado (Línea 2)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-cta-title-accent' => 'color: {{VALUE}};',
@@ -326,7 +326,7 @@ final class CTA_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'subtitle_typography',
-				'label'    => esc_html__( 'TipografÃ­a del subtÃ­tulo', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía del subtítulo', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-cta-subtitle',
 			]
 		);
@@ -334,7 +334,7 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_control(
 			'subtitle_color',
 			[
-				'label'     => esc_html__( 'Color subtÃ­tulo', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color subtítulo', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-cta-subtitle' => 'color: {{VALUE}};',
@@ -345,12 +345,12 @@ final class CTA_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 3: BOTÃ“N CTA (ESTÃNDAR UNIVERSAL ZFB)
+		   ESTILO 3: BOTÓN CTA (ESTÁNDAR UNIVERSAL ZFB)
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_button',
 			[
-				'label' => esc_html__( 'BotÃ³n CTA', 'zfb-modules' ),
+				'label' => esc_html__( 'Botón CTA', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -411,7 +411,7 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_control(
 			'btn_icon_bg',
 			[
-				'label'     => esc_html__( 'Fondo del cÃ­rculo Ã­cono', 'zfb-modules' ),
+				'label'     => esc_html__( 'Fondo del círculo ícono', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-cta .zfb-cta-btn-icon' => 'background-color: {{VALUE}};',
@@ -461,7 +461,7 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'btn_icon_box_size',
 			[
-				'label'      => esc_html__( 'TamaÃ±o del cÃ­rculo Ã­cono', 'zfb-modules' ),
+				'label'      => esc_html__( 'Tamaño del círculo ícono', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'rem' ],
 				'range'      => [
@@ -477,7 +477,7 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'btn_icon_svg_size',
 			[
-				'label'      => esc_html__( 'TamaÃ±o de la flecha', 'zfb-modules' ),
+				'label'      => esc_html__( 'Tamaño de la flecha', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'rem' ],
 				'range'      => [
@@ -493,7 +493,7 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_control(
 			'enable_btn_roll',
 			[
-				'label'        => esc_html__( 'AnimaciÃ³n text-roll al hacer hover', 'zfb-modules' ),
+				'label'        => esc_html__( 'Animación text-roll al hacer hover', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -504,7 +504,7 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_control(
 			'enable_btn_roll_mobile',
 			[
-				'label'        => esc_html__( 'AnimaciÃ³n text-roll en mÃ³vil', 'zfb-modules' ),
+				'label'        => esc_html__( 'Animación text-roll en móvil', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -515,7 +515,7 @@ final class CTA_Widget extends Widget_Base {
 		$this->add_control(
 			'btn_roll_duration',
 			[
-				'label'      => esc_html__( 'Velocidad de animaciÃ³n (ms)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Velocidad de animación (ms)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [

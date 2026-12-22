@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget Elementor: ZFB Timeline (LÃ­nea de tiempo histÃ³rica con stepper progresivo).
+ * Widget Elementor: ZFB Timeline (Línea de tiempo histórica con stepper progresivo).
  *
  * @package ZFB_Modules
  */
@@ -63,11 +63,11 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$this->add_control(
 			'heading',
 			[
-				'label'       => esc_html__( 'TÃ­tulo (soporta <strong> para negrita)', 'zfb-modules' ),
+				'label'       => esc_html__( 'Título (soporta <strong> para negrita)', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'        => 2,
-				'default'     => 'MÃ¡s de tres dÃ©cadas <strong>impulsando</strong> el desarrollo',
+				'default'     => 'Más de tres décadas <strong>impulsando</strong> el desarrollo',
 				'label_block' => true,
 			]
 		);
@@ -75,7 +75,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$this->add_control(
 			'heading_tag',
 			[
-				'label'   => esc_html__( 'Etiqueta HTML del tÃ­tulo', 'zfb-modules' ),
+				'label'   => esc_html__( 'Etiqueta HTML del título', 'zfb-modules' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h2',
 				'options' => [
@@ -89,11 +89,11 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$this->add_control(
 			'description',
 			[
-				'label'       => esc_html__( 'DescripciÃ³n', 'zfb-modules' ),
+				'label'       => esc_html__( 'Descripción', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'        => 4,
-				'default'     => 'Una historia que comenzÃ³ hace mÃ¡s de 30 aÃ±os con el propÃ³sito de contribuir al desarrollo econÃ³mico y social del paÃ­s. Hoy, Grupo ZFB continÃºa consolidÃ¡ndose como un habilitador de empleo, inversiÃ³n y crecimiento empresarial, transformando el futuro.',
+				'default'     => 'Una historia que comenzó hace más de 30 años con el propósito de contribuir al desarrollo económico y social del país. Hoy, Grupo ZFB continúa consolidándose como un habilitador de empleo, inversión y crecimiento empresarial, transformando el futuro.',
 				'label_block' => true,
 			]
 		);
@@ -106,7 +106,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$this->start_controls_section(
 			'section_eras',
 			[
-				'label' => esc_html__( 'Etapas de la lÃ­nea de tiempo', 'zfb-modules' ),
+				'label' => esc_html__( 'Etapas de la línea de tiempo', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -116,7 +116,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$repeater->add_control(
 			'era_range',
 			[
-				'label'   => esc_html__( 'Rango de aÃ±os', 'zfb-modules' ),
+				'label'   => esc_html__( 'Rango de años', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 				'default' => '1993-2000',
@@ -126,10 +126,10 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$repeater->add_control(
 			'era_title',
 			[
-				'label'       => esc_html__( 'TÃ­tulo de la etapa', 'zfb-modules' ),
+				'label'       => esc_html__( 'Título de la etapa', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
-				'default'     => 'Nuestros orÃ­genes',
+				'default'     => 'Nuestros orígenes',
 				'label_block' => true,
 			]
 		);
@@ -148,7 +148,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 			$repeater->add_control(
 				'm' . $n . '_year',
 				[
-					'label' => esc_html__( 'AÃ±o', 'zfb-modules' ),
+					'label' => esc_html__( 'Año', 'zfb-modules' ),
 					'type'  => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 				]
@@ -157,7 +157,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 			$repeater->add_control(
 				'm' . $n . '_title',
 				[
-					'label'       => esc_html__( 'TÃ­tulo del hito', 'zfb-modules' ),
+					'label'       => esc_html__( 'Título del hito', 'zfb-modules' ),
 					'type'        => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 					'label_block' => true,
@@ -167,7 +167,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 			$repeater->add_control(
 				'm' . $n . '_desc',
 				[
-					'label'       => esc_html__( 'DescripciÃ³n', 'zfb-modules' ),
+					'label'       => esc_html__( 'Descripción', 'zfb-modules' ),
 					'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 					'rows'        => 3,
@@ -192,68 +192,71 @@ class ZFB_Timeline_Widget extends Widget_Base {
 				'label'       => esc_html__( 'Etapas', 'zfb-modules' ),
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
-				'title_field' => '{{{ era_range }}} â€” {{{ era_title }}}',
+				'title_field' => '{{{ era_range }}} — {{{ era_title }}}',
 				'default'     => [
 					[
 						'era_range' => '1993-2000',
-						'era_title' => 'Nuestros orÃ­genes',
+						'era_title' => 'Nuestros orígenes',
 						'm1_year'   => '1993',
-						'm1_title'  => 'Nacimiento de Zona Franca de BogotÃ¡',
-						'm1_desc'   => 'ConstituciÃ³n de Zona Franca de BogotÃ¡ S.A. como Usuario Operador y adquisiciÃ³n y adecuaciÃ³n de 100 hectÃ¡reas.',
+						'm1_image'  => \ZFB_Modules\Plugin::get_default_media( 'timeline-1993.webp' ),
+						'm1_title'  => 'Nacimiento de Zona Franca de Bogotá',
+						'm1_desc'   => 'Constitución de Zona Franca de Bogotá S.A. como Usuario Operador y adquisición y adecuación de 100 hectáreas.',
 						'm2_year'   => '1994',
+						'm2_image'  => \ZFB_Modules\Plugin::get_default_media( 'timeline-1994.webp' ),
 						'm2_title'  => 'Primera piedra',
-						'm2_desc'   => 'Inicio de preventas en enero, equilibrio econÃ³mico en marzo y colocaciÃ³n de la primera piedra en agosto.',
+						'm2_desc'   => 'Inicio de preventas en enero, equilibrio económico en marzo y colocación de la primera piedra en agosto.',
 						'm3_year'   => '1997',
-						'm3_title'  => 'InauguraciÃ³n del parque empresarial',
-						'm3_desc'   => 'FEPCO y COMTEC inician operaciones. FinalizaciÃ³n del edificio administrativo e inauguraciÃ³n del puente grÃºa, primer puerto seco de contenedores de BogotÃ¡.',
+						'm3_image'  => \ZFB_Modules\Plugin::get_default_media( 'timeline-1997.webp' ),
+						'm3_title'  => 'Inauguración del parque empresarial',
+						'm3_desc'   => 'FEPCO y COMTEC inician operaciones. Finalización del edificio administrativo e inauguración del puente grúa, primer puerto seco de contenedores de Bogotá.',
 					],
 					[
 						'era_range' => '2001-2010',
-						'era_title' => 'DiversificaciÃ³n empresarial',
+						'era_title' => 'Diversificación empresarial',
 						'm1_year'   => '2001',
 						'm1_title'  => 'Desarrollo PICIZ',
-						'm1_desc'   => 'Desarrollo de software propio PICIZ. Inicio de la automatizaciÃ³n tecnolÃ³gica en Zona Franca BogotÃ¡.',
+						'm1_desc'   => 'Desarrollo de software propio PICIZ. Inicio de la automatización tecnológica en Zona Franca Bogotá.',
 						'm2_year'   => '2006',
 						'm2_title'  => 'Nacimiento de Desarrolladora de Zonas Francas',
-						'm2_desc'   => 'ConstituciÃ³n en mayo. Primer proyecto: planta de Fogel Andina en la Zona Franca del PacÃ­fico, Palmira.',
+						'm2_desc'   => 'Constitución en mayo. Primer proyecto: planta de Fogel Andina en la Zona Franca del Pacífico, Palmira.',
 						'm3_year'   => '2010',
 						'm3_title'  => 'Nacimiento de Construcciones en Zonas Francas',
-						'm3_desc'   => 'ConstituciÃ³n en julio de la empresa especializada en construcciÃ³n de infraestructura.',
+						'm3_desc'   => 'Constitución en julio de la empresa especializada en construcción de infraestructura.',
 					],
 					[
 						'era_range' => '2011-2016',
-						'era_title' => 'ExpansiÃ³n e innovaciÃ³n',
+						'era_title' => 'Expansión e innovación',
 						'm1_year'   => '2012',
-						'm1_title'  => 'FundaciÃ³n Zona Franca de BogotÃ¡',
-						'm1_desc'   => 'CreaciÃ³n en diciembre, orientada a sostenibilidad comunitaria y empresarial.',
+						'm1_title'  => 'Fundación Zona Franca de Bogotá',
+						'm1_desc'   => 'Creación en diciembre, orientada a sostenibilidad comunitaria y empresarial.',
 						'm2_year'   => '2013',
 						'm2_title'  => 'Alianza UNIFRANCA',
 						'm2_desc'   => 'Alianza con universidades y centros formativos para trabajadores y empresas usuarias.',
 						'm3_year'   => '2016',
-						'm3_title'  => 'CertificaciÃ³n LEED Gold',
-						'm3_desc'   => 'ZF Towers 135A recibe la certificaciÃ³n ambiental del US Green Building Council en marzo.',
+						'm3_title'  => 'Certificación LEED Gold',
+						'm3_desc'   => 'ZF Towers 135A recibe la certificación ambiental del US Green Building Council en marzo.',
 					],
 					[
 						'era_range' => '2017-2023',
-						'era_title' => 'ConsolidaciÃ³n del Grupo',
+						'era_title' => 'Consolidación del Grupo',
 						'm1_year'   => '2022',
-						'm1_title'  => 'CertificaciÃ³n internacional de Data Center',
+						'm1_title'  => 'Certificación internacional de Data Center',
 						'm1_desc'   => 'Reconocimiento Management & Operations del Uptime Institute para DCL 36.',
 						'm2_year'   => '2022',
-						'm2_title'  => '25 aÃ±os de operaciÃ³n',
-						'm2_desc'   => 'ConmemoraciÃ³n de la trayectoria del parque empresarial desde su inauguraciÃ³n en 1997.',
+						'm2_title'  => '25 años de operación',
+						'm2_desc'   => 'Conmemoración de la trayectoria del parque empresarial desde su inauguración en 1997.',
 					],
 					[
 						'era_range' => '2024-2026',
-						'era_title' => 'TransformaciÃ³n y futuro',
+						'era_title' => 'Transformación y futuro',
 						'm1_year'   => '2024',
 						'm1_title'  => 'Nacimiento de ZFB Consulting',
-						'm1_desc'   => 'En noviembre, incorporaciÃ³n de la unidad especializada en consultorÃ­a empresarial.',
+						'm1_desc'   => 'En noviembre, incorporación de la unidad especializada en consultoría empresarial.',
 						'm2_year'   => '2025',
 						'm2_title'  => 'Primera piedra de ECOFLEX Cartagena',
-						'm2_desc'   => 'El 13 de marzo, inicio del proyecto de infraestructura industrial y logÃ­stica de 12.000 mÂ².',
+						'm2_desc'   => 'El 13 de marzo, inicio del proyecto de infraestructura industrial y logística de 12.000 m².',
 						'm3_year'   => '2026',
-						'm3_title'  => 'Hyperscale Hub ZF BogotÃ¡',
+						'm3_title'  => 'Hyperscale Hub ZF Bogotá',
 						'm3_desc'   => 'Desarrollo del proyecto de zona franca especializada en centros de datos Hiperescala.',
 					],
 				],
@@ -263,12 +266,12 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   CONTENIDO 3: TEMPORIZADOR AUTOMÃTICO
+		   CONTENIDO 3: TEMPORIZADOR AUTOMÁTICO
 		   ===================================================================== */
 		$this->start_controls_section(
 			'section_timer',
 			[
-				'label' => esc_html__( 'Temporizador automÃ¡tico', 'zfb-modules' ),
+				'label' => esc_html__( 'Temporizador automático', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -276,7 +279,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$this->add_control(
 			'autoplay',
 			[
-				'label'        => esc_html__( 'Cambio automÃ¡tico (Escritorio)', 'zfb-modules' ),
+				'label'        => esc_html__( 'Cambio automático (Escritorio)', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -286,7 +289,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$this->add_control(
 			'autoplay_mobile',
 			[
-				'label'        => esc_html__( 'Cambio automÃ¡tico en mÃ³vil', 'zfb-modules' ),
+				'label'        => esc_html__( 'Cambio automático en móvil', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -297,7 +300,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$this->add_control(
 			'autoplay_duration',
 			[
-				'label'      => esc_html__( 'DuraciÃ³n del temporizador (segundos)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Duración del temporizador (segundos)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 's' ],
 				'range'      => [
@@ -322,12 +325,12 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 1: CONTENEDOR Y TRANSICIÃ“N
+		   ESTILO 1: CONTENEDOR Y TRANSICIÓN
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_container',
 			[
-				'label' => esc_html__( 'Contenedor y animaciÃ³n', 'zfb-modules' ),
+				'label' => esc_html__( 'Contenedor y animación', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -387,7 +390,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$this->add_control(
 			'transition_duration',
 			[
-				'label'      => esc_html__( 'Velocidad de transiciÃ³n (ms)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Velocidad de transición (ms)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
@@ -403,7 +406,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$this->add_control(
 			'accent_color',
 			[
-				'label'     => esc_html__( 'Color principal (Stepper y tÃ­tulos)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color principal (Stepper y títulos)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-tl' => '--zfb-tl-accent: {{VALUE}};',
@@ -414,12 +417,12 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 2: TIPOGRAFÃAS
+		   ESTILO 2: TIPOGRAFÍAS
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_typography',
 			[
-				'label' => esc_html__( 'TipografÃ­a y colores', 'zfb-modules' ),
+				'label' => esc_html__( 'Tipografía y colores', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -428,7 +431,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'heading_typography',
-				'label'    => esc_html__( 'TipografÃ­a del tÃ­tulo principal', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía del título principal', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-tl-heading',
 			]
 		);
@@ -437,7 +440,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'era_title_typography',
-				'label'    => esc_html__( 'TipografÃ­a tÃ­tulo de etapa', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía título de etapa', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-tl-era-title',
 			]
 		);
@@ -446,7 +449,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'milestone_title_typography',
-				'label'    => esc_html__( 'TipografÃ­a tÃ­tulo de hito', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía título de hito', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-tl-item-title',
 			]
 		);
@@ -455,7 +458,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'milestone_desc_typography',
-				'label'    => esc_html__( 'TipografÃ­a descripciÃ³n de hito', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía descripción de hito', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-tl-item-desc',
 			]
 		);
@@ -528,8 +531,8 @@ class ZFB_Timeline_Widget extends Widget_Base {
 				</header>
 
 				<div class="zfb-tl-body">
-					<!-- Stepper lateral (Desktop) / inferior (MÃ³vil) -->
-					<aside class="zfb-tl-stepper" aria-label="<?php esc_attr_e( 'Etapas histÃ³ricas', 'zfb-modules' ); ?>">
+					<!-- Stepper lateral (Desktop) / inferior (Móvil) -->
+					<aside class="zfb-tl-stepper" aria-label="<?php esc_attr_e( 'Etapas históricas', 'zfb-modules' ); ?>">
 						<div class="zfb-tl-track" aria-hidden="true">
 							<span class="zfb-tl-track-fill" data-tl-fill style="--zfb-tl-progress: 0%;"></span>
 						</div>
@@ -549,7 +552,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 							<?php endforeach; ?>
 						</ol>
 
-						<!-- Pie de navegaciÃ³n mÃ³vil (Rango activo + flechas) -->
+						<!-- Pie de navegación móvil (Rango activo + flechas) -->
 						<div class="zfb-tl-mobile-bar">
 							<span class="zfb-tl-mobile-range" data-tl-mobile-range><?php echo esc_html( (string) ( $eras[0]['era_range'] ?? '' ) ); ?></span>
 							<div class="zfb-tl-arrows">
@@ -600,7 +603,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 									<h3 class="zfb-tl-era-title"><?php echo esc_html( (string) $era['era_title'] ); ?></h3>
 								<?php endif; ?>
 
-								<!-- Imagen destacada Ãºnica en mÃ³vil -->
+								<!-- Imagen destacada única en móvil -->
 								<div class="zfb-tl-mobile-media">
 									<?php if ( '' !== $lead_img ) : ?>
 										<img src="<?php echo esc_url( $lead_img ); ?>" alt="<?php echo esc_attr( (string) ( $era['era_title'] ?? '' ) ); ?>" loading="lazy" decoding="async" />

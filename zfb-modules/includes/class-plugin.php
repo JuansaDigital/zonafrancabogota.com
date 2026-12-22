@@ -26,6 +26,37 @@ final class Plugin
 		return self::$instance;
 	}
 
+	/**
+	 * Devuelve ['id' => ID, 'url' => URL] desde la Biblioteca de Medios si la imagen fue importada,
+	 * o la URL local del plugin como respaldo.
+	 *
+	 * @return array{id: int, url: string}
+	 */
+	public static function get_default_media(string $filename): array
+	{
+		static $map = null;
+		if (null === $map) {
+			$saved = get_option('zfb_modules_media_ids', []);
+			$map   = is_array($saved) ? $saved : [];
+		}
+
+		if (!empty($map[$filename])) {
+			$att_id = (int) $map[$filename];
+			$url    = wp_get_attachment_url($att_id);
+			if ($url) {
+				return [
+					'id'  => $att_id,
+					'url' => (string) $url,
+				];
+			}
+		}
+
+		return [
+			'id'  => 0,
+			'url' => ZFB_MODULES_URL . 'assets/img/' . ltrim($filename, '/'),
+		];
+	}
+
 	private function __construct()
 	{
 		require_once ZFB_MODULES_PATH . 'includes/class-admin-panel.php';

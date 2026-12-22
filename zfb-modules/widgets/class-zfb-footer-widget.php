@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget de Elementor: ZFB Footer (Desktop 3 columnas + AcordeÃ³n MÃ³vil).
+ * Widget de Elementor: ZFB Footer (Desktop 3 columnas + Acordeón Móvil).
  *
  * @package ZFB_Modules
  */
@@ -113,12 +113,12 @@ final class Footer_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   CONTENIDO 2: INFORMACIÃ“N DE CONTACTO
+		   CONTENIDO 2: INFORMACIÓN DE CONTACTO
 		   ===================================================================== */
 		$this->start_controls_section(
 			'section_contact',
 			[
-				'label' => esc_html__( 'InformaciÃ³n de contacto', 'zfb-modules' ),
+				'label' => esc_html__( 'Información de contacto', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -126,17 +126,17 @@ final class Footer_Widget extends Widget_Base {
 		$this->add_control(
 			'contact_title',
 			[
-				'label'   => esc_html__( 'TÃ­tulo columna', 'zfb-modules' ),
+				'label'   => esc_html__( 'Título columna', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
-				'default' => esc_html__( 'INFORMACIÃ“N DE CONTACTO', 'zfb-modules' ),
+				'default' => esc_html__( 'INFORMACIÓN DE CONTACTO', 'zfb-modules' ),
 			]
 		);
 
 		$this->add_control(
 			'contact_email',
 			[
-				'label'   => esc_html__( 'Correo electrÃ³nico', 'zfb-modules' ),
+				'label'   => esc_html__( 'Correo electrónico', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 				'default' => 'info@grupozfb.com',
@@ -146,7 +146,7 @@ final class Footer_Widget extends Widget_Base {
 		$this->add_control(
 			'contact_phone',
 			[
-				'label'   => esc_html__( 'TelÃ©fono fijo', 'zfb-modules' ),
+				'label'   => esc_html__( 'Teléfono fijo', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 				'default' => '4046644',
@@ -166,11 +166,11 @@ final class Footer_Widget extends Widget_Base {
 		$this->add_control(
 			'contact_address',
 			[
-				'label'   => esc_html__( 'DirecciÃ³n', 'zfb-modules' ),
+				'label'   => esc_html__( 'Dirección', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'    => 3,
-				'default' => "Cra. 106 No 15 a 25 Casillero 3 BogotÃ¡ (Colombia)\nEntrada visitantes Av. Calle 13 No 108 - 85\nBogotÃ¡ (Colombia)",
+				'default' => "Cra. 106 No 15 a 25 Casillero 3 Bogotá (Colombia)\nEntrada visitantes Av. Calle 13 No 108 - 85\nBogotá (Colombia)",
 			]
 		);
 
@@ -190,7 +190,7 @@ final class Footer_Widget extends Widget_Base {
 		$this->add_control(
 			'col_group_title',
 			[
-				'label'   => esc_html__( 'TÃ­tulo columna', 'zfb-modules' ),
+				'label'   => esc_html__( 'Título columna', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 				'default' => esc_html__( 'GRUPO ZFB', 'zfb-modules' ),
@@ -249,7 +249,7 @@ final class Footer_Widget extends Widget_Base {
 		$this->add_control(
 			'col_units_title',
 			[
-				'label'   => esc_html__( 'TÃ­tulo columna', 'zfb-modules' ),
+				'label'   => esc_html__( 'Título columna', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
 				'default' => esc_html__( 'UNIDADES DE NEGOCIO', 'zfb-modules' ),
@@ -284,10 +284,10 @@ final class Footer_Widget extends Widget_Base {
 				'fields'      => $units_repeater->get_controls(),
 				'title_field' => '{{{ label }}}',
 				'default'     => [
-					[ 'label' => 'ConsultorÃ­a', 'url' => [ 'url' => '#' ] ],
-					[ 'label' => 'OperaciÃ³n de Zonas Francas', 'url' => [ 'url' => '#' ] ],
+					[ 'label' => 'Consultoría', 'url' => [ 'url' => '#' ] ],
+					[ 'label' => 'Operación de Zonas Francas', 'url' => [ 'url' => '#' ] ],
 					[ 'label' => 'Gestor inmobiliario', 'url' => [ 'url' => '#' ] ],
-					[ 'label' => 'Gerencia de Proyectos y ConstrucciÃ³n', 'url' => [ 'url' => '#' ] ],
+					[ 'label' => 'Gerencia de Proyectos y Construcción', 'url' => [ 'url' => '#' ] ],
 				],
 			]
 		);
@@ -311,7 +311,7 @@ final class Footer_Widget extends Widget_Base {
 				'label'   => esc_html__( 'Texto copyright', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
-				'default' => 'Â© 2026 Grupo Zona Franca de BogotÃ¡',
+				'default' => '© 2026 Grupo Zona Franca de Bogotá',
 			]
 		);
 
@@ -344,7 +344,7 @@ final class Footer_Widget extends Widget_Base {
 				'title_field' => '{{{ label }}}',
 				'default'     => [
 					[ 'label' => 'Aviso de privacidad', 'url' => [ 'url' => '#' ] ],
-					[ 'label' => 'TÃ©rminos y condiciones', 'url' => [ 'url' => '#' ] ],
+					[ 'label' => 'Términos y condiciones', 'url' => [ 'url' => '#' ] ],
 					[ 'label' => 'Gobierno corporativo', 'url' => [ 'url' => '#' ] ],
 				],
 			]
@@ -353,12 +353,12 @@ final class Footer_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 1: CONTENEDOR Y DISPOSICIÃ“N
+		   ESTILO 1: CONTENEDOR Y DISPOSICIÓN
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_container',
 			[
-				'label' => esc_html__( 'Contenedor y mÃ¡rgenes', 'zfb-modules' ),
+				'label' => esc_html__( 'Contenedor y márgenes', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -398,7 +398,7 @@ final class Footer_Widget extends Widget_Base {
 				'default'              => 'default',
 				'options'              => [
 					'default' => esc_html__( 'Default UI Kit', 'zfb-modules' ),
-					'wide'    => esc_html__( 'Wide (mÃ¡s pegado al borde)', 'zfb-modules' ),
+					'wide'    => esc_html__( 'Wide (más pegado al borde)', 'zfb-modules' ),
 					'flush'   => esc_html__( 'Hasta el borde (0)', 'zfb-modules' ),
 				],
 				'selectors_dictionary' => [
@@ -432,7 +432,7 @@ final class Footer_Widget extends Widget_Base {
 		$this->add_control(
 			'divider_color',
 			[
-				'label'     => esc_html__( 'Color lÃ­neas divisorias', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color líneas divisorias', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-footer-top, {{WRAPPER}} .zfb-footer-bottom' => 'border-color: {{VALUE}};',
@@ -472,7 +472,7 @@ final class Footer_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'social_size',
 			[
-				'label'      => esc_html__( 'TamaÃ±o Ã­conos sociales', 'zfb-modules' ),
+				'label'      => esc_html__( 'Tamaño íconos sociales', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'rem' ],
 				'range'      => [
@@ -488,7 +488,7 @@ final class Footer_Widget extends Widget_Base {
 		$this->add_control(
 			'social_color',
 			[
-				'label'     => esc_html__( 'Color Ã­conos sociales', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color íconos sociales', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-footer .zfb-footer-social a' => 'color: {{VALUE}};',
@@ -499,7 +499,7 @@ final class Footer_Widget extends Widget_Base {
 		$this->add_control(
 			'social_hover_color',
 			[
-				'label'     => esc_html__( 'Color Ã­conos sociales (Hover)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color íconos sociales (Hover)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-footer .zfb-footer-social a:hover' => 'color: {{VALUE}};',
@@ -510,12 +510,12 @@ final class Footer_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 3: TÃTULOS, ENLACES E ÃCONOS DE CONTACTO
+		   ESTILO 3: TÍTULOS, ENLACES E ÍCONOS DE CONTACTO
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_content',
 			[
-				'label' => esc_html__( 'TÃ­tulos, enlaces e Ã­conos', 'zfb-modules' ),
+				'label' => esc_html__( 'Títulos, enlaces e íconos', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -524,7 +524,7 @@ final class Footer_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'headings_typography',
-				'label'    => esc_html__( 'TipografÃ­a tÃ­tulos (Eyebrow)', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía títulos (Eyebrow)', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-footer .zfb-footer-heading, {{WRAPPER}} .zfb-footer button.zfb-footer-acc-trigger',
 			]
 		);
@@ -532,7 +532,7 @@ final class Footer_Widget extends Widget_Base {
 		$this->add_control(
 			'headings_color',
 			[
-				'label'     => esc_html__( 'Color tÃ­tulos (Eyebrow)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color títulos (Eyebrow)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-footer .zfb-footer-heading, {{WRAPPER}} .zfb-footer button.zfb-footer-acc-trigger' => 'color: {{VALUE}};',
@@ -544,7 +544,7 @@ final class Footer_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'links_typography',
-				'label'    => esc_html__( 'TipografÃ­a textos y enlaces', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía textos y enlaces', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-footer .zfb-footer-link, {{WRAPPER}} .zfb-footer .zfb-footer-contact-item',
 			]
 		);
@@ -574,7 +574,7 @@ final class Footer_Widget extends Widget_Base {
 		$this->add_control(
 			'contact_icon_color',
 			[
-				'label'     => esc_html__( 'Color Ã­conos de contacto', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color íconos de contacto', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-footer .zfb-footer-contact-icon' => 'color: {{VALUE}};',
@@ -585,7 +585,7 @@ final class Footer_Widget extends Widget_Base {
 		$this->add_control(
 			'accordion_duration',
 			[
-				'label'      => esc_html__( 'Velocidad acordeÃ³n mÃ³vil (ms)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Velocidad acordeón móvil (ms)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
@@ -654,7 +654,7 @@ final class Footer_Widget extends Widget_Base {
 				<!-- Fila superior: Logo + Redes -->
 				<div class="zfb-footer-top">
 					<a class="zfb-footer-logo" href="<?php echo esc_url( $home_href ); ?>" aria-label="<?php esc_attr_e( 'Ir al inicio', 'zfb-modules' ); ?>">
-						<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php esc_attr_e( 'Grupo Zona Franca de BogotÃ¡', 'zfb-modules' ); ?>" width="108" height="60" />
+						<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php esc_attr_e( 'Grupo Zona Franca de Bogotá', 'zfb-modules' ); ?>" width="108" height="60" />
 					</a>
 
 					<div class="zfb-footer-social" aria-label="<?php esc_attr_e( 'Redes sociales', 'zfb-modules' ); ?>">
@@ -684,9 +684,9 @@ final class Footer_Widget extends Widget_Base {
 					</div>
 				</div>
 
-				<!-- Cuerpo principal: 3 columnas (AcordeÃ³n en mÃ³vil) -->
+				<!-- Cuerpo principal: 3 columnas (Acordeón en móvil) -->
 				<div class="zfb-footer-grid">
-					<!-- Columna 1: InformaciÃ³n de contacto -->
+					<!-- Columna 1: Información de contacto -->
 					<div class="zfb-footer-col zfb-footer-col-contact">
 						<h2 class="zfb-footer-heading"><?php echo esc_html( (string) ( $settings['contact_title'] ?? '' ) ); ?></h2>
 						<ul class="zfb-footer-contact-list">

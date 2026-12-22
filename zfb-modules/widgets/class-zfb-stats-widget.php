@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget Elementor: ZFB EstadÃ­sticas (Estilos General y Negocios).
+ * Widget Elementor: ZFB Estadísticas (Estilos General y Negocios).
  *
  * @package ZFB_Modules
  */
@@ -24,7 +24,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 	}
 
 	public function get_title(): string {
-		return esc_html__( 'ZFB EstadÃ­sticas', 'zfb-modules' );
+		return esc_html__( 'ZFB Estadísticas', 'zfb-modules' );
 	}
 
 	public function get_icon(): string {
@@ -62,7 +62,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->add_control(
 			'stats_style',
 			[
-				'label'   => esc_html__( 'Estilo del mÃ³dulo', 'zfb-modules' ),
+				'label'   => esc_html__( 'Estilo del módulo', 'zfb-modules' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'general',
 				'options' => [
@@ -75,11 +75,11 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->add_control(
 			'heading',
 			[
-				'label'       => esc_html__( 'TÃ­tulo (soporta <strong> para negrita)', 'zfb-modules' ),
+				'label'       => esc_html__( 'Título (soporta <strong> para negrita)', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'        => 3,
-				'default'     => 'Experiencia que <strong>impulsa</strong> el desarrollo industrial, logÃ­stico y tecnolÃ³gico del paÃ­s',
+				'default'     => 'Experiencia que <strong>impulsa</strong> el desarrollo industrial, logístico y tecnológico del país',
 				'label_block' => true,
 			]
 		);
@@ -87,7 +87,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->add_control(
 			'heading_tag',
 			[
-				'label'   => esc_html__( 'Etiqueta HTML del tÃ­tulo', 'zfb-modules' ),
+				'label'   => esc_html__( 'Etiqueta HTML del título', 'zfb-modules' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h2',
 				'options' => [
@@ -101,12 +101,12 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->add_control(
 			'subtitle',
 			[
-				'label'       => esc_html__( 'DescripciÃ³n derecha (opcional, usada en Negocios)', 'zfb-modules' ),
+				'label'       => esc_html__( 'Descripción derecha (opcional, usada en Negocios)', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'        => 3,
 				'default'     => '',
-				'placeholder' => 'Operamos 36% del mercado en Colombia y acompaÃ±amos empresas en distintos sectores econÃ³micos bajo el rÃ©gimen franco.',
+				'placeholder' => 'Operamos 36% del mercado en Colombia y acompañamos empresas en distintos sectores económicos bajo el régimen franco.',
 				'label_block' => true,
 			]
 		);
@@ -119,7 +119,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->start_controls_section(
 			'section_cards',
 			[
-				'label' => esc_html__( 'Tarjetas de estadÃ­sticas', 'zfb-modules' ),
+				'label' => esc_html__( 'Tarjetas de estadísticas', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -145,11 +145,11 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->add_control(
 			'stat1_label',
 			[
-				'label'       => esc_html__( 'DescripciÃ³n 1', 'zfb-modules' ),
+				'label'       => esc_html__( 'Descripción 1', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'        => 2,
-				'default'     => 'LÃ­deres en la operaciÃ³n de zonas francas en Colombia',
+				'default'     => 'Líderes en la operación de zonas francas en Colombia',
 				'label_block' => true,
 			]
 		);
@@ -157,7 +157,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->add_control(
 			'show_shapes',
 			[
-				'label'        => esc_html__( 'Mostrar cÃ¡psulas animadas al hacer scroll', 'zfb-modules' ),
+				'label'        => esc_html__( 'Mostrar cápsulas animadas al hacer scroll', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -177,7 +177,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->add_control(
 			'counter_duration',
 			[
-				'label'      => esc_html__( 'DuraciÃ³n del contador (ms)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Duración del contador (ms)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
@@ -210,7 +210,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->add_control(
 			'stat2_label',
 			[
-				'label'       => esc_html__( 'DescripciÃ³n 2', 'zfb-modules' ),
+				'label'       => esc_html__( 'Descripción 2', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'        => 2,
@@ -234,14 +234,14 @@ class ZFB_Stats_Widget extends Widget_Base {
 				'label'   => esc_html__( 'Cifra 3', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
-				'default' => '6 paÃ­ses',
+				'default' => '6 países',
 			]
 		);
 
 		$this->add_control(
 			'stat3_label',
 			[
-				'label'       => esc_html__( 'DescripciÃ³n 3', 'zfb-modules' ),
+				'label'       => esc_html__( 'Descripción 3', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'        => 2,
@@ -265,7 +265,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 				'label'   => esc_html__( 'Imagen (opcional, usa imagen por defecto del estilo)', 'zfb-modules' ),
 				'type'    => Controls_Manager::MEDIA,
 				'dynamic'     => [ 'active' => true ],
-				'default' => [ 'url' => '' ],
+				'default' => \ZFB_Modules\Plugin::get_default_media( 'stats-general.webp' ),
 			]
 		);
 
@@ -275,7 +275,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 				'label'   => esc_html__( 'Texto alternativo (SEO alt)', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
-				'default' => 'Infraestructura Grupo Zona Franca de BogotÃ¡',
+				'default' => 'Infraestructura Grupo Zona Franca de Bogotá',
 			]
 		);
 
@@ -296,7 +296,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Cifra 4 (Glassmorphism)', 'zfb-modules' ),
 				'type'      => Controls_Manager::TEXT,
 				'dynamic'     => [ 'active' => true ],
-				'default'   => '+ 500.000 mÂ²',
+				'default'   => '+ 500.000 m²',
 				'condition' => [ 'show_glass_panel' => 'yes' ],
 			]
 		);
@@ -304,11 +304,11 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->add_control(
 			'stat4_label',
 			[
-				'label'       => esc_html__( 'DescripciÃ³n 4 (Glassmorphism)', 'zfb-modules' ),
+				'label'       => esc_html__( 'Descripción 4 (Glassmorphism)', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'        => 3,
-				'default'     => 'construidos en proyectos industriales, logÃ­sticos, tecnolÃ³gicos y empresariales.',
+				'default'     => 'construidos en proyectos industriales, logísticos, tecnológicos y empresariales.',
 				'label_block' => true,
 				'condition'   => [ 'show_glass_panel' => 'yes' ],
 			]
@@ -317,12 +317,12 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 1: CONTENEDOR Y MÃRGENES
+		   ESTILO 1: CONTENEDOR Y MÁRGENES
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_container',
 			[
-				'label' => esc_html__( 'Contenedor y mÃ¡rgenes', 'zfb-modules' ),
+				'label' => esc_html__( 'Contenedor y márgenes', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -398,7 +398,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->add_control(
 			'shapes_duration',
 			[
-				'label'      => esc_html__( 'Velocidad animaciÃ³n cÃ¡psulas (ms)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Velocidad animación cápsulas (ms)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
@@ -429,7 +429,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'heading_typography',
-				'label'    => esc_html__( 'TipografÃ­a del tÃ­tulo', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía del título', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-stats-heading',
 			]
 		);
@@ -437,7 +437,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'heading_color',
 			[
-				'label'     => esc_html__( 'Color del tÃ­tulo', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color del título', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-stats-heading' => 'color: {{VALUE}};',
@@ -449,7 +449,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'subtitle_typography',
-				'label'    => esc_html__( 'TipografÃ­a descripciÃ³n derecha', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía descripción derecha', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-stats-subtitle',
 			]
 		);
@@ -457,7 +457,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'subtitle_color',
 			[
-				'label'     => esc_html__( 'Color descripciÃ³n derecha', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color descripción derecha', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-stats-subtitle' => 'color: {{VALUE}};',
@@ -468,12 +468,12 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 3: COLORES Y TIPOGRAFÃAS DE TARJETAS
+		   ESTILO 3: COLORES Y TIPOGRAFÍAS DE TARJETAS
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_cards',
 			[
-				'label' => esc_html__( 'Colores y tipografÃ­as de tarjetas', 'zfb-modules' ),
+				'label' => esc_html__( 'Colores y tipografías de tarjetas', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -549,7 +549,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$this->add_control(
 			'card3_label_color',
 			[
-				'label'     => esc_html__( 'Color descripciÃ³n Tarjeta 3', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color descripción Tarjeta 3', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-stats-card--tertiary .zfb-stats-label' => 'color: {{VALUE}};',
@@ -561,7 +561,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'      => 'primary_value_typography',
-				'label'     => esc_html__( 'TipografÃ­a cifra principal (Tarjeta 1)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Tipografía cifra principal (Tarjeta 1)', 'zfb-modules' ),
 				'separator' => 'before',
 				'selector'  => '{{WRAPPER}} .zfb-stats-card--primary .zfb-stats-value',
 			]
@@ -571,7 +571,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'secondary_value_typography',
-				'label'    => esc_html__( 'TipografÃ­a cifras secundarias (Tarjetas 2 y 3)', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía cifras secundarias (Tarjetas 2 y 3)', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-stats-card--secondary .zfb-stats-value, {{WRAPPER}} .zfb-stats-card--tertiary .zfb-stats-value',
 			]
 		);
@@ -580,7 +580,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'labels_typography',
-				'label'    => esc_html__( 'TipografÃ­a descripciones', 'zfb-modules' ),
+				'label'    => esc_html__( 'Tipografía descripciones', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-stats-label',
 			]
 		);
@@ -604,7 +604,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 			? ZFB_MODULES_URL . 'assets/img/stats-negocios.webp'
 			: ZFB_MODULES_URL . 'assets/img/stats-general.webp';
 		$media_url     = ! empty( $settings['media_image']['url'] ) ? (string) $settings['media_image']['url'] : $default_media;
-		$media_alt     = (string) ( $settings['media_alt'] ?? 'Grupo Zona Franca de BogotÃ¡' );
+		$media_alt     = (string) ( $settings['media_alt'] ?? 'Grupo Zona Franca de Bogotá' );
 
 		$allowed_html = [
 			'strong' => [],
@@ -640,7 +640,7 @@ class ZFB_Stats_Widget extends Widget_Base {
 					data-counter="<?php echo $enable_counter ? '1' : '0'; ?>"
 					data-counter-duration="<?php echo esc_attr( (string) $counter_duration ); ?>"
 				>
-					<!-- Columna 1: Tarjeta principal con cÃ¡psulas animadas -->
+					<!-- Columna 1: Tarjeta principal con cápsulas animadas -->
 					<article class="zfb-stats-card zfb-stats-card--primary">
 						<?php if ( $show_shapes ) : ?>
 							<div class="zfb-stats-shapes" aria-hidden="true">
