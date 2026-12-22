@@ -306,29 +306,48 @@
    ============================================================================= */
 @media (min-width: 1920px) {
 	.zfb-footer-inner {
-		padding-block: clamp(4rem, 3.8vw, 6rem) clamp(2.5rem, 2.4vw, 3.75rem);
+		padding-block: clamp(5rem, 4.8vw, 7.5rem) clamp(3rem, 3vw, 4.5rem);
+	}
+
+	.zfb-footer-grid {
+		gap: clamp(3.5rem, 3.8vw, 6rem);
 	}
 
 	.zfb-footer-logo img {
-		height: clamp(4rem, 3.5vw, 5.5rem);
+		height: clamp(4.75rem, 4.2vw, 6.5rem);
+	}
+
+	.zfb-footer .zfb-footer-social {
+		gap: clamp(1rem, 1vw, 1.5rem);
 	}
 
 	.zfb-footer .zfb-footer-social a svg {
-		width: clamp(22px, 1.4vw, 32px);
-		height: clamp(22px, 1.4vw, 32px);
+		width: clamp(26px, 1.7vw, 38px);
+		height: clamp(26px, 1.7vw, 38px);
 	}
 
 	.zfb-footer-heading {
-		font-size: clamp(0.9375rem, 0.85vw, 1.35rem);
+		font-size: clamp(1.125rem, 1.05vw, 1.6rem);
+		margin-bottom: clamp(1.25rem, 1.2vw, 2rem);
+	}
+
+	.zfb-footer-contact-list,
+	.zfb-footer-link-list {
+		gap: clamp(1rem, 1vw, 1.5rem);
 	}
 
 	.zfb-footer-contact-item,
 	.zfb-footer a.zfb-footer-link {
-		font-size: clamp(1rem, 0.92vw, 1.45rem);
+		font-size: clamp(1.1875rem, 1.1vw, 1.65rem);
+	}
+
+	.zfb-footer-contact-icon svg {
+		width: clamp(20px, 1.3vw, 28px);
+		height: clamp(20px, 1.3vw, 28px);
 	}
 
 	.zfb-footer-copy,
 	.zfb-footer a.zfb-footer-legal-link {
-		font-size: clamp(0.875rem, 0.78vw, 1.2rem);
+		font-size: clamp(1rem, 0.92vw, 1.4rem);
 	}
 }
