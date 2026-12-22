@@ -224,30 +224,30 @@
 
 /* Cápsulas Estilo General (Verde claro translúcido) */
 .zfb-stats--general .zfb-stats-shape-1 {
-	top: -12%;
-	left: -18%;
+	top: -10%;
+	left: -16%;
 	width: 72%;
-	height: 26%;
-	background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 100%);
+	height: 22%;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%);
 	transform: rotate(-45deg) translate3d(-45%, 0, 0);
 }
 
 .zfb-stats--general .zfb-stats-shape-2 {
-	top: 10%;
-	left: -10%;
-	width: 68%;
+	top: 12%;
+	left: -14%;
+	width: 74%;
 	height: 24%;
-	background: linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.01) 100%);
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 100%);
 	transform: rotate(-45deg) translate3d(-45%, 0, 0);
 	transition-delay: 90ms;
 }
 
 .zfb-stats--general .zfb-stats-shape-3 {
-	top: 32%;
-	right: -12%;
-	width: 64%;
-	height: 26%;
-	background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 100%);
+	top: 34%;
+	right: -8%;
+	width: 62%;
+	height: 24%;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 100%);
 	transform: translate3d(45%, 0, 0);
 	transition-delay: 160ms;
 }
@@ -265,30 +265,30 @@
 
 /* Cápsulas Estilo Negocios (Azul profundo oscuro) */
 .zfb-stats--negocios .zfb-stats-shape-1 {
-	top: 12%;
-	left: -14%;
+	top: 10%;
+	left: -12%;
 	width: 76%;
 	height: 24%;
-	background: linear-gradient(90deg, rgba(6, 15, 28, 0.55) 0%, rgba(6, 15, 28, 0.85) 100%);
+	background: linear-gradient(90deg, rgba(6, 15, 28, 0.35) 0%, rgba(6, 15, 28, 0.88) 100%);
 	transform: translate3d(-45%, 0, 0);
 }
 
 .zfb-stats--negocios .zfb-stats-shape-2 {
-	top: 34%;
-	right: -14%;
-	width: 56%;
+	top: 32%;
+	right: -10%;
+	width: 52%;
 	height: 24%;
-	background: linear-gradient(90deg, rgba(6, 15, 28, 0.82) 0%, rgba(6, 15, 28, 0.12) 100%);
+	background: linear-gradient(90deg, rgba(6, 15, 28, 0.9) 0%, rgba(6, 15, 28, 0) 100%);
 	transform: rotate(-45deg) translate3d(45%, 0, 0);
 	transition-delay: 100ms;
 }
 
 .zfb-stats--negocios .zfb-stats-shape-3 {
-	bottom: 4%;
-	right: -18%;
-	width: 52%;
-	height: 24%;
-	background: linear-gradient(90deg, rgba(6, 15, 28, 0.85) 0%, rgba(6, 15, 28, 0.12) 100%);
+	bottom: 6%;
+	right: -10%;
+	width: 48%;
+	height: 22%;
+	background: linear-gradient(90deg, rgba(6, 15, 28, 0.92) 0%, rgba(6, 15, 28, 0) 100%);
 	transform: rotate(-45deg) translate3d(45%, 0, 0);
 	transition-delay: 180ms;
 }
