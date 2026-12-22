@@ -12,14 +12,39 @@
 		var drawerToggle = root.querySelector('[data-zfb-drawer-toggle]');
 		var drawer = root.querySelector('[data-zfb-drawer]');
 		var panels = root.querySelectorAll('[data-zfb-panel]');
+		var closeTimer = null;
+
+		function cancelClose() {
+			if (closeTimer) {
+				clearTimeout(closeTimer);
+				closeTimer = null;
+			}
+		}
 
 		function closeAllMegas() {
+			cancelClose();
 			megaTriggers.forEach(function (trigger) {
 				trigger.setAttribute('aria-expanded', 'false');
 			});
 			megaPanels.forEach(function (panel) {
-				panel.hidden = true;
+				panel.classList.remove('is-open');
+				panel.setAttribute('aria-hidden', 'true');
 			});
+		}
+
+		function openMega(trigger, targetPanel) {
+			cancelClose();
+			closeAllMegas();
+			if (trigger && targetPanel) {
+				trigger.setAttribute('aria-expanded', 'true');
+				targetPanel.classList.add('is-open');
+				targetPanel.setAttribute('aria-hidden', 'false');
+			}
+		}
+
+		function scheduleClose() {
+			cancelClose();
+			closeTimer = setTimeout(closeAllMegas, 120);
 		}
 
 		function showPanel(name) {
@@ -46,18 +71,29 @@
 		}
 
 		megaTriggers.forEach(function (trigger) {
+			var targetId = trigger.getAttribute('aria-controls');
+			var targetPanel = targetId ? document.getElementById(targetId) : null;
+
+			trigger.addEventListener('mouseenter', function () {
+				openMega(trigger, targetPanel);
+			});
+
+			trigger.addEventListener('mouseleave', scheduleClose);
+
 			trigger.addEventListener('click', function (e) {
 				e.preventDefault();
-				var targetId = trigger.getAttribute('aria-controls');
-				var targetPanel = targetId ? document.getElementById(targetId) : null;
 				var isOpen = trigger.getAttribute('aria-expanded') === 'true';
-
-				closeAllMegas();
-				if (!isOpen && targetPanel) {
-					trigger.setAttribute('aria-expanded', 'true');
-					targetPanel.hidden = false;
+				if (isOpen) {
+					closeAllMegas();
+				} else {
+					openMega(trigger, targetPanel);
 				}
 			});
+
+			if (targetPanel) {
+				targetPanel.addEventListener('mouseenter', cancelClose);
+				targetPanel.addEventListener('mouseleave', scheduleClose);
+			}
 		});
 
 		if (drawerToggle && drawer) {

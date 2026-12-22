@@ -895,7 +895,7 @@ final class Navigation_Widget extends Widget_Base {
 					<?php if ( empty( $item['children'] ) ) : ?>
 						<?php continue; ?>
 					<?php endif; ?>
-					<div class="zfb-nav-mega" id="<?php echo esc_attr( $widget_id . '-mega-' . $item['id'] ); ?>" hidden data-zfb-mega-panel>
+					<div class="zfb-nav-mega" id="<?php echo esc_attr( $widget_id . '-mega-' . $item['id'] ); ?>" aria-hidden="true" data-zfb-mega-panel>
 						<div class="zfb-nav-inner">
 							<div class="zfb-nav-mega-card">
 								<div class="zfb-nav-mega-grid">
