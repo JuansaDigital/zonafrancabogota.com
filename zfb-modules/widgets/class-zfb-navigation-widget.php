@@ -1031,7 +1031,10 @@ final class Navigation_Widget extends Widget_Base {
 								<?php endif; ?>
 
 								<a class="zfb-nav-mobile-more" href="<?php echo esc_url( $col['url'] ); ?>">
-									<?php esc_html_e( 'Conozca más', 'zfb-modules' ); ?>
+									<span><?php esc_html_e( 'Conozca más', 'zfb-modules' ); ?></span>
+									<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+										<path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+									</svg>
 								</a>
 
 								<ul class="zfb-nav-mobile-sublist">
