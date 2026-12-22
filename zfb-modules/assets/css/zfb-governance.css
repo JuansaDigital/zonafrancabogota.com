@@ -91,9 +91,9 @@
 	transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.zfb-gov a.zfb-gov-doc-card:hover,
-.zfb-gov a.zfb-gov-doc-card:focus-visible {
-	transform: translateY(-2px);
+.zfb-gov.has-card-hover a.zfb-gov-doc-card:hover,
+.zfb-gov.has-card-hover a.zfb-gov-doc-card:focus-visible {
+	transform: translateY(-3px);
 	box-shadow: 0 10px 26px rgba(1, 11, 24, 0.08);
 }
 

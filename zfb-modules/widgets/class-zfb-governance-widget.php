@@ -313,12 +313,12 @@ class ZFB_Governance_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILOS
+		   ESTILOS — 1. SECCIÓN Y MÁRGENES
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_section',
 			[
-				'label' => esc_html__( 'Estilos, márgenes y botón', 'zfb-modules' ),
+				'label' => esc_html__( 'Sección y márgenes', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -358,22 +358,396 @@ class ZFB_Governance_Widget extends Widget_Base {
 			]
 		);
 
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
+		$this->add_control(
+			'section_bg_color',
 			[
-				'name'     => 'heading_typography',
-				'label'    => esc_html__( 'Tipografía del título', 'zfb-modules' ),
-				'selector' => '{{WRAPPER}} .zfb-gov-heading',
+				'label'     => esc_html__( 'Color de fondo de la sección', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov' => 'background-color: {{VALUE}};',
+				],
 			]
 		);
 
 		$this->add_responsive_control(
 			'heading_color',
 			[
-				'label'     => esc_html__( 'Color principal (Títulos e íconos)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color principal (acento global del módulo)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-gov' => '--zfb-gov-accent: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILOS — 2. TEXTOS (COLUMNA IZQUIERDA)
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_texts_section',
+			[
+				'label' => esc_html__( 'Textos (Columna izquierda)', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'eyebrow_typography',
+				'label'    => esc_html__( 'Tipografía del eyebrow', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-gov-eyebrow',
+			]
+		);
+
+		$this->add_control(
+			'eyebrow_color',
+			[
+				'label'     => esc_html__( 'Color del eyebrow', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-eyebrow' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'eyebrow_dot_color',
+			[
+				'label'     => esc_html__( 'Color del punto del eyebrow', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-dot' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'      => 'heading_typography',
+				'label'     => esc_html__( 'Tipografía del título principal', 'zfb-modules' ),
+				'selector'  => '{{WRAPPER}} .zfb-gov-heading',
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_responsive_control(
+			'title_text_color',
+			[
+				'label'     => esc_html__( 'Color del título principal', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-heading' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'      => 'desc_typography',
+				'label'     => esc_html__( 'Tipografía de la descripción', 'zfb-modules' ),
+				'selector'  => '{{WRAPPER}} .zfb-gov-desc',
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_responsive_control(
+			'desc_color',
+			[
+				'label'     => esc_html__( 'Color de la descripción', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-desc' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILOS — 3. TARJETAS DE DOCUMENTOS
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_cards_section',
+			[
+				'label' => esc_html__( 'Tarjetas de documentos', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'enable_card_hover',
+			[
+				'label'        => esc_html__( 'Activar efecto hover (salto) en tarjetas', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+			]
+		);
+
+		$this->add_control(
+			'card_bg_color',
+			[
+				'label'     => esc_html__( 'Color de fondo de las tarjetas', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov a.zfb-gov-doc-card' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'card_border_radius',
+			[
+				'label'      => esc_html__( 'Radio de borde de tarjetas', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem' ],
+				'range'      => [
+					'px'  => [ 'min' => 0, 'max' => 48 ],
+					'rem' => [ 'min' => 0, 'max' => 3, 'step' => 0.1 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-gov a.zfb-gov-doc-card' => 'border-radius: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'      => 'card_title_typography',
+				'label'     => esc_html__( 'Tipografía del título de tarjeta', 'zfb-modules' ),
+				'selector'  => '{{WRAPPER}} .zfb-gov-doc-title',
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_control(
+			'card_title_color',
+			[
+				'label'     => esc_html__( 'Color del título de tarjeta', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-doc-title' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'      => 'card_desc_typography',
+				'label'     => esc_html__( 'Tipografía de descripción de tarjeta', 'zfb-modules' ),
+				'selector'  => '{{WRAPPER}} .zfb-gov-doc-desc',
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_control(
+			'card_desc_color',
+			[
+				'label'     => esc_html__( 'Color de descripción de tarjeta', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-doc-desc' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'      => 'card_badge_typography',
+				'label'     => esc_html__( 'Tipografía de etiqueta (PDF)', 'zfb-modules' ),
+				'selector'  => '{{WRAPPER}} .zfb-gov-doc-badge',
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_control(
+			'card_badge_color',
+			[
+				'label'     => esc_html__( 'Color de etiqueta (PDF)', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-doc-badge' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'card_icon_bg',
+			[
+				'label'     => esc_html__( 'Fondo del ícono de descarga', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-doc-icon' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'card_icon_color',
+			[
+				'label'     => esc_html__( 'Color del ícono de descarga', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-doc-icon' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILOS — 4. INFORMES DE GESTIÓN Y BOTÓN
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_reports_section',
+			[
+				'label' => esc_html__( 'Informes de gestión y botón', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'reports_divider_color',
+			[
+				'label'     => esc_html__( 'Color de línea divisoria', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-reports' => 'border-top-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'reports_title_typography',
+				'label'    => esc_html__( 'Tipografía del título de informes', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-gov-reports-title',
+			]
+		);
+
+		$this->add_control(
+			'reports_title_color',
+			[
+				'label'     => esc_html__( 'Color del título de informes', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-reports-title' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'      => 'select_label_typography',
+				'label'     => esc_html__( 'Tipografía de etiqueta y nota', 'zfb-modules' ),
+				'selector'  => '{{WRAPPER}} .zfb-gov-select-label, {{WRAPPER}} .zfb-gov-reports-note',
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_control(
+			'select_label_color',
+			[
+				'label'     => esc_html__( 'Color de etiqueta y nota', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-select-label, {{WRAPPER}} .zfb-gov-reports-note' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'select_typography',
+				'label'    => esc_html__( 'Tipografía del selector de año', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-gov-select',
+			]
+		);
+
+		$this->add_control(
+			'select_text_color',
+			[
+				'label'     => esc_html__( 'Color del texto del selector', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-select' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'select_border_color',
+			[
+				'label'     => esc_html__( 'Color de línea inferior del selector', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-select' => 'border-bottom-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'      => 'btn_typography',
+				'label'     => esc_html__( 'Tipografía del botón', 'zfb-modules' ),
+				'selector'  => '{{WRAPPER}} .zfb-gov a.zfb-gov-btn',
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_control(
+			'btn_bg_color',
+			[
+				'label'     => esc_html__( 'Color de fondo del botón', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov a.zfb-gov-btn' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'btn_text_color',
+			[
+				'label'     => esc_html__( 'Color de texto del botón', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov a.zfb-gov-btn' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'btn_arrow_bg',
+			[
+				'label'     => esc_html__( 'Fondo del círculo de flecha', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-btn-arrow' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'btn_arrow_color',
+			[
+				'label'     => esc_html__( 'Color de la flecha', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-gov-btn-arrow' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -434,6 +808,7 @@ class ZFB_Governance_Widget extends Widget_Base {
 		$btn_label      = (string) ( $settings['btn_label'] ?? 'Descargar PDF' );
 		$enable_roll    = 'yes' === ( $settings['enable_btn_roll'] ?? 'yes' );
 		$enable_roll_mb = 'yes' === ( $settings['enable_btn_roll_mobile'] ?? '' );
+		$enable_hover   = 'yes' === ( $settings['enable_card_hover'] ?? '' );
 
 		$allowed_html = [
 			'strong' => [],
@@ -443,6 +818,9 @@ class ZFB_Governance_Widget extends Widget_Base {
 		];
 
 		$root_classes = 'zfb-module zfb-gov';
+		if ( $enable_hover ) {
+			$root_classes .= ' has-card-hover';
+		}
 		if ( ! $enable_roll ) {
 			$root_classes .= ' is-no-roll';
 		}
