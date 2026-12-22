@@ -453,8 +453,63 @@
 	.zfb-nav button.zfb-nav-mega-trigger:focus-visible,
 	.zfb-nav button.zfb-nav-mega-trigger[aria-expanded="true"] {
 		background-color: #eafaf0;
-		color: #0b7a3b;
+		color: var(--zfb-nav-hover-color, #0b7a3b);
 		outline: none;
+	}
+
+	/* Animación vertical text-roll dentro de la píldora */
+	.zfb-nav .zfb-nav-roll {
+		position: relative;
+		display: inline-block;
+		overflow: hidden;
+		line-height: 1.3;
+		vertical-align: middle;
+	}
+
+	.zfb-nav .zfb-nav-roll-inner {
+		display: block;
+		transform: translateY(0);
+		transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.zfb-nav .zfb-nav-roll::after {
+		content: attr(data-text);
+		position: absolute;
+		left: 0;
+		top: 100%;
+		width: 100%;
+		color: var(--zfb-nav-hover-color, #0b7a3b);
+		transform: translateY(0);
+		transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+		pointer-events: none;
+	}
+
+	.zfb-nav .zfb-nav-link:hover .zfb-nav-roll-inner,
+	.zfb-nav .zfb-nav-link:focus-visible .zfb-nav-roll-inner,
+	.zfb-nav button.zfb-nav-mega-trigger:hover .zfb-nav-roll-inner,
+	.zfb-nav button.zfb-nav-mega-trigger:focus-visible .zfb-nav-roll-inner,
+	.zfb-nav button.zfb-nav-mega-trigger[aria-expanded="true"] .zfb-nav-roll-inner,
+	.zfb-nav .zfb-nav-link:hover .zfb-nav-roll::after,
+	.zfb-nav .zfb-nav-link:focus-visible .zfb-nav-roll::after,
+	.zfb-nav button.zfb-nav-mega-trigger:hover .zfb-nav-roll::after,
+	.zfb-nav button.zfb-nav-mega-trigger:focus-visible .zfb-nav-roll::after,
+	.zfb-nav button.zfb-nav-mega-trigger[aria-expanded="true"] .zfb-nav-roll::after {
+		transform: translateY(-100%);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.zfb-nav .zfb-nav-roll-inner,
+		.zfb-nav .zfb-nav-roll::after {
+			transition: none;
+		}
+		.zfb-nav .zfb-nav-roll::after {
+			display: none;
+		}
+		.zfb-nav .zfb-nav-link:hover .zfb-nav-roll-inner,
+		.zfb-nav button.zfb-nav-mega-trigger:hover .zfb-nav-roll-inner,
+		.zfb-nav button.zfb-nav-mega-trigger[aria-expanded="true"] .zfb-nav-roll-inner {
+			transform: none;
+		}
 	}
 
 	.zfb-nav-empty-hint {

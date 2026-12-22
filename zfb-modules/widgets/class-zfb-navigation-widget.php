@@ -385,6 +385,7 @@ final class Navigation_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Color hover / activo', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
+					'{{WRAPPER}} .zfb-nav' => '--zfb-nav-hover-color: {{VALUE}};',
 					'{{WRAPPER}} .zfb-nav .zfb-nav-link:hover, {{WRAPPER}} .zfb-nav .zfb-nav-link:focus-visible, {{WRAPPER}} .zfb-nav button.zfb-nav-mega-trigger:hover, {{WRAPPER}} .zfb-nav button.zfb-nav-mega-trigger[aria-expanded="true"]' => 'color: {{VALUE}};',
 				],
 			]
@@ -786,7 +787,9 @@ final class Navigation_Widget extends Widget_Base {
 												aria-controls="<?php echo esc_attr( $widget_id . '-mega-' . $item['id'] ); ?>"
 												data-zfb-mega-trigger
 											>
-												<span><?php echo esc_html( $item['title'] ); ?></span>
+												<span class="zfb-nav-roll" data-text="<?php echo esc_attr( $item['title'] ); ?>">
+													<span class="zfb-nav-roll-inner"><?php echo esc_html( $item['title'] ); ?></span>
+												</span>
 												<svg class="zfb-nav-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 													<path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 												</svg>
@@ -797,7 +800,9 @@ final class Navigation_Widget extends Widget_Base {
 												href="<?php echo esc_url( $item['url'] ); ?>"
 												<?php echo '_blank' === $item['target'] ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>
 											>
-												<?php echo esc_html( $item['title'] ); ?>
+												<span class="zfb-nav-roll" data-text="<?php echo esc_attr( $item['title'] ); ?>">
+													<span class="zfb-nav-roll-inner"><?php echo esc_html( $item['title'] ); ?></span>
+												</span>
 											</a>
 										<?php endif; ?>
 									</li>
