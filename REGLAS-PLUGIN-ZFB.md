@@ -47,8 +47,7 @@ Documento de referencia técnica y de diseño para el desarrollo de módulos per
 Todos los tokens se centralizarán en `assets/css/zfb-tokens.css` como CSS Custom Properties (`--zfb-*`).
 
 ### 3.1 Tipografía (Heredada de Fuentes Globales de Elementor)
-- **Fuente controlada desde Elementor:** Todos los módulos del plugin heredan la tipografía principal configurada en **Elementor → Ajustes del sitio → Fuentes globales → Principal** (`var(--e-global-typography-primary-font-family)`).
-- **Fuentes disponibles:** Tanto `urbana` (Adobe Fonts, grupo *Zona Franca de Bogotá*) como `Montserrat` (Google Fonts) están cargadas y listas para seleccionarse desde Elementor. Si se cambia la fuente global en Elementor, todos los widgets del plugin se actualizan automáticamente.
+- **Fuente única oficial:** `Montserrat` (`300`, `400`, `500`, `600`, `700`), controlada desde **Elementor → Ajustes del sitio → Fuentes globales → Principal** (`var(--e-global-typography-primary-font-family)`). Si se modifica en Elementor, todos los widgets del plugin se actualizan automáticamente.
 - **Regla de unidades:** Toda la tipografía se define en `rem` y `clamp(mín_rem, vw, máx_rem)` (nunca `px` fijos ni `vw` sin tope). `line-height` sin unidad y `letter-spacing` en `em`.
 
 | Token | 1. Móvil (`≤ 767px`) | 2. Tablet (`768px – 1024px`) | 3. Desktop (`1025px – 1919px`) *(Base UI Kit 1440)* | 4. Widescreen (`≥ 1920px`) *(Fluido con tope)* | Line-height |

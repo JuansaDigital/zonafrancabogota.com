@@ -187,7 +187,7 @@ final class Admin_Panel {
 				</div>
 				<div class="zfb-admin-stat-card">
 					<span class="zfb-admin-stat-label"><?php esc_html_e( 'Tipografía UI Kit', 'zfb-modules' ); ?></span>
-					<strong>Montserrat (400, 500, 600, 700)</strong>
+					<strong>Montserrat (300, 400, 500, 600, 700)</strong>
 				</div>
 				<div class="zfb-admin-stat-card">
 					<span class="zfb-admin-stat-label"><?php esc_html_e( 'Puntos de ruptura', 'zfb-modules' ); ?></span>
@@ -247,24 +247,6 @@ final class Admin_Panel {
 							<?php endforeach; ?>
 						</div>
 					<?php endif; ?>
-				</section>
-
-				<section class="zfb-admin-section">
-					<div class="zfb-admin-section-head">
-						<h2><?php esc_html_e( 'Tipografía Corporativa', 'zfb-modules' ); ?></h2>
-						<p><?php esc_html_e( 'Carga automáticamente la hoja de estilos de Adobe Fonts y registra la familia urbana en el selector de tipografía de Elementor.', 'zfb-modules' ); ?></p>
-					</div>
-
-					<div class="zfb-admin-field">
-						<label for="zfb-typekit-url"><?php esc_html_e( 'URL de Typekit CSS', 'zfb-modules' ); ?></label>
-						<input
-							id="zfb-typekit-url"
-							type="url"
-							class="zfb-admin-input"
-							name="<?php echo esc_attr( self::OPTION_NAME ); ?>[typekit_url]"
-							value="<?php echo esc_attr( (string) $settings['typekit_url'] ); ?>"
-						/>
-					</div>
 				</section>
 
 				<div class="zfb-admin-actions">

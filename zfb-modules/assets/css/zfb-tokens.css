@@ -71,7 +71,7 @@
 	/* =========================================================================
 	   2. TIPOGRAFÍA — HEREDA DE ELEMENTOR GLOBAL FONTS (BASE MÓVIL <= 767px)
 	   ========================================================================= */
-	--zfb-font-family: var(--e-global-typography-primary-font-family, 'urbana'), 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--zfb-font-family: var(--e-global-typography-primary-font-family, 'Montserrat'), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
 	--zfb-text-display: 2.25rem;
 	--zfb-text-headline-l: 1.75rem;

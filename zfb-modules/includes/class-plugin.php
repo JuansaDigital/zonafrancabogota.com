@@ -40,8 +40,6 @@ final class Plugin
 		add_action('wp_enqueue_scripts', [$this, 'enqueue_brand_fonts']);
 		add_action('elementor/editor/before_enqueue_styles', [$this, 'enqueue_brand_fonts']);
 		add_action('elementor/preview/enqueue_styles', [$this, 'enqueue_brand_fonts']);
-		add_filter('elementor/fonts/groups', [$this, 'register_font_group']);
-		add_filter('elementor/fonts/additional_fonts', [$this, 'register_additional_fonts']);
 
 		add_action('elementor/elements/categories_registered', [$this, 'register_category']);
 		add_action('elementor/frontend/after_register_styles', [$this, 'register_styles']);
@@ -51,38 +49,12 @@ final class Plugin
 
 	public function enqueue_brand_fonts(): void
 	{
-		$settings    = Admin_Panel::get_settings();
-		$typekit_url = !empty($settings['typekit_url']) ? (string) $settings['typekit_url'] : 'https://use.typekit.net/fpv5jbq.css';
-
-		wp_enqueue_style('zfb-typekit-urbana', $typekit_url, [], null);
 		wp_enqueue_style(
 			'zfb-font-montserrat',
 			'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap',
 			[],
 			null
 		);
-	}
-
-	/**
-	 * @param array<string, string> $font_groups
-	 * @return array<string, string>
-	 */
-	public function register_font_group(array $font_groups): array
-	{
-		return array_merge(
-			['zfb-fonts' => esc_html__('Zona Franca de Bogotá', 'zfb-modules')],
-			$font_groups
-		);
-	}
-
-	/**
-	 * @param array<string, string> $additional_fonts
-	 * @return array<string, string>
-	 */
-	public function register_additional_fonts(array $additional_fonts): array
-	{
-		$additional_fonts['urbana'] = 'zfb-fonts';
-		return $additional_fonts;
 	}
 
 	private function is_compatible(): bool
