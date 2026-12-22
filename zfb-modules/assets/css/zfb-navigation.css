@@ -164,7 +164,7 @@
 	background: transparent !important;
 	background-color: transparent !important;
 	box-shadow: none !important;
-	color: var(--e-global-color-primary, var(--zfb-green-500)) !important;
+	color: var(--e-global-color-primary, var(--zfb-green-500));
 	cursor: pointer;
 }
 
@@ -172,7 +172,7 @@
 .zfb-nav button.zfb-nav-burger:focus-visible {
 	background: transparent !important;
 	background-color: transparent !important;
-	color: var(--zfb-green-600) !important;
+	color: var(--zfb-green-600);
 	outline: none;
 }
 
@@ -254,7 +254,7 @@
 	font-family: inherit;
 	font-size: 1rem;
 	font-weight: 400;
-	color: var(--zfb-gray-700) !important;
+	color: var(--zfb-gray-700);
 	cursor: pointer;
 }
 
@@ -263,7 +263,7 @@
 .zfb-nav button.zfb-nav-mobile-link:hover,
 .zfb-nav button.zfb-nav-mobile-link:focus-visible {
 	background: transparent !important;
-	color: var(--e-global-color-primary, var(--zfb-green-500)) !important;
+	color: var(--e-global-color-primary, var(--zfb-green-500));
 }
 
 .zfb-nav-mobile-cta {

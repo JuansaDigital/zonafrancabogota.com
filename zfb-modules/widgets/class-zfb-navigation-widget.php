@@ -485,7 +485,7 @@ final class Navigation_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Color de texto', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .zfb-nav .zfb-nav-cta' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta, {{WRAPPER}} .zfb-nav .zfb-nav-mobile-cta' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -496,7 +496,8 @@ final class Navigation_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Color de fondo', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .zfb-nav .zfb-nav-cta' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta, {{WRAPPER}} .zfb-nav .zfb-nav-mobile-cta' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-nav .zfb-nav-mobile-cta-icon' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -508,7 +509,7 @@ final class Navigation_Widget extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-nav .zfb-nav-cta' => '--zfb-cta-hover-color: {{VALUE}};',
-					'{{WRAPPER}} .zfb-nav .zfb-nav-cta:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta:hover, {{WRAPPER}} .zfb-nav .zfb-nav-mobile-cta:hover' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -519,7 +520,7 @@ final class Navigation_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Color de fondo (Hover)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .zfb-nav .zfb-nav-cta:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta:hover, {{WRAPPER}} .zfb-nav .zfb-nav-mobile-cta:hover' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -685,7 +686,7 @@ final class Navigation_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Color icono hamburguesa', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .zfb-nav-burger' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-nav button.zfb-nav-burger' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -696,7 +697,7 @@ final class Navigation_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Fondo del cajón móvil', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .zfb-nav-drawer' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-nav .zfb-nav-drawer' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -707,7 +708,7 @@ final class Navigation_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Color enlaces móviles', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .zfb-nav-mobile-link, {{WRAPPER}} .zfb-nav-mobile-sublist a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-nav .zfb-nav-mobile-link, {{WRAPPER}} .zfb-nav button.zfb-nav-mobile-link, {{WRAPPER}} .zfb-nav .zfb-nav-mobile-sublist a' => 'color: {{VALUE}};',
 				],
 			]
 		);
