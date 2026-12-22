@@ -391,15 +391,27 @@ class ZFB_International_Widget extends Widget_Base {
 		$map_url     = ! empty( $settings['custom_map']['url'] )
 			? (string) $settings['custom_map']['url']
 			: ZFB_MODULES_URL . 'assets/img/map-americas.svg';
+		$fallback_coords = [
+			[ 'lat' => 38.5, 'lng' => -97.0, 'zoom' => 5 ],
+			[ 'lat' => 23.6, 'lng' => -102.5, 'zoom' => 5 ],
+			[ 'lat' => 15.6, 'lng' => -90.3, 'zoom' => 7 ],
+			[ 'lat' => 18.1, 'lng' => -77.3, 'zoom' => 7 ],
+			[ 'lat' => 8.6, 'lng' => -80.1, 'zoom' => 7 ],
+			[ 'lat' => 4.7, 'lng' => -74.1, 'zoom' => 6 ],
+		];
+
 		$payload = [];
-		foreach ( $countries as $country ) {
+		foreach ( $countries as $idx => $country ) {
+			$fb        = $fallback_coords[ $idx ] ?? [ 'lat' => 4.7, 'lng' => -74.1, 'zoom' => 6 ];
+			$has_lat   = isset( $country['lat'] ) && '' !== (string) $country['lat'];
+			$has_lng   = isset( $country['lng'] ) && '' !== (string) $country['lng'];
 			$payload[] = [
 				'name' => (string) ( $country['name'] ?? '' ),
 				'desc' => (string) ( $country['description'] ?? '' ),
 				'img'  => ! empty( $country['image']['url'] ) ? (string) $country['image']['url'] : '',
-				'lat'  => isset( $country['lat'] ) ? (float) $country['lat'] : 4.7,
-				'lng'  => isset( $country['lng'] ) ? (float) $country['lng'] : -74.1,
-				'zoom' => isset( $country['zoom']['size'] ) ? (int) $country['zoom']['size'] : 6,
+				'lat'  => $has_lat ? (float) $country['lat'] : (float) $fb['lat'],
+				'lng'  => $has_lng ? (float) $country['lng'] : (float) $fb['lng'],
+				'zoom' => isset( $country['zoom']['size'] ) && (int) $country['zoom']['size'] >= 3 ? (int) $country['zoom']['size'] : (int) $fb['zoom'],
 			];
 		}
 		?>
