@@ -572,7 +572,7 @@ final class Navigation_Widget extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'rem', 'px', 'em' ],
 				'selectors'  => [
-					'{{WRAPPER}} .zfb-nav .zfb-nav-cta' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta, {{WRAPPER}} .zfb-nav a.zfb-nav-mobile-cta' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -588,7 +588,7 @@ final class Navigation_Widget extends Widget_Base {
 					'rem' => [ 'min' => 0, 'max' => 6, 'step' => 0.25 ],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .zfb-nav .zfb-nav-cta' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .zfb-nav .zfb-nav-cta, {{WRAPPER}} .zfb-nav a.zfb-nav-mobile-cta' => 'border-radius: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
