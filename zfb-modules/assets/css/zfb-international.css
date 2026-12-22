@@ -71,6 +71,10 @@
 	background-color: #d6e1e5;
 }
 
+.zfb-intl-map .leaflet-tile-pane {
+	filter: grayscale(92%) saturate(0.45) contrast(0.86) brightness(1.08);
+}
+
 .zfb-intl-map .leaflet-control-attribution {
 	font-size: 10px;
 	background: rgba(255, 255, 255, 0.65);
