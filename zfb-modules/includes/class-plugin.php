@@ -57,7 +57,7 @@ final class Plugin
 		wp_enqueue_style('zfb-typekit-urbana', $typekit_url, [], null);
 		wp_enqueue_style(
 			'zfb-font-montserrat',
-			'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap',
+			'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap',
 			[],
 			null
 		);
@@ -123,7 +123,7 @@ final class Plugin
 
 		wp_register_style(
 			'zfb-font-montserrat',
-			'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap',
+			'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap',
 			[],
 			null
 		);

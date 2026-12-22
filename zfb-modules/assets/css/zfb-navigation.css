@@ -40,8 +40,8 @@
 .zfb-nav-topbar-text {
 	display: none;
 	margin: 0;
-	color: rgba(255, 255, 255, 0.92);
-	font-weight: 400;
+	color: rgba(255, 255, 255, 0.85);
+	font-weight: 300;
 }
 
 .zfb-nav-topbar-actions {
@@ -49,7 +49,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 1.25rem;
+	gap: 2rem;
 }
 
 .zfb-nav-topbar-link {
@@ -129,10 +129,10 @@
 	background-color: var(--zfb-green-500);
 	color: var(--zfb-white);
 	text-decoration: none;
-	font-size: var(--zfb-text-body-s);
+	font-size: 1rem;
 	font-weight: 600;
 	line-height: 1;
-	padding: 0.9rem 1.85rem;
+	padding: 0.95rem 2.1rem;
 	border-radius: 9999px;
 	transition: background-color 0.25s ease;
 	white-space: nowrap;
@@ -410,7 +410,7 @@
 	}
 
 	.zfb-nav-logo img {
-		height: 2.75rem;
+		height: 3.125rem;
 	}
 
 	.zfb-nav-desktop {
@@ -423,7 +423,7 @@
 		padding: 0;
 		display: flex;
 		align-items: center;
-		gap: clamp(0.5rem, 1.1vw, 1.25rem);
+		gap: clamp(1rem, 2vw, 2.25rem);
 	}
 
 	.zfb-nav .zfb-nav-link,
@@ -438,7 +438,7 @@
 		box-shadow: none;
 		font-family: var(--zfb-font-family);
 		font-size: var(--zfb-text-body-m);
-		font-weight: 400;
+		font-weight: 300;
 		line-height: 1.3;
 		color: #4a4a4a;
 		text-decoration: none;
