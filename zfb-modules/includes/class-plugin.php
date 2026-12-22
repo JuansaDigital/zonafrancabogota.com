@@ -179,6 +179,16 @@ final class Plugin
 			['zfb-tokens'],
 			$found_css_ver
 		);
+
+		$tl_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-timeline.css';
+		$tl_css_ver  = file_exists($tl_css_path) ? (string) filemtime($tl_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-timeline',
+			ZFB_MODULES_URL . 'assets/css/zfb-timeline.css',
+			['zfb-tokens'],
+			$tl_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -248,6 +258,17 @@ final class Plugin
 			$stats_js_ver,
 			true
 		);
+
+		$tl_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-timeline.js';
+		$tl_js_ver  = file_exists($tl_js_path) ? (string) filemtime($tl_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-timeline',
+			ZFB_MODULES_URL . 'assets/js/zfb-timeline.js',
+			[],
+			$tl_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -285,6 +306,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('foundation')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-foundation-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Foundation_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('timeline')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-timeline-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Timeline_Widget());
 		}
 	}
 

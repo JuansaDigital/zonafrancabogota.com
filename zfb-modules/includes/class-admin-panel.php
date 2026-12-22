@@ -73,6 +73,12 @@ final class Admin_Panel {
 				'description' => __( 'Tarjeta editorial flotante sobre fotografía en cover con eyebrow, editor de párrafos y botón CTA text-roll.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'timeline' => [
+				'title'       => __( 'ZFB Timeline', 'zfb-modules' ),
+				'category'    => __( 'Historia', 'zfb-modules' ),
+				'description' => __( 'Línea de tiempo interactiva con stepper progresivo vertical en PC, barra horizontal en móvil y etapas editables.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 
