@@ -1,0 +1,422 @@
+/**
+ * ZFB Estadísticas — Estilos General y Negocios (Grid Bento + cápsulas scroll + Glassmorphism).
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ */
+
+.zfb-stats {
+	width: 100%;
+	padding-block: 2.5rem 3rem;
+}
+
+.zfb-stats-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+/* =============================================================================
+   1. ENCABEZADO
+   ============================================================================= */
+.zfb-stats-header {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	margin-bottom: 2rem;
+}
+
+.zfb-stats-heading {
+	margin: 0;
+	font-size: var(--zfb-text-headline-l);
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	color: var(--e-global-color-primary, var(--zfb-green-500));
+	max-width: 30ch;
+}
+
+.zfb-stats-heading strong,
+.zfb-stats-heading b {
+	font-weight: 600;
+}
+
+.zfb-stats-subtitle {
+	margin: 0;
+	font-size: var(--zfb-text-body-m);
+	font-weight: 400;
+	line-height: 1.55;
+	color: var(--zfb-gray-600);
+	max-width: 36ch;
+}
+
+/* =============================================================================
+   2. GRID BENTO — BASE MÓVIL (1 COLUMNA APILADA)
+   ============================================================================= */
+.zfb-stats-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.125rem;
+	width: 100%;
+}
+
+.zfb-stats-col-mid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.125rem;
+}
+
+.zfb-stats-card {
+	position: relative;
+	border-radius: var(--zfb-radius-l);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 2rem 1.75rem;
+}
+
+.zfb-stats-card-body {
+	position: relative;
+	z-index: 2;
+}
+
+.zfb-stats-value {
+	display: block;
+	font-family: var(--zfb-font-family);
+	font-weight: 300;
+	line-height: 1.05;
+	letter-spacing: -0.03em;
+	margin-bottom: 0.625rem;
+}
+
+.zfb-stats-label {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-m);
+	font-weight: 400;
+	line-height: 1.45;
+}
+
+/* Tarjeta 1 (Principal) */
+.zfb-stats-card--primary {
+	min-height: 18rem;
+}
+
+.zfb-stats-card--primary .zfb-stats-value {
+	font-size: var(--zfb-text-stats-l);
+}
+
+/* Tarjetas 2 y 3 (Centro) */
+.zfb-stats-card--secondary,
+.zfb-stats-card--tertiary {
+	min-height: 12rem;
+}
+
+.zfb-stats-card--secondary .zfb-stats-value,
+.zfb-stats-card--tertiary .zfb-stats-value {
+	font-size: var(--zfb-text-stats-m);
+}
+
+/* Tarjeta 4 (Foto + Glassmorphism) */
+.zfb-stats-card--media {
+	min-height: 24rem;
+	padding: 0;
+	background-color: var(--zfb-navy-900);
+}
+
+.zfb-stats-card--media > img.zfb-stats-bg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: center;
+	z-index: 0;
+}
+
+.zfb-stats-glass {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	padding: 1.75rem 1.5rem;
+	background: linear-gradient(180deg, rgba(24, 30, 38, 0.45) 0%, rgba(16, 22, 30, 0.72) 100%);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	color: var(--zfb-white);
+}
+
+.zfb-stats-value--glass {
+	font-size: var(--zfb-text-stats-s);
+	font-weight: 400;
+	margin-bottom: 0.5rem;
+	color: var(--zfb-white);
+}
+
+.zfb-stats-label--glass {
+	font-size: var(--zfb-text-body-s);
+	font-weight: 300;
+	color: rgba(255, 255, 255, 0.92);
+}
+
+/* =============================================================================
+   3. PALETA POR ESTILO (GENERAL vs NEGOCIOS)
+   ============================================================================= */
+/* Estilo General */
+.zfb-stats--general .zfb-stats-card--primary {
+	background-color: var(--e-global-color-primary, var(--zfb-green-500));
+	color: var(--zfb-white);
+}
+
+.zfb-stats--general .zfb-stats-card--secondary {
+	background-color: var(--e-global-color-accent, var(--zfb-yellow-500));
+	color: var(--e-global-color-primary, var(--zfb-green-500));
+}
+
+.zfb-stats--general .zfb-stats-card--tertiary {
+	background-color: var(--zfb-white);
+	color: var(--zfb-gray-600);
+	box-shadow: 0 2px 16px rgba(1, 11, 24, 0.04);
+}
+
+.zfb-stats--general .zfb-stats-card--tertiary .zfb-stats-value {
+	color: var(--e-global-color-primary, var(--zfb-green-500));
+}
+
+/* Estilo Negocios */
+.zfb-stats--negocios .zfb-stats-card--primary {
+	background-color: #212f45;
+	color: var(--zfb-white);
+}
+
+.zfb-stats--negocios .zfb-stats-card--secondary {
+	background-color: var(--e-global-color-primary, var(--zfb-green-500));
+	color: var(--zfb-white);
+}
+
+.zfb-stats--negocios .zfb-stats-card--tertiary {
+	background-color: #f7a23b;
+	color: #212f45;
+}
+
+.zfb-stats--negocios .zfb-stats-card--tertiary .zfb-stats-value {
+	color: #212f45;
+}
+
+/* =============================================================================
+   4. CÁPSULAS ANIMADAS DE ENTRADA AL HACER SCROLL (700ms POR DEFECTO)
+   ============================================================================= */
+.zfb-stats-shapes {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.zfb-stats-shape {
+	position: absolute;
+	border-radius: 9999px;
+	opacity: 0;
+	will-change: transform, opacity;
+	transition:
+		transform var(--zfb-stats-shapes-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+		opacity var(--zfb-stats-shapes-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cápsulas Estilo General (Verde claro translúcido) */
+.zfb-stats--general .zfb-stats-shape-1 {
+	top: -12%;
+	left: -18%;
+	width: 72%;
+	height: 26%;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 100%);
+	transform: rotate(-45deg) translate3d(-45%, 0, 0);
+}
+
+.zfb-stats--general .zfb-stats-shape-2 {
+	top: 10%;
+	left: -10%;
+	width: 68%;
+	height: 24%;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.01) 100%);
+	transform: rotate(-45deg) translate3d(-45%, 0, 0);
+	transition-delay: 90ms;
+}
+
+.zfb-stats--general .zfb-stats-shape-3 {
+	top: 32%;
+	right: -12%;
+	width: 64%;
+	height: 26%;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 100%);
+	transform: translate3d(45%, 0, 0);
+	transition-delay: 160ms;
+}
+
+.zfb-stats--general.is-visible .zfb-stats-shape-1,
+.zfb-stats--general.is-visible .zfb-stats-shape-2 {
+	opacity: 1;
+	transform: rotate(-45deg) translate3d(0, 0, 0);
+}
+
+.zfb-stats--general.is-visible .zfb-stats-shape-3 {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+/* Cápsulas Estilo Negocios (Azul profundo oscuro) */
+.zfb-stats--negocios .zfb-stats-shape-1 {
+	top: 12%;
+	left: -14%;
+	width: 76%;
+	height: 24%;
+	background: linear-gradient(90deg, rgba(6, 15, 28, 0.55) 0%, rgba(6, 15, 28, 0.85) 100%);
+	transform: translate3d(-45%, 0, 0);
+}
+
+.zfb-stats--negocios .zfb-stats-shape-2 {
+	top: 34%;
+	right: -14%;
+	width: 56%;
+	height: 24%;
+	background: linear-gradient(90deg, rgba(6, 15, 28, 0.82) 0%, rgba(6, 15, 28, 0.12) 100%);
+	transform: rotate(-45deg) translate3d(45%, 0, 0);
+	transition-delay: 100ms;
+}
+
+.zfb-stats--negocios .zfb-stats-shape-3 {
+	bottom: 4%;
+	right: -18%;
+	width: 52%;
+	height: 24%;
+	background: linear-gradient(90deg, rgba(6, 15, 28, 0.85) 0%, rgba(6, 15, 28, 0.12) 100%);
+	transform: rotate(-45deg) translate3d(45%, 0, 0);
+	transition-delay: 180ms;
+}
+
+.zfb-stats--negocios.is-visible .zfb-stats-shape-1 {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+.zfb-stats--negocios.is-visible .zfb-stats-shape-2,
+.zfb-stats--negocios.is-visible .zfb-stats-shape-3 {
+	opacity: 1;
+	transform: rotate(-45deg) translate3d(0, 0, 0);
+}
+
+/* =============================================================================
+   5. TABLET (768px - 1024px) Y DESKTOP (>= 1025px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	.zfb-stats-grid {
+		grid-template-columns: 1fr 1fr;
+		gap: 1.5rem;
+	}
+
+	.zfb-stats-col-mid {
+		gap: 1.5rem;
+	}
+
+	.zfb-stats-card--media {
+		grid-column: 1 / -1;
+		min-height: 26rem;
+	}
+}
+
+@media (min-width: 1025px) {
+	.zfb-stats {
+		padding-block: 3.5rem 4rem;
+	}
+
+	.zfb-stats-header.has-subtitle {
+		flex-direction: row;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 2.5rem;
+	}
+
+	.zfb-stats-header {
+		margin-bottom: 2.5rem;
+	}
+
+	.zfb-stats-grid {
+		grid-template-columns: 1.35fr 1.05fr 0.85fr;
+		gap: 1.75rem;
+		min-height: 33rem;
+	}
+
+	.zfb-stats-card {
+		padding: 2.5rem 2.25rem;
+	}
+
+	.zfb-stats-card--primary {
+		min-height: 0;
+		height: 100%;
+	}
+
+	.zfb-stats-col-mid {
+		grid-template-rows: 1fr 1fr;
+		gap: 1.75rem;
+		height: 100%;
+	}
+
+	.zfb-stats-card--secondary,
+	.zfb-stats-card--tertiary {
+		min-height: 0;
+		height: 100%;
+	}
+
+	.zfb-stats-card--media {
+		grid-column: auto;
+		min-height: 0;
+		height: 100%;
+		padding: 0;
+	}
+
+	.zfb-stats-glass {
+		padding: 2rem 1.75rem;
+	}
+}
+
+/* =============================================================================
+   6. WIDESCREEN (>= 1920px, escalado proporcional en vw)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-stats-grid {
+		min-height: clamp(38rem, 36vw, 54rem);
+		gap: clamp(1.75rem, 1.7vw, 2.75rem);
+	}
+
+	.zfb-stats-col-mid {
+		gap: clamp(1.75rem, 1.7vw, 2.75rem);
+	}
+
+	.zfb-stats-card {
+		padding: clamp(2.75rem, 2.6vw, 4rem) clamp(2.5rem, 2.4vw, 3.75rem);
+	}
+
+	.zfb-stats-card--media {
+		padding: 0;
+	}
+
+	.zfb-stats-glass {
+		padding: clamp(2.25rem, 2.1vw, 3.25rem) clamp(2rem, 1.9vw, 3rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-stats-shape {
+		opacity: 1;
+		transition: none;
+	}
+	.zfb-stats--general .zfb-stats-shape-1,
+	.zfb-stats--general .zfb-stats-shape-2,
+	.zfb-stats--negocios .zfb-stats-shape-2,
+	.zfb-stats--negocios .zfb-stats-shape-3 {
+		transform: rotate(-45deg);
+	}
+	.zfb-stats--general .zfb-stats-shape-3,
+	.zfb-stats--negocios .zfb-stats-shape-1 {
+		transform: none;
+	}
+}

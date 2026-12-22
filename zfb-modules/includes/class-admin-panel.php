@@ -61,6 +61,12 @@ final class Admin_Panel {
 				'description' => __( 'Acordeón interactivo de 5 unidades de negocio con temporizador configurable, barra de progreso, estadísticas y degradados por unidad.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'stats' => [
+				'title'       => __( 'ZFB Estadísticas', 'zfb-modules' ),
+				'category'    => __( 'Datos e impacto', 'zfb-modules' ),
+				'description' => __( 'Grid Bento de cifras clave en 2 estilos (General y Negocios), con cápsulas animadas al hacer scroll y panel Glassmorphism.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 

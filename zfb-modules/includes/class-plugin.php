@@ -156,6 +156,16 @@ final class Plugin
 			['zfb-tokens'],
 			$eco_css_ver
 		);
+
+		$stats_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-stats.css';
+		$stats_css_ver  = file_exists($stats_css_path) ? (string) filemtime($stats_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-stats',
+			ZFB_MODULES_URL . 'assets/css/zfb-stats.css',
+			['zfb-tokens'],
+			$stats_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -214,6 +224,17 @@ final class Plugin
 			$eco_js_ver,
 			true
 		);
+
+		$stats_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-stats.js';
+		$stats_js_ver  = file_exists($stats_js_path) ? (string) filemtime($stats_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-stats',
+			ZFB_MODULES_URL . 'assets/js/zfb-stats.js',
+			[],
+			$stats_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -241,6 +262,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('ecosystem')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-ecosystem-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Ecosystem_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('stats')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-stats-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Stats_Widget());
 		}
 	}
 
