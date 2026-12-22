@@ -247,6 +247,16 @@ final class Plugin
 			['zfb-tokens'],
 			$certs_css_ver
 		);
+
+		$gov_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-governance.css';
+		$gov_css_ver  = file_exists($gov_css_path) ? (string) filemtime($gov_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-governance',
+			ZFB_MODULES_URL . 'assets/css/zfb-governance.css',
+			['zfb-tokens'],
+			$gov_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -346,6 +356,17 @@ final class Plugin
 			$intl_js_ver,
 			true
 		);
+
+		$gov_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-governance.js';
+		$gov_js_ver  = file_exists($gov_js_path) ? (string) filemtime($gov_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-governance',
+			ZFB_MODULES_URL . 'assets/js/zfb-governance.js',
+			[],
+			$gov_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -398,6 +419,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('certifications')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-certifications-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Certifications_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('governance')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-governance-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Governance_Widget());
 		}
 	}
 

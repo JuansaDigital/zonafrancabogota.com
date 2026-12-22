@@ -91,6 +91,12 @@ final class Admin_Panel {
 				'description' => __( 'Carrusel infinito (marquee) de logos de certificaciones de derecha a izquierda con velocidad editable y pausa al hover.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'governance' => [
+				'title'       => __( 'ZFB Gobierno', 'zfb-modules' ),
+				'category'    => __( 'Gobierno Corporativo', 'zfb-modules' ),
+				'description' => __( 'Sección de Gobierno Corporativo con tarjetas de documentos por URL externa y selector de Informes de gestión por año.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 
