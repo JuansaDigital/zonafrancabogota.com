@@ -37,6 +37,12 @@ final class Admin_Panel {
 				'description' => __( 'Barra superior, navbar con logo, mega menú de 4 columnas para Unidades de negocio y cajón móvil multinivel.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'footer' => [
+				'title'       => __( 'ZFB Footer', 'zfb-modules' ),
+				'category'    => __( 'Estructura', 'zfb-modules' ),
+				'description' => __( 'Pie de página corporativo con logo blanco, redes sociales, contacto, 3 columnas en desktop y acordeón en móvil.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 

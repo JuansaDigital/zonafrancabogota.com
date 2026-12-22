@@ -116,6 +116,16 @@ final class Plugin
 			['zfb-tokens'],
 			$nav_css_ver
 		);
+
+		$footer_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-footer.css';
+		$footer_css_ver  = file_exists($footer_css_path) ? (string) filemtime($footer_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-footer',
+			ZFB_MODULES_URL . 'assets/css/zfb-footer.css',
+			['zfb-tokens'],
+			$footer_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -130,6 +140,17 @@ final class Plugin
 			$nav_js_ver,
 			true
 		);
+
+		$footer_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-footer.js';
+		$footer_js_ver  = file_exists($footer_js_path) ? (string) filemtime($footer_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-footer',
+			ZFB_MODULES_URL . 'assets/js/zfb-footer.js',
+			[],
+			$footer_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -137,6 +158,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('navigation')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-navigation-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\Navigation_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('footer')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-footer-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\Footer_Widget());
 		}
 	}
 
