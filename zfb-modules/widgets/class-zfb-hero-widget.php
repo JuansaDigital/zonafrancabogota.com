@@ -77,9 +77,45 @@ final class Hero_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'bg_type',
+			[
+				'label'   => esc_html__( 'Tipo de fondo', 'zfb-modules' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'image',
+				'options' => [
+					'image'         => esc_html__( 'Imagen', 'zfb-modules' ),
+					'video_local'   => esc_html__( 'Video local (MP4 / WebM)', 'zfb-modules' ),
+					'video_youtube' => esc_html__( 'Video de YouTube', 'zfb-modules' ),
+				],
+			]
+		);
+
+		$this->add_control(
+			'bg_video_local',
+			[
+				'label'       => esc_html__( 'Archivo de video (MP4 / WebM)', 'zfb-modules' ),
+				'type'        => Controls_Manager::MEDIA,
+				'media_types' => [ 'video' ],
+				'default'     => [ 'url' => '' ],
+				'condition'   => [ 'bg_type' => 'video_local' ],
+			]
+		);
+
+		$this->add_control(
+			'bg_video_youtube',
+			[
+				'label'       => esc_html__( 'Enlace de YouTube', 'zfb-modules' ),
+				'type'        => Controls_Manager::TEXT,
+				'placeholder' => 'https://www.youtube.com/watch?v=...',
+				'label_block' => true,
+				'condition'   => [ 'bg_type' => 'video_youtube' ],
+			]
+		);
+
+		$this->add_control(
 			'bg_image',
 			[
-				'label'   => esc_html__( 'Imagen de fondo (opcional, usa imagen por defecto del estilo)', 'zfb-modules' ),
+				'label'   => esc_html__( 'Imagen de fondo / Respaldo (poster)', 'zfb-modules' ),
 				'type'    => Controls_Manager::MEDIA,
 				'default' => [ 'url' => '' ],
 			]
@@ -641,9 +677,26 @@ final class Hero_Widget extends Widget_Base {
 		$this->end_controls_section();
 	}
 
+	private function extract_youtube_id( string $url ): string {
+		$url = trim( $url );
+		if ( '' === $url ) {
+			return '';
+		}
+		if ( preg_match( '/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/', $url, $m ) ) {
+			return $m[1];
+		}
+		if ( preg_match( '/^[A-Za-z0-9_-]{11}$/', $url ) ) {
+			return $url;
+		}
+		return '';
+	}
+
 	protected function render(): void {
 		$settings           = $this->get_settings_for_display();
 		$hero_style         = in_array( (string) ( $settings['hero_style'] ?? 'style-1' ), [ 'style-1', 'style-2', 'style-3', 'style-4' ], true ) ? (string) $settings['hero_style'] : 'style-1';
+		$bg_type            = in_array( (string) ( $settings['bg_type'] ?? 'image' ), [ 'image', 'video_local', 'video_youtube' ], true ) ? (string) $settings['bg_type'] : 'image';
+		$video_local_url    = ! empty( $settings['bg_video_local']['url'] ) ? (string) $settings['bg_video_local']['url'] : '';
+		$youtube_id         = 'video_youtube' === $bg_type ? $this->extract_youtube_id( (string) ( $settings['bg_video_youtube'] ?? '' ) ) : '';
 		$default_images     = [
 			'style-1' => ZFB_MODULES_URL . 'assets/img/hero-zfb.webp',
 			'style-2' => ZFB_MODULES_URL . 'assets/img/hero-nosotros.webp',
@@ -691,6 +744,28 @@ final class Hero_Widget extends Widget_Base {
 						fetchpriority="high"
 						decoding="async"
 					/>
+					<?php if ( 'video_local' === $bg_type && '' !== $video_local_url ) : ?>
+						<video
+							class="zfb-hero-video"
+							src="<?php echo esc_url( $video_local_url ); ?>"
+							poster="<?php echo esc_url( $bg_url ); ?>"
+							autoplay
+							muted
+							loop
+							playsinline
+							aria-hidden="true"
+						></video>
+					<?php elseif ( 'video_youtube' === $bg_type && '' !== $youtube_id ) : ?>
+						<div class="zfb-hero-yt-wrap" aria-hidden="true">
+							<iframe
+								class="zfb-hero-yt"
+								src="<?php echo esc_url( 'https://www.youtube-nocookie.com/embed/' . $youtube_id . '?autoplay=1&mute=1&loop=1&playlist=' . $youtube_id . '&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1' ); ?>"
+								title="<?php echo esc_attr( $bg_alt ); ?>"
+								allow="autoplay; encrypted-media"
+								tabindex="-1"
+							></iframe>
+						</div>
+					<?php endif; ?>
 					<div class="zfb-hero-overlay" aria-hidden="true"></div>
 
 					<?php if ( $show_shapes ) : ?>
