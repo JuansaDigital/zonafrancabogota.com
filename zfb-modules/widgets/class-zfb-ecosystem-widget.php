@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 /**
- * Widget Elementor: ZFB Ecosistema (Acordeón interactivo con temporizador).
+ * Widget Elementor: ZFB Ecosistema (AcordeÃ³n interactivo con temporizador).
  *
  * @package ZFB_Modules
  */
@@ -89,10 +89,11 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_control(
 			'heading',
 			[
-				'label'       => esc_html__( 'Título (soporta <strong> para negrita)', 'zfb-modules' ),
+				'label'       => esc_html__( 'TÃ­tulo (soporta <strong> para negrita)', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
+				'dynamic'     => [ 'active' => true ],
 				'rows'        => 3,
-				'default'     => 'Experiencia de más de 30 años <strong>ofreciendo</strong> servicios integrales para el desarrollo y expansión de su empresa',
+				'default'     => 'Experiencia de mÃ¡s de 30 aÃ±os <strong>ofreciendo</strong> servicios integrales para el desarrollo y expansiÃ³n de su empresa',
 				'label_block' => true,
 			]
 		);
@@ -100,7 +101,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_control(
 			'heading_tag',
 			[
-				'label'   => esc_html__( 'Etiqueta HTML del título', 'zfb-modules' ),
+				'label'   => esc_html__( 'Etiqueta HTML del tÃ­tulo', 'zfb-modules' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h2',
 				'options' => [
@@ -114,10 +115,11 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_control(
 			'subtitle',
 			[
-				'label'       => esc_html__( 'Subtítulo', 'zfb-modules' ),
+				'label'       => esc_html__( 'SubtÃ­tulo', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
+				'dynamic'     => [ 'active' => true ],
 				'rows'        => 2,
-				'default'     => 'Seleccione la necesidad de su negocio para conocer más información',
+				'default'     => 'Seleccione la necesidad de su negocio para conocer mÃ¡s informaciÃ³n',
 				'label_block' => true,
 			]
 		);
@@ -144,7 +146,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'consultoria',
 				'options' => [
-					'consultoria'  => esc_html__( 'Consultoría (Naranja #EC6608)', 'zfb-modules' ),
+					'consultoria'  => esc_html__( 'ConsultorÃ­a (Naranja #EC6608)', 'zfb-modules' ),
 					'operador'     => esc_html__( 'Usuario Operador (Azul marino #2B3B54)', 'zfb-modules' ),
 					'inmobiliario' => esc_html__( 'Gestor Inmobiliario (Verde ZF #006937)', 'zfb-modules' ),
 					'digital'      => esc_html__( 'Infraestructura Digital (Cyan #007699)', 'zfb-modules' ),
@@ -157,7 +159,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 			'custom_color',
 			[
 				'label'       => esc_html__( 'Color personalizado (opcional)', 'zfb-modules' ),
-				'description' => esc_html__( 'Si eliges un color aquí, reemplaza el color y degradado de la unidad.', 'zfb-modules' ),
+				'description' => esc_html__( 'Si eliges un color aquÃ­, reemplaza el color y degradado de la unidad.', 'zfb-modules' ),
 				'type'        => Controls_Manager::COLOR,
 			]
 		);
@@ -167,6 +169,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 			[
 				'label'   => esc_html__( 'Imagen de fondo', 'zfb-modules' ),
 				'type'    => Controls_Manager::MEDIA,
+				'dynamic'     => [ 'active' => true ],
 				'default' => [ 'url' => '' ],
 			]
 		);
@@ -174,9 +177,10 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$repeater->add_control(
 			'title',
 			[
-				'label'       => esc_html__( 'Título de la tarjeta', 'zfb-modules' ),
+				'label'       => esc_html__( 'TÃ­tulo de la tarjeta', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => esc_html__( 'Consultoría', 'zfb-modules' ),
+				'dynamic'     => [ 'active' => true ],
+				'default'     => esc_html__( 'ConsultorÃ­a', 'zfb-modules' ),
 				'label_block' => true,
 			]
 		);
@@ -184,8 +188,9 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$repeater->add_control(
 			'description',
 			[
-				'label'       => esc_html__( 'Descripción', 'zfb-modules' ),
+				'label'       => esc_html__( 'DescripciÃ³n', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
+				'dynamic'     => [ 'active' => true ],
 				'rows'        => 4,
 				'default'     => '',
 				'label_block' => true,
@@ -195,49 +200,55 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$repeater->add_control(
 			'stat_1_value',
 			[
-				'label' => esc_html__( 'Estadística 1: Cifra', 'zfb-modules' ),
+				'label' => esc_html__( 'EstadÃ­stica 1: Cifra', 'zfb-modules' ),
 				'type'  => Controls_Manager::TEXT,
+				'dynamic'     => [ 'active' => true ],
 			]
 		);
 
 		$repeater->add_control(
 			'stat_1_label',
 			[
-				'label' => esc_html__( 'Estadística 1: Etiqueta', 'zfb-modules' ),
+				'label' => esc_html__( 'EstadÃ­stica 1: Etiqueta', 'zfb-modules' ),
 				'type'  => Controls_Manager::TEXT,
+				'dynamic'     => [ 'active' => true ],
 			]
 		);
 
 		$repeater->add_control(
 			'stat_2_value',
 			[
-				'label' => esc_html__( 'Estadística 2: Cifra', 'zfb-modules' ),
+				'label' => esc_html__( 'EstadÃ­stica 2: Cifra', 'zfb-modules' ),
 				'type'  => Controls_Manager::TEXT,
+				'dynamic'     => [ 'active' => true ],
 			]
 		);
 
 		$repeater->add_control(
 			'stat_2_label',
 			[
-				'label' => esc_html__( 'Estadística 2: Etiqueta', 'zfb-modules' ),
+				'label' => esc_html__( 'EstadÃ­stica 2: Etiqueta', 'zfb-modules' ),
 				'type'  => Controls_Manager::TEXT,
+				'dynamic'     => [ 'active' => true ],
 			]
 		);
 
 		$repeater->add_control(
 			'btn_label',
 			[
-				'label'   => esc_html__( 'Texto del botón', 'zfb-modules' ),
+				'label'   => esc_html__( 'Texto del botÃ³n', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Conocer más', 'zfb-modules' ),
+				'dynamic'     => [ 'active' => true ],
+				'default' => esc_html__( 'Conocer mÃ¡s', 'zfb-modules' ),
 			]
 		);
 
 		$repeater->add_control(
 			'btn_url',
 			[
-				'label'   => esc_html__( 'Enlace del botón', 'zfb-modules' ),
+				'label'   => esc_html__( 'Enlace del botÃ³n', 'zfb-modules' ),
 				'type'    => Controls_Manager::URL,
+				'dynamic'     => [ 'active' => true ],
 				'default' => [ 'url' => '#' ],
 			]
 		);
@@ -252,13 +263,13 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 				'default'     => [
 					[
 						'unit_theme'   => 'consultoria',
-						'title'        => 'Consultoría',
-						'description'  => 'Consultoría especializada en legal y compliance, comercio exterior, zona franca, tributario y cambiario e internacionalización, facilitando la competitividad empresarial.',
+						'title'        => 'ConsultorÃ­a',
+						'description'  => 'ConsultorÃ­a especializada en legal y compliance, comercio exterior, zona franca, tributario y cambiario e internacionalizaciÃ³n, facilitando la competitividad empresarial.',
 						'stat_1_value' => '200',
 						'stat_1_label' => 'proyectos ejecutados',
 						'stat_2_value' => '30',
-						'stat_2_label' => 'años de experiencia',
-						'btn_label'    => 'Conocer más',
+						'stat_2_label' => 'aÃ±os de experiencia',
+						'btn_label'    => 'Conocer mÃ¡s',
 						'btn_url'      => [ 'url' => '#' ],
 					],
 					[
@@ -269,40 +280,40 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 						'stat_1_label' => 'empresas instaladas',
 						'stat_2_value' => '1.000',
 						'stat_2_label' => 'camiones ingreso diario',
-						'btn_label'    => 'Conocer más',
+						'btn_label'    => 'Conocer mÃ¡s',
 						'btn_url'      => [ 'url' => '#' ],
 					],
 					[
 						'unit_theme'   => 'inmobiliario',
 						'title'        => 'Gestor inmobiliario',
-						'description'  => 'Soluciones inmobiliarias industriales, logísticas y tecnológicas, adaptadas a las necesidades de expansión, inversión y operación del negocio.',
-						'stat_1_value' => '130.000m²',
+						'description'  => 'Soluciones inmobiliarias industriales, logÃ­sticas y tecnolÃ³gicas, adaptadas a las necesidades de expansiÃ³n, inversiÃ³n y operaciÃ³n del negocio.',
+						'stat_1_value' => '130.000mÂ²',
 						'stat_1_label' => 'en bodegas',
-						'stat_2_value' => '30.000m²',
+						'stat_2_value' => '30.000mÂ²',
 						'stat_2_label' => 'en oficinas',
-						'btn_label'    => 'Conocer más',
+						'btn_label'    => 'Conocer mÃ¡s',
 						'btn_url'      => [ 'url' => '#' ],
 					],
 					[
 						'unit_theme'   => 'digital',
 						'title'        => 'Infraestructura Digital',
-						'description'  => 'Soluciones de infraestructura tecnológica, especializadas en crecimiento digital para almacenamiento y procesamiento de datos tipo borde, nube e incluso cargas de IA.',
-						'stat_1_value' => '9.000m²',
+						'description'  => 'Soluciones de infraestructura tecnolÃ³gica, especializadas en crecimiento digital para almacenamiento y procesamiento de datos tipo borde, nube e incluso cargas de IA.',
+						'stat_1_value' => '9.000mÂ²',
 						'stat_1_label' => 'en Data Centers',
-						'stat_2_value' => '2.000 m²',
-						'stat_2_label' => 'área blanca',
-						'btn_label'    => 'Conocer más',
+						'stat_2_value' => '2.000 mÂ²',
+						'stat_2_label' => 'Ã¡rea blanca',
+						'btn_label'    => 'Conocer mÃ¡s',
 						'btn_url'      => [ 'url' => '#' ],
 					],
 					[
 						'unit_theme'   => 'proyectos',
-						'title'        => 'Gerencia de proyectos y construcción',
-						'description'  => 'Gestión integral de proyectos desde su planeación y estructuración hasta su construcción y entrega, bajo estándares de calidad, eficiencia y sostenibilidad.',
+						'title'        => 'Gerencia de proyectos y construcciÃ³n',
+						'description'  => 'GestiÃ³n integral de proyectos desde su planeaciÃ³n y estructuraciÃ³n hasta su construcciÃ³n y entrega, bajo estÃ¡ndares de calidad, eficiencia y sostenibilidad.',
 						'stat_1_value' => '31',
 						'stat_1_label' => 'proyectos ejecutados',
-						'stat_2_value' => '274.000 m²',
+						'stat_2_value' => '274.000 mÂ²',
 						'stat_2_label' => 'construidos',
-						'btn_label'    => 'Conocer más',
+						'btn_label'    => 'Conocer mÃ¡s',
 						'btn_url'      => [ 'url' => '#' ],
 					],
 				],
@@ -312,12 +323,12 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   CONTENIDO 3: TEMPORIZADOR Y ANIMACIÓN
+		   CONTENIDO 3: TEMPORIZADOR Y ANIMACIÃ“N
 		   ===================================================================== */
 		$this->start_controls_section(
 			'section_timer',
 			[
-				'label' => esc_html__( 'Temporizador y animación', 'zfb-modules' ),
+				'label' => esc_html__( 'Temporizador y animaciÃ³n', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -325,7 +336,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_control(
 			'autoplay',
 			[
-				'label'        => esc_html__( 'Cambio automático (Escritorio)', 'zfb-modules' ),
+				'label'        => esc_html__( 'Cambio automÃ¡tico (Escritorio)', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -335,8 +346,8 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_control(
 			'autoplay_mobile',
 			[
-				'label'        => esc_html__( 'Cambio automático en móvil', 'zfb-modules' ),
-				'description'  => esc_html__( 'Desactivado por defecto para mejor lectura táctil. Las tarjetas siempre se abren al tocar.', 'zfb-modules' ),
+				'label'        => esc_html__( 'Cambio automÃ¡tico en mÃ³vil', 'zfb-modules' ),
+				'description'  => esc_html__( 'Desactivado por defecto para mejor lectura tÃ¡ctil. Las tarjetas siempre se abren al tocar.', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -347,7 +358,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_control(
 			'autoplay_duration',
 			[
-				'label'      => esc_html__( 'Duración del temporizador (segundos)', 'zfb-modules' ),
+				'label'      => esc_html__( 'DuraciÃ³n del temporizador (segundos)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 's' ],
 				'range'      => [
@@ -372,7 +383,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_control(
 			'transition_speed',
 			[
-				'label'      => esc_html__( 'Velocidad de transición entre tarjetas (ms)', 'zfb-modules' ),
+				'label'      => esc_html__( 'Velocidad de transiciÃ³n entre tarjetas (ms)', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
@@ -388,12 +399,12 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 1: CONTENEDOR Y MÁRGENES
+		   ESTILO 1: CONTENEDOR Y MÃRGENES
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_container',
 			[
-				'label' => esc_html__( 'Contenedor y márgenes', 'zfb-modules' ),
+				'label' => esc_html__( 'Contenedor y mÃ¡rgenes', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -486,7 +497,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_control(
 			'progress_color',
 			[
-				'label'     => esc_html__( 'Color de la línea de progreso', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color de la lÃ­nea de progreso', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-eco-progress-bar' => 'background-color: {{VALUE}};',
@@ -511,7 +522,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'heading_typography',
-				'label'    => esc_html__( 'Tipografía del título', 'zfb-modules' ),
+				'label'    => esc_html__( 'TipografÃ­a del tÃ­tulo', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-eco-heading',
 			]
 		);
@@ -519,7 +530,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'heading_color',
 			[
-				'label'     => esc_html__( 'Color del título', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color del tÃ­tulo', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-eco-heading' => 'color: {{VALUE}};',
@@ -531,7 +542,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'subtitle_typography',
-				'label'    => esc_html__( 'Tipografía del subtítulo', 'zfb-modules' ),
+				'label'    => esc_html__( 'TipografÃ­a del subtÃ­tulo', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-eco-subtitle',
 			]
 		);
@@ -539,7 +550,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'subtitle_color',
 			[
-				'label'     => esc_html__( 'Color del subtítulo', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color del subtÃ­tulo', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-eco-subtitle' => 'color: {{VALUE}};',
@@ -550,12 +561,12 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 3: TARJETAS Y ESTADÍSTICAS
+		   ESTILO 3: TARJETAS Y ESTADÃSTICAS
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_cards',
 			[
-				'label' => esc_html__( 'Tarjetas y estadísticas', 'zfb-modules' ),
+				'label' => esc_html__( 'Tarjetas y estadÃ­sticas', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -564,7 +575,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'card_title_typography',
-				'label'    => esc_html__( 'Tipografía título de tarjeta', 'zfb-modules' ),
+				'label'    => esc_html__( 'TipografÃ­a tÃ­tulo de tarjeta', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-eco-panel-title',
 			]
 		);
@@ -573,7 +584,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'card_desc_typography',
-				'label'    => esc_html__( 'Tipografía descripción', 'zfb-modules' ),
+				'label'    => esc_html__( 'TipografÃ­a descripciÃ³n', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-eco-panel-desc',
 			]
 		);
@@ -581,7 +592,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_control(
 			'card_desc_color',
 			[
-				'label'     => esc_html__( 'Color de descripción', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color de descripciÃ³n', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-eco-panel-desc' => 'color: {{VALUE}};',
@@ -593,7 +604,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'stat_value_typography',
-				'label'    => esc_html__( 'Tipografía cifra estadística', 'zfb-modules' ),
+				'label'    => esc_html__( 'TipografÃ­a cifra estadÃ­stica', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-eco-stat-value',
 			]
 		);
@@ -602,7 +613,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'stat_label_typography',
-				'label'    => esc_html__( 'Tipografía etiqueta estadística', 'zfb-modules' ),
+				'label'    => esc_html__( 'TipografÃ­a etiqueta estadÃ­stica', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-eco-stat-label',
 			]
 		);
@@ -611,7 +622,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'pill_title_typography',
-				'label'    => esc_html__( 'Tipografía título píldora colapsada', 'zfb-modules' ),
+				'label'    => esc_html__( 'TipografÃ­a tÃ­tulo pÃ­ldora colapsada', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-eco-pill-title',
 			]
 		);
@@ -619,12 +630,12 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 4: BOTÓN CTA (ESTÁNDAR UNIVERSAL ZFB)
+		   ESTILO 4: BOTÃ“N CTA (ESTÃNDAR UNIVERSAL ZFB)
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_button',
 			[
-				'label' => esc_html__( 'Botón de tarjeta', 'zfb-modules' ),
+				'label' => esc_html__( 'BotÃ³n de tarjeta', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -633,7 +644,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'btn_typography',
-				'label'    => esc_html__( 'Tipografía del botón', 'zfb-modules' ),
+				'label'    => esc_html__( 'TipografÃ­a del botÃ³n', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-eco a.zfb-eco-btn',
 			]
 		);
@@ -681,7 +692,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_control(
 			'btn_icon_bg',
 			[
-				'label'     => esc_html__( 'Fondo círculo ícono', 'zfb-modules' ),
+				'label'     => esc_html__( 'Fondo cÃ­rculo Ã­cono', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-eco .zfb-eco-btn-icon' => 'background-color: {{VALUE}};',
@@ -746,7 +757,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'btn_padding',
 			[
-				'label'      => esc_html__( 'Padding del botón', 'zfb-modules' ),
+				'label'      => esc_html__( 'Padding del botÃ³n', 'zfb-modules' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'rem', 'px' ],
 				'separator'  => 'before',
@@ -759,7 +770,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'btn_radius',
 			[
-				'label'      => esc_html__( 'Radio de borde del botón', 'zfb-modules' ),
+				'label'      => esc_html__( 'Radio de borde del botÃ³n', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'rem' ],
 				'range'      => [
@@ -775,7 +786,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_control(
 			'enable_btn_roll',
 			[
-				'label'        => esc_html__( 'Animación text-roll al hacer hover', 'zfb-modules' ),
+				'label'        => esc_html__( 'AnimaciÃ³n text-roll al hacer hover', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -786,7 +797,7 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 		$this->add_control(
 			'enable_btn_roll_mobile',
 			[
-				'label'        => esc_html__( 'Animación text-roll en móvil', 'zfb-modules' ),
+				'label'        => esc_html__( 'AnimaciÃ³n text-roll en mÃ³vil', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',

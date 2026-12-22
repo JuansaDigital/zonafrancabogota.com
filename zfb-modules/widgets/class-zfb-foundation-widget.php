@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 /**
- * Widget Elementor: ZFB Fundación (Tarjeta editorial sobre fotografía).
+ * Widget Elementor: ZFB FundaciÃ³n (Tarjeta editorial sobre fotografÃ­a).
  *
  * @package ZFB_Modules
  */
@@ -24,7 +24,7 @@ class ZFB_Foundation_Widget extends Widget_Base {
 	}
 
 	public function get_title(): string {
-		return esc_html__( 'ZFB Fundación', 'zfb-modules' );
+		return esc_html__( 'ZFB FundaciÃ³n', 'zfb-modules' );
 	}
 
 	public function get_icon(): string {
@@ -60,6 +60,7 @@ class ZFB_Foundation_Widget extends Widget_Base {
 			[
 				'label'   => esc_html__( 'Imagen de fondo (opcional, usa imagen por defecto)', 'zfb-modules' ),
 				'type'    => Controls_Manager::MEDIA,
+				'dynamic'     => [ 'active' => true ],
 				'default' => [ 'url' => '' ],
 			]
 		);
@@ -69,14 +70,15 @@ class ZFB_Foundation_Widget extends Widget_Base {
 			[
 				'label'   => esc_html__( 'Texto alternativo (SEO alt)', 'zfb-modules' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => 'Fundación ZFB y Sostenibilidad Grupo Zona Franca de Bogotá',
+				'dynamic'     => [ 'active' => true ],
+				'default' => 'FundaciÃ³n ZFB y Sostenibilidad Grupo Zona Franca de BogotÃ¡',
 			]
 		);
 
 		$this->add_control(
 			'card_position',
 			[
-				'label'   => esc_html__( 'Posición de la tarjeta (Escritorio)', 'zfb-modules' ),
+				'label'   => esc_html__( 'PosiciÃ³n de la tarjeta (Escritorio)', 'zfb-modules' ),
 				'type'    => Controls_Manager::CHOOSE,
 				'default' => 'left',
 				'options' => [
@@ -97,7 +99,8 @@ class ZFB_Foundation_Widget extends Widget_Base {
 			[
 				'label'       => esc_html__( 'Etiqueta superior (Eyebrow)', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => 'FUNDACIÓN ZFB Y SOSTENIBILIDAD',
+				'dynamic'     => [ 'active' => true ],
+				'default'     => 'FUNDACIÃ“N ZFB Y SOSTENIBILIDAD',
 				'label_block' => true,
 			]
 		);
@@ -115,10 +118,11 @@ class ZFB_Foundation_Widget extends Widget_Base {
 		$this->add_control(
 			'title',
 			[
-				'label'       => esc_html__( 'Título', 'zfb-modules' ),
+				'label'       => esc_html__( 'TÃ­tulo', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXTAREA,
+				'dynamic'     => [ 'active' => true ],
 				'rows'        => 2,
-				'default'     => 'Gestión ambiental y compromiso social',
+				'default'     => 'GestiÃ³n ambiental y compromiso social',
 				'label_block' => true,
 			]
 		);
@@ -126,7 +130,7 @@ class ZFB_Foundation_Widget extends Widget_Base {
 		$this->add_control(
 			'title_tag',
 			[
-				'label'   => esc_html__( 'Etiqueta HTML del título', 'zfb-modules' ),
+				'label'   => esc_html__( 'Etiqueta HTML del tÃ­tulo', 'zfb-modules' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h2',
 				'options' => [
@@ -140,16 +144,17 @@ class ZFB_Foundation_Widget extends Widget_Base {
 		$this->add_control(
 			'body',
 			[
-				'label'   => esc_html__( 'Descripción', 'zfb-modules' ),
+				'label'   => esc_html__( 'DescripciÃ³n', 'zfb-modules' ),
 				'type'    => Controls_Manager::WYSIWYG,
-				'default' => '<p>Integramos criterios ambientales, sociales y de gobierno corporativo en el modelo de negocio.</p><p>Generación de valor ambiental y social. Desde la estrategia climática y la construcción sostenible hasta la inversión social, los derechos humanos y la inclusión, dentro de la gestión transversal.</p>',
+				'dynamic'     => [ 'active' => true ],
+				'default' => '<p>Integramos criterios ambientales, sociales y de gobierno corporativo en el modelo de negocio.</p><p>GeneraciÃ³n de valor ambiental y social. Desde la estrategia climÃ¡tica y la construcciÃ³n sostenible hasta la inversiÃ³n social, los derechos humanos y la inclusiÃ³n, dentro de la gestiÃ³n transversal.</p>',
 			]
 		);
 
 		$this->add_control(
 			'show_button',
 			[
-				'label'        => esc_html__( 'Mostrar botón CTA', 'zfb-modules' ),
+				'label'        => esc_html__( 'Mostrar botÃ³n CTA', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -160,9 +165,10 @@ class ZFB_Foundation_Widget extends Widget_Base {
 		$this->add_control(
 			'btn_label',
 			[
-				'label'       => esc_html__( 'Texto del botón', 'zfb-modules' ),
+				'label'       => esc_html__( 'Texto del botÃ³n', 'zfb-modules' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => 'Conozca Fundación ZFB y Sostenibilidad',
+				'dynamic'     => [ 'active' => true ],
+				'default'     => 'Conozca FundaciÃ³n ZFB y Sostenibilidad',
 				'label_block' => true,
 				'condition'   => [ 'show_button' => 'yes' ],
 			]
@@ -171,8 +177,9 @@ class ZFB_Foundation_Widget extends Widget_Base {
 		$this->add_control(
 			'btn_url',
 			[
-				'label'     => esc_html__( 'Enlace del botón', 'zfb-modules' ),
+				'label'     => esc_html__( 'Enlace del botÃ³n', 'zfb-modules' ),
 				'type'      => Controls_Manager::URL,
+				'dynamic'     => [ 'active' => true ],
 				'default'   => [ 'url' => '#' ],
 				'condition' => [ 'show_button' => 'yes' ],
 			]
@@ -305,12 +312,12 @@ class ZFB_Foundation_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 2: TIPOGRAFÍA Y COLORES
+		   ESTILO 2: TIPOGRAFÃA Y COLORES
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_typography',
 			[
-				'label' => esc_html__( 'Tipografía y colores', 'zfb-modules' ),
+				'label' => esc_html__( 'TipografÃ­a y colores', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -341,7 +348,7 @@ class ZFB_Foundation_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'label'    => esc_html__( 'Tipografía del título', 'zfb-modules' ),
+				'label'    => esc_html__( 'TipografÃ­a del tÃ­tulo', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-found-title',
 			]
 		);
@@ -349,7 +356,7 @@ class ZFB_Foundation_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'title_color',
 			[
-				'label'     => esc_html__( 'Color del título', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color del tÃ­tulo', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-found-title' => 'color: {{VALUE}};',
@@ -361,7 +368,7 @@ class ZFB_Foundation_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'body_typography',
-				'label'    => esc_html__( 'Tipografía de descripción', 'zfb-modules' ),
+				'label'    => esc_html__( 'TipografÃ­a de descripciÃ³n', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-found-body',
 			]
 		);
@@ -369,7 +376,7 @@ class ZFB_Foundation_Widget extends Widget_Base {
 		$this->add_control(
 			'body_color',
 			[
-				'label'     => esc_html__( 'Color de descripción', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color de descripciÃ³n', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-found-body' => 'color: {{VALUE}};',
@@ -380,12 +387,12 @@ class ZFB_Foundation_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO 3: BOTÓN CTA (ESTÁNDAR UNIVERSAL ZFB)
+		   ESTILO 3: BOTÃ“N CTA (ESTÃNDAR UNIVERSAL ZFB)
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_button',
 			[
-				'label'     => esc_html__( 'Botón CTA', 'zfb-modules' ),
+				'label'     => esc_html__( 'BotÃ³n CTA', 'zfb-modules' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [ 'show_button' => 'yes' ],
 			]
@@ -395,7 +402,7 @@ class ZFB_Foundation_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'btn_typography',
-				'label'    => esc_html__( 'Tipografía del botón', 'zfb-modules' ),
+				'label'    => esc_html__( 'TipografÃ­a del botÃ³n', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-found a.zfb-found-btn',
 			]
 		);
@@ -432,7 +439,7 @@ class ZFB_Foundation_Widget extends Widget_Base {
 		$this->add_control(
 			'btn_icon_bg',
 			[
-				'label'     => esc_html__( 'Fondo círculo ícono', 'zfb-modules' ),
+				'label'     => esc_html__( 'Fondo cÃ­rculo Ã­cono', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-found .zfb-found-btn-icon' => 'background-color: {{VALUE}};',
@@ -486,7 +493,7 @@ class ZFB_Foundation_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'btn_padding',
 			[
-				'label'      => esc_html__( 'Padding del botón', 'zfb-modules' ),
+				'label'      => esc_html__( 'Padding del botÃ³n', 'zfb-modules' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'rem', 'px' ],
 				'separator'  => 'before',
@@ -499,7 +506,7 @@ class ZFB_Foundation_Widget extends Widget_Base {
 		$this->add_control(
 			'enable_btn_roll',
 			[
-				'label'        => esc_html__( 'Animación text-roll al hacer hover', 'zfb-modules' ),
+				'label'        => esc_html__( 'AnimaciÃ³n text-roll al hacer hover', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -510,7 +517,7 @@ class ZFB_Foundation_Widget extends Widget_Base {
 		$this->add_control(
 			'enable_btn_roll_mobile',
 			[
-				'label'        => esc_html__( 'Animación text-roll en móvil', 'zfb-modules' ),
+				'label'        => esc_html__( 'AnimaciÃ³n text-roll en mÃ³vil', 'zfb-modules' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -541,7 +548,7 @@ class ZFB_Foundation_Widget extends Widget_Base {
 	protected function render(): void {
 		$settings       = $this->get_settings_for_display();
 		$bg_url         = ! empty( $settings['bg_image']['url'] ) ? (string) $settings['bg_image']['url'] : ZFB_MODULES_URL . 'assets/img/fundacion-zfb.webp';
-		$bg_alt         = (string) ( $settings['bg_image_alt'] ?? 'Fundación ZFB y Sostenibilidad' );
+		$bg_alt         = (string) ( $settings['bg_image_alt'] ?? 'FundaciÃ³n ZFB y Sostenibilidad' );
 		$card_pos       = 'right' === (string) ( $settings['card_position'] ?? 'left' ) ? 'right' : 'left';
 		$eyebrow        = (string) ( $settings['eyebrow'] ?? '' );
 		$show_dot       = 'yes' === ( $settings['show_eyebrow_dot'] ?? 'yes' );
