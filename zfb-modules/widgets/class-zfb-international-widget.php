@@ -161,24 +161,22 @@ class ZFB_International_Widget extends Widget_Base {
 		);
 
 		$repeater->add_control(
-			'pos_x',
+			'lat',
 			[
-				'label'      => esc_html__( 'Posición horizontal X (%)', 'zfb-modules' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ '%' ],
-				'range'      => [ '%' => [ 'min' => 5, 'max' => 95, 'step' => 0.5 ] ],
-				'default'    => [ 'unit' => '%', 'size' => 57 ],
+				'label'   => esc_html__( 'Latitud', 'zfb-modules' ),
+				'type'    => Controls_Manager::NUMBER,
+				'step'    => 0.01,
+				'default' => 4.71,
 			]
 		);
 
 		$repeater->add_control(
-			'pos_y',
+			'lng',
 			[
-				'label'      => esc_html__( 'Posición vertical Y (%)', 'zfb-modules' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ '%' ],
-				'range'      => [ '%' => [ 'min' => 5, 'max' => 95, 'step' => 0.5 ] ],
-				'default'    => [ 'unit' => '%', 'size' => 70 ],
+				'label'   => esc_html__( 'Longitud', 'zfb-modules' ),
+				'type'    => Controls_Manager::NUMBER,
+				'step'    => 0.01,
+				'default' => -74.07,
 			]
 		);
 
@@ -187,8 +185,8 @@ class ZFB_International_Widget extends Widget_Base {
 			[
 				'label'   => esc_html__( 'Nivel de zoom al seleccionar', 'zfb-modules' ),
 				'type'    => Controls_Manager::SLIDER,
-				'range'   => [ 'px' => [ 'min' => 1.4, 'max' => 3.0, 'step' => 0.1 ] ],
-				'default' => [ 'size' => 2.1 ],
+				'range'   => [ 'px' => [ 'min' => 3, 'max' => 9, 'step' => 1 ] ],
+				'default' => [ 'size' => 6 ],
 			]
 		);
 
@@ -203,44 +201,44 @@ class ZFB_International_Widget extends Widget_Base {
 					[
 						'name'        => 'Estados Unidos',
 						'description' => 'Conexión estratégica con el mercado norteamericano para impulsar la internacionalización y la atracción de inversión.',
-						'pos_x'       => [ 'unit' => '%', 'size' => 42.5 ],
-						'pos_y'       => [ 'unit' => '%', 'size' => 18 ],
-						'zoom'        => [ 'size' => 1.9 ],
+						'lat'         => 38.5,
+						'lng'         => -97.0,
+						'zoom'        => [ 'size' => 5 ],
 					],
 					[
 						'name'        => 'México',
 						'description' => 'Promueve la internacionalización y la expansión de negocios en uno de los mercados más estratégicos de América Latina.',
-						'pos_x'       => [ 'unit' => '%', 'size' => 34.5 ],
-						'pos_y'       => [ 'unit' => '%', 'size' => 38 ],
-						'zoom'        => [ 'size' => 2.1 ],
+						'lat'         => 23.6,
+						'lng'         => -102.5,
+						'zoom'        => [ 'size' => 5 ],
 					],
 					[
 						'name'        => 'Guatemala',
 						'description' => 'Acompañamiento especializado en soluciones de comercio exterior y operación logística en Centroamérica.',
-						'pos_x'       => [ 'unit' => '%', 'size' => 43.5 ],
-						'pos_y'       => [ 'unit' => '%', 'size' => 53.5 ],
-						'zoom'        => [ 'size' => 2.3 ],
+						'lat'         => 15.6,
+						'lng'         => -90.3,
+						'zoom'        => [ 'size' => 7 ],
 					],
 					[
 						'name'        => 'Jamaica',
 						'description' => 'Presencia en el Caribe facilitando la expansión de operaciones empresariales e inversión regional.',
-						'pos_x'       => [ 'unit' => '%', 'size' => 54 ],
-						'pos_y'       => [ 'unit' => '%', 'size' => 48 ],
-						'zoom'        => [ 'size' => 2.3 ],
+						'lat'         => 18.1,
+						'lng'         => -77.3,
+						'zoom'        => [ 'size' => 7 ],
 					],
 					[
 						'name'        => 'Panamá',
 						'description' => 'Hub logístico y comercial clave para conectar cadenas de suministro internacionales.',
-						'pos_x'       => [ 'unit' => '%', 'size' => 51.5 ],
-						'pos_y'       => [ 'unit' => '%', 'size' => 63.5 ],
-						'zoom'        => [ 'size' => 2.3 ],
+						'lat'         => 8.6,
+						'lng'         => -80.1,
+						'zoom'        => [ 'size' => 7 ],
 					],
 					[
 						'name'        => 'Colombia',
 						'description' => 'Líder en el desarrollo y operación de zonas francas, con soluciones integrales en consultoría empresarial, gestión inmobiliaria, gerencia de proyectos y construcción.',
-						'pos_x'       => [ 'unit' => '%', 'size' => 57 ],
-						'pos_y'       => [ 'unit' => '%', 'size' => 70.5 ],
-						'zoom'        => [ 'size' => 2.2 ],
+						'lat'         => 4.7,
+						'lng'         => -74.1,
+						'zoom'        => [ 'size' => 6 ],
 					],
 				],
 			]
@@ -393,8 +391,19 @@ class ZFB_International_Widget extends Widget_Base {
 		$map_url     = ! empty( $settings['custom_map']['url'] )
 			? (string) $settings['custom_map']['url']
 			: ZFB_MODULES_URL . 'assets/img/map-americas.svg';
+		$payload = [];
+		foreach ( $countries as $country ) {
+			$payload[] = [
+				'name' => (string) ( $country['name'] ?? '' ),
+				'desc' => (string) ( $country['description'] ?? '' ),
+				'img'  => ! empty( $country['image']['url'] ) ? (string) $country['image']['url'] : '',
+				'lat'  => isset( $country['lat'] ) ? (float) $country['lat'] : 4.7,
+				'lng'  => isset( $country['lng'] ) ? (float) $country['lng'] : -74.1,
+				'zoom' => isset( $country['zoom']['size'] ) ? (int) $country['zoom']['size'] : 6,
+			];
+		}
 		?>
-		<section class="zfb-module zfb-intl" data-zfb-international>
+		<section class="zfb-module zfb-intl" data-zfb-international data-countries="<?php echo esc_attr( wp_json_encode( $payload ) ); ?>">
 			<div class="zfb-intl-wrap">
 				<?php if ( '' !== $heading || '' !== $description ) : ?>
 					<header class="zfb-intl-header">
@@ -411,44 +420,7 @@ class ZFB_International_Widget extends Widget_Base {
 
 				<div class="zfb-intl-shell">
 					<div class="zfb-intl-stage" data-intl-stage>
-						<div class="zfb-intl-canvas" data-intl-canvas>
-							<img
-								class="zfb-intl-map-img"
-								src="<?php echo esc_url( $map_url ); ?>"
-								alt="<?php esc_attr_e( 'Mapa de presencia internacional Grupo ZFB', 'zfb-modules' ); ?>"
-								loading="lazy"
-								decoding="async"
-							/>
-
-							<?php foreach ( $countries as $idx => $country ) : ?>
-								<?php
-								$name = (string) ( $country['name'] ?? '' );
-								$desc = (string) ( $country['description'] ?? '' );
-								$img  = ! empty( $country['image']['url'] ) ? (string) $country['image']['url'] : '';
-								$px   = isset( $country['pos_x']['size'] ) ? (float) $country['pos_x']['size'] : 50;
-								$py   = isset( $country['pos_y']['size'] ) ? (float) $country['pos_y']['size'] : 50;
-								$zoom = isset( $country['zoom']['size'] ) ? (float) $country['zoom']['size'] : 2.1;
-								?>
-								<button
-									type="button"
-									class="zfb-intl-pin"
-									style="left: <?php echo esc_attr( (string) $px ); ?>%; top: <?php echo esc_attr( (string) $py ); ?>%;"
-									data-intl-pin="<?php echo esc_attr( (string) $idx ); ?>"
-									data-name="<?php echo esc_attr( $name ); ?>"
-									data-desc="<?php echo esc_attr( $desc ); ?>"
-									data-img="<?php echo esc_url( $img ); ?>"
-									data-x="<?php echo esc_attr( (string) $px ); ?>"
-									data-y="<?php echo esc_attr( (string) $py ); ?>"
-									data-zoom="<?php echo esc_attr( (string) $zoom ); ?>"
-									aria-label="<?php echo esc_attr( $name ); ?>"
-								>
-									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-										<path d="M12 21C12 21 18 15.6 18 10.5C18 7.18629 15.3137 4.5 12 4.5C8.68629 4.5 6 7.18629 6 10.5C6 15.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-										<circle cx="12" cy="10.5" r="2.2" stroke="currentColor" stroke-width="1.8"/>
-									</svg>
-								</button>
-							<?php endforeach; ?>
-						</div>
+						<div class="zfb-intl-map" data-intl-map aria-label="<?php esc_attr_e( 'Mapa de presencia internacional Grupo ZFB', 'zfb-modules' ); ?>"></div>
 
 						<!-- Tarjeta flotante de país (Glassmorphism) -->
 						<aside class="zfb-intl-card" data-intl-card aria-hidden="true">
@@ -465,7 +437,9 @@ class ZFB_International_Widget extends Widget_Base {
 											<path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
 										</svg>
 									</span>
-									<span><?php echo esc_html( $back_label ); ?></span>
+									<span class="zfb-intl-back-roll" data-text="<?php echo esc_attr( $back_label ); ?>">
+										<span class="zfb-intl-back-roll-inner"><?php echo esc_html( $back_label ); ?></span>
+									</span>
 								</button>
 							</div>
 						</aside>

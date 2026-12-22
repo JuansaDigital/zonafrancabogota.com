@@ -190,13 +190,20 @@ final class Plugin
 			$tl_css_ver
 		);
 
+		wp_register_style(
+			'zfb-leaflet',
+			'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+			[],
+			'1.9.4'
+		);
+
 		$intl_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-international.css';
 		$intl_css_ver  = file_exists($intl_css_path) ? (string) filemtime($intl_css_path) : ZFB_MODULES_VERSION;
 
 		wp_register_style(
 			'zfb-international',
 			ZFB_MODULES_URL . 'assets/css/zfb-international.css',
-			['zfb-tokens'],
+			['zfb-tokens', 'zfb-leaflet'],
 			$intl_css_ver
 		);
 	}
@@ -280,13 +287,21 @@ final class Plugin
 			true
 		);
 
+		wp_register_script(
+			'zfb-leaflet',
+			'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+			[],
+			'1.9.4',
+			true
+		);
+
 		$intl_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-international.js';
 		$intl_js_ver  = file_exists($intl_js_path) ? (string) filemtime($intl_js_path) : ZFB_MODULES_VERSION;
 
 		wp_register_script(
 			'zfb-international',
 			ZFB_MODULES_URL . 'assets/js/zfb-international.js',
-			[],
+			['zfb-leaflet'],
 			$intl_js_ver,
 			true
 		);
