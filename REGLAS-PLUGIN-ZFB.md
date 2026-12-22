@@ -103,7 +103,7 @@ Cada widget que soporte tematización incluirá un selector en Elementor con los
    - **1. Móvil (`viewport_mobile`):** `≤ 767px` (1 columna, `--zfb-margin-x: 1.3125rem`)
    - **2. Tablet (`viewport_tablet`):** `768px – 1024px` (transición a 2 columnas, `--zfb-margin-x: 2.5rem`)
    - **3. Desktop (base):** `1025px – 1919px` (escala base UI Kit `1440px`, `--zfb-margin-x: 4.25rem`)
-   - **4. Widescreen (`viewport_widescreen`):** `≥ 1920px` (escala fluida con tope `clamp()`, `--zfb-margin-x: clamp(4.25rem, 4.7vw, 7.5rem)`, contenedor con `max-width` controlado para 2K/4K)
+   - **4. Widescreen (`viewport_widescreen`):** `≥ 1920px` (escala proporcional en **`vw`** dentro de `clamp()` con topes generosos para 2K/4K, sin efecto caja, manteniendo el 100% del ancho con `--zfb-margin-x: clamp(4.25rem, 4.7vw, 8.5rem)`)
 2. **Tabla oficial de Unidades CSS:**
 
 | Unidad | Significado | Tipo | Cuándo usarla en `zfb-modules` |

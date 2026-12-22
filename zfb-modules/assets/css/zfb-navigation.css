@@ -662,28 +662,52 @@
 }
 
 /* =============================================================================
-   5. WIDESCREEN (>= 1920px)
+   5. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
    ============================================================================= */
 @media (min-width: 1920px) {
 	.zfb-nav-topbar {
-		font-size: 0.875rem;
-		padding-block: 0.625rem;
+		font-size: clamp(0.875rem, 0.78vw, 1.25rem);
+		padding-block: clamp(0.625rem, 0.55vw, 0.95rem);
 	}
 
 	.zfb-nav-bar-inner {
-		min-height: 5.5rem;
+		min-height: clamp(5.5rem, 5vw, 7.5rem);
+		padding-block: clamp(1rem, 0.9vw, 1.5rem);
 	}
 
 	.zfb-nav-logo img {
-		height: 3.125rem;
+		height: clamp(3.25rem, 2.8vw, 4.5rem);
 	}
 
-	.zfb-nav-mega-title {
-		font-size: 1.125rem;
+	.zfb-nav .zfb-nav-link,
+	.zfb-nav button.zfb-nav-mega-trigger {
+		font-size: clamp(1.125rem, 1vw, 1.625rem);
+		padding: 0.5em 1.25em;
 	}
 
-	.zfb-nav-mega-desc,
-	.zfb-nav-mega-sublist a {
-		font-size: 0.9375rem;
+	.zfb-nav .zfb-nav-cta {
+		font-size: clamp(1.0625rem, 0.95vw, 1.5rem);
+		padding: 0.85em 2.1em;
+	}
+
+	.zfb-nav-mega-card {
+		padding: clamp(2.5rem, 2.4vw, 4rem) clamp(3rem, 3vw, 4.75rem);
+	}
+
+	.zfb-nav .zfb-nav-mega-title {
+		font-size: clamp(1.125rem, 1.05vw, 1.625rem);
+	}
+
+	.zfb-nav .zfb-nav-mega-desc {
+		font-size: clamp(0.9375rem, 0.85vw, 1.35rem);
+	}
+
+	.zfb-nav .zfb-nav-mega-sublist {
+		margin-top: clamp(1.5rem, 1.4vw, 2.25rem);
+		gap: clamp(1rem, 0.95vw, 1.5rem);
+	}
+
+	.zfb-nav .zfb-nav-mega-sublist a {
+		font-size: clamp(1rem, 0.9vw, 1.45rem);
 	}
 }
