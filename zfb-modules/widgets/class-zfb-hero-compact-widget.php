@@ -582,6 +582,24 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'title_max_width',
+			[
+				'label'      => esc_html__( 'Ancho máximo del título', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'ch', 'rem', 'px', '%' ],
+				'range'      => [
+					'ch'  => [ 'min' => 10, 'max' => 60 ],
+					'rem' => [ 'min' => 15, 'max' => 80 ],
+					'px'  => [ 'min' => 240, 'max' => 1200, 'step' => 10 ],
+					'%'   => [ 'min' => 30, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-hc-title' => 'max-width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
@@ -589,6 +607,24 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Tipografía de la descripción', 'zfb-modules' ),
 				'selector'  => '{{WRAPPER}} .zfb-hc-desc',
 				'separator' => 'before',
+			]
+		);
+
+		$this->add_responsive_control(
+			'desc_max_width',
+			[
+				'label'      => esc_html__( 'Ancho máximo de la descripción', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'ch', 'rem', 'px', '%' ],
+				'range'      => [
+					'ch'  => [ 'min' => 20, 'max' => 80 ],
+					'rem' => [ 'min' => 15, 'max' => 70 ],
+					'px'  => [ 'min' => 240, 'max' => 1000, 'step' => 10 ],
+					'%'   => [ 'min' => 30, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-hc-desc' => 'max-width: {{SIZE}}{{UNIT}};',
+				],
 			]
 		);
 

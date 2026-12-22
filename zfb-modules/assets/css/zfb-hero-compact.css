@@ -124,6 +124,13 @@
 	line-height: 1.15;
 	letter-spacing: -0.02em;
 	color: var(--zfb-white);
+	text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+	.zfb-hc-title br {
+		display: none;
+	}
 }
 
 .zfb-hc-title-main {
@@ -145,7 +152,8 @@
 	font-weight: 300;
 	line-height: 1.55;
 	color: rgba(255, 255, 255, 0.92);
-	max-width: 52ch;
+	max-width: 46ch;
+	text-wrap: pretty;
 }
 
 /* =============================================================================
@@ -329,7 +337,7 @@
 	}
 
 	.zfb-hc-desc {
-		max-width: 56ch;
+		max-width: 48ch;
 	}
 
 	.zfb-hc a.zfb-hc-btn {
