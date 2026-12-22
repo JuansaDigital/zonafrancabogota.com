@@ -1,0 +1,367 @@
+<?php
+/**
+ * Widget Elementor: ZFB Certificaciones (Carrusel infinito marquee derecha a izquierda).
+ *
+ * @package ZFB_Modules
+ */
+
+declare(strict_types=1);
+
+namespace ZFB_Modules\Widgets;
+
+use Elementor\Controls_Manager;
+use Elementor\Group_Control_Typography;
+use Elementor\Repeater;
+use Elementor\Widget_Base;
+use ZFB_Modules\Plugin;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+class ZFB_Certifications_Widget extends Widget_Base {
+
+	public function get_name(): string {
+		return 'zfb_certifications';
+	}
+
+	public function get_title(): string {
+		return esc_html__( 'ZFB Certificaciones', 'zfb-modules' );
+	}
+
+	public function get_icon(): string {
+		return 'eicon-carousel';
+	}
+
+	public function get_categories(): array {
+		return [ 'zfb-modules' ];
+	}
+
+	public function get_keywords(): array {
+		return [ 'zfb', 'certificaciones', 'logos', 'carrusel', 'marquee', 'zona franca' ];
+	}
+
+	public function get_style_depends(): array {
+		return [ 'zfb-tokens', 'zfb-certifications' ];
+	}
+
+	protected function register_controls(): void {
+		/* =====================================================================
+		   CONTENIDO 1: ENCABEZADO Y CARRUSEL
+		   ===================================================================== */
+		$this->start_controls_section(
+			'section_content',
+			[
+				'label' => esc_html__( 'Contenido', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		$this->add_control(
+			'heading',
+			[
+				'label'       => esc_html__( 'Título (soporta <strong> para negrita)', 'zfb-modules' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'dynamic'     => [ 'active' => true ],
+				'rows'        => 2,
+				'default'     => 'Certificaciones y reconocimientos que <strong>respaldan</strong> una gestión responsable',
+				'label_block' => true,
+			]
+		);
+
+		$this->add_control(
+			'heading_tag',
+			[
+				'label'   => esc_html__( 'Etiqueta HTML del título', 'zfb-modules' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'h2',
+				'options' => [
+					'h1' => 'H1',
+					'h2' => 'H2',
+					'h3' => 'H3',
+				],
+			]
+		);
+
+		$repeater = new Repeater();
+
+		$repeater->add_control(
+			'logo',
+			[
+				'label'   => esc_html__( 'Logo de certificación', 'zfb-modules' ),
+				'type'    => Controls_Manager::MEDIA,
+				'dynamic' => [ 'active' => true ],
+				'default' => [ 'url' => '' ],
+			]
+		);
+
+		$repeater->add_control(
+			'title',
+			[
+				'label'       => esc_html__( 'Nombre (SEO alt)', 'zfb-modules' ),
+				'type'        => Controls_Manager::TEXT,
+				'dynamic'     => [ 'active' => true ],
+				'default'     => 'Certificación ZFB',
+				'label_block' => true,
+			]
+		);
+
+		$repeater->add_control(
+			'link',
+			[
+				'label'   => esc_html__( 'Enlace (opcional)', 'zfb-modules' ),
+				'type'    => Controls_Manager::URL,
+				'dynamic' => [ 'active' => true ],
+				'default' => [ 'url' => '' ],
+			]
+		);
+
+		$default_certs = [
+			[ 'file' => 'cert-01.webp', 'title' => 'ISO' ],
+			[ 'file' => 'cert-02.webp', 'title' => 'LEED Gold USGBC' ],
+			[ 'file' => 'cert-03.webp', 'title' => 'EDGE' ],
+			[ 'file' => 'cert-04.webp', 'title' => 'TIA-942' ],
+			[ 'file' => 'cert-05.webp', 'title' => 'BASC' ],
+			[ 'file' => 'cert-06.webp', 'title' => 'ISO 14064-1 + ISO 14068-1 Bureau Veritas' ],
+			[ 'file' => 'cert-07.webp', 'title' => 'ISO 14064-1 Bureau Veritas' ],
+			[ 'file' => 'cert-08.webp', 'title' => 'ISO 14068-1 Bureau Veritas' ],
+			[ 'file' => 'cert-09.webp', 'title' => 'Uptime Institute Tier III Design BT Nimbus' ],
+			[ 'file' => 'cert-10.webp', 'title' => 'Uptime Institute Tier III Design Telefónica' ],
+			[ 'file' => 'cert-11.webp', 'title' => 'Uptime Institute Tier III Design DC16A' ],
+			[ 'file' => 'cert-12.webp', 'title' => 'Uptime Institute Tier III Facility DC16A' ],
+			[ 'file' => 'cert-13.webp', 'title' => 'Uptime Institute M&O Approved' ],
+		];
+
+		$defaults = [];
+		foreach ( $default_certs as $c ) {
+			$defaults[] = [
+				'logo'  => Plugin::get_default_media( $c['file'] ),
+				'title' => $c['title'],
+				'link'  => [ 'url' => '' ],
+			];
+		}
+
+		$this->add_control(
+			'items',
+			[
+				'label'       => esc_html__( 'Certificaciones', 'zfb-modules' ),
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $repeater->get_controls(),
+				'title_field' => '{{{ title }}}',
+				'default'     => $defaults,
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   CONTENIDO 2: ANIMACIÓN DEL CARRUSEL
+		   ===================================================================== */
+		$this->start_controls_section(
+			'section_marquee',
+			[
+				'label' => esc_html__( 'Animación del carrusel', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		$this->add_control(
+			'speed',
+			[
+				'label'      => esc_html__( 'Duración del ciclo (segundos)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 's' ],
+				'range'      => [ 's' => [ 'min' => 10, 'max' => 80, 'step' => 2 ] ],
+				'default'    => [ 'unit' => 's', 'size' => 34 ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-certs-track' => '--zfb-certs-speed: {{SIZE}}s;',
+				],
+			]
+		);
+
+		$this->add_control(
+			'direction',
+			[
+				'label'   => esc_html__( 'Dirección', 'zfb-modules' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'rtl',
+				'options' => [
+					'rtl' => esc_html__( 'Derecha a izquierda', 'zfb-modules' ),
+					'ltr' => esc_html__( 'Izquierda a derecha', 'zfb-modules' ),
+				],
+			]
+		);
+
+		$this->add_control(
+			'pause_on_hover',
+			[
+				'label'        => esc_html__( 'Pausar al pasar el mouse', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILOS
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_section',
+			[
+				'label' => esc_html__( 'Estilos y márgenes', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'content_margin_mode',
+			[
+				'label'                => esc_html__( 'Margen lateral del carrusel', 'zfb-modules' ),
+				'type'                 => Controls_Manager::SELECT,
+				'default'              => 'flush',
+				'options'              => [
+					'flush'   => esc_html__( 'Hasta el borde (0)', 'zfb-modules' ),
+					'wide'    => esc_html__( 'Wide (alineado al Hero)', 'zfb-modules' ),
+					'default' => esc_html__( 'Default UI Kit', 'zfb-modules' ),
+				],
+				'selectors_dictionary' => [
+					'flush'   => '0px',
+					'wide'    => 'var(--zfb-margin-x-wide)',
+					'default' => 'var(--zfb-margin-x)',
+				],
+				'selectors'            => [
+					'{{WRAPPER}} .zfb-certs-marquee' => 'padding-inline: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'section_padding',
+			[
+				'label'              => esc_html__( 'Espaciado exterior (arriba / abajo)', 'zfb-modules' ),
+				'type'               => Controls_Manager::DIMENSIONS,
+				'allowed_dimensions' => [ 'top', 'bottom' ],
+				'size_units'         => [ 'rem', 'px' ],
+				'selectors'          => [
+					'{{WRAPPER}} .zfb-certs' => 'padding-top: {{TOP}}{{UNIT}}; padding-bottom: {{BOTTOM}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'heading_typography',
+				'label'    => esc_html__( 'Tipografía del título', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-certs-heading',
+			]
+		);
+
+		$this->add_responsive_control(
+			'heading_color',
+			[
+				'label'     => esc_html__( 'Color del título', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-certs-heading' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'card_bg',
+			[
+				'label'     => esc_html__( 'Fondo de tarjetas', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-certs-card' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'card_radius',
+			[
+				'label'      => esc_html__( 'Radio de borde de tarjetas', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 0, 'max' => 3, 'step' => 0.125 ],
+					'px'  => [ 'min' => 0, 'max' => 48 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-certs-card' => 'border-radius: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+	}
+
+	protected function render(): void {
+		$settings    = $this->get_settings_for_display();
+		$items       = is_array( $settings['items'] ?? null ) ? $settings['items'] : [];
+		if ( empty( $items ) ) {
+			return;
+		}
+
+		$heading     = (string) ( $settings['heading'] ?? '' );
+		$heading_tag = in_array( (string) ( $settings['heading_tag'] ?? 'h2' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['heading_tag'] : 'h2';
+		$direction   = 'ltr' === (string) ( $settings['direction'] ?? 'rtl' ) ? 'ltr' : 'rtl';
+		$pause_hover = 'yes' === ( $settings['pause_on_hover'] ?? 'yes' );
+
+		$allowed_html = [
+			'strong' => [],
+			'b'      => [],
+			'br'     => [],
+			'span'   => [ 'class' => [] ],
+		];
+
+		$marquee_classes = 'zfb-certs-marquee zfb-certs--' . $direction;
+		if ( $pause_hover ) {
+			$marquee_classes .= ' is-pause-hover';
+		}
+		?>
+		<section class="zfb-module zfb-certs">
+			<?php if ( '' !== $heading ) : ?>
+				<header class="zfb-certs-header">
+					<<?php echo esc_html( $heading_tag ); ?> class="zfb-certs-heading">
+						<?php echo wp_kses( $heading, $allowed_html ); ?>
+					</<?php echo esc_html( $heading_tag ); ?>>
+				</header>
+			<?php endif; ?>
+
+			<div class="<?php echo esc_attr( $marquee_classes ); ?>">
+				<div class="zfb-certs-track">
+					<?php for ( $loop = 0; $loop < 2; $loop++ ) : ?>
+						<div class="zfb-certs-group"<?php echo 1 === $loop ? ' aria-hidden="true"' : ''; ?>>
+							<?php foreach ( $items as $item ) : ?>
+								<?php
+								$img_url = ! empty( $item['logo']['url'] ) ? (string) $item['logo']['url'] : '';
+								if ( '' === $img_url ) {
+									continue;
+								}
+								$alt    = (string) ( $item['title'] ?? 'Certificación' );
+								$url    = ! empty( $item['link']['url'] ) ? (string) $item['link']['url'] : '';
+								$target = ! empty( $item['link']['is_external'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+								?>
+								<?php if ( '' !== $url ) : ?>
+									<a class="zfb-certs-card" href="<?php echo esc_url( $url ); ?>"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+										<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" decoding="async" />
+									</a>
+								<?php else : ?>
+									<div class="zfb-certs-card">
+										<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" decoding="async" />
+									</div>
+								<?php endif; ?>
+							<?php endforeach; ?>
+						</div>
+					<?php endfor; ?>
+				</div>
+			</div>
+		</section>
+		<?php
+	}
+}

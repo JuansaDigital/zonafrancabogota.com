@@ -1,0 +1,151 @@
+/**
+ * ZFB Certificaciones — Carrusel infinito (marquee) de derecha a izquierda.
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ */
+
+.zfb-certs {
+	width: 100%;
+	padding-block: 2.5rem 3rem;
+	overflow: hidden;
+}
+
+.zfb-certs-header {
+	padding-inline: var(--zfb-margin-x-wide);
+	text-align: center;
+	max-width: 52rem;
+	margin: 0 auto 2rem;
+}
+
+.zfb-certs-heading {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-headline-l);
+	font-weight: 400;
+	line-height: 1.22;
+	letter-spacing: -0.02em;
+	color: var(--e-global-color-primary, var(--zfb-green-500));
+}
+
+.zfb-certs-heading strong,
+.zfb-certs-heading b {
+	font-weight: 700;
+}
+
+/* =============================================================================
+   MARQUEE INFINITO
+   ============================================================================= */
+.zfb-certs-marquee {
+	width: 100%;
+	overflow: hidden;
+}
+
+.zfb-certs-track {
+	display: flex;
+	width: max-content;
+	animation: zfbCertsRtl var(--zfb-certs-speed, 34s) linear infinite;
+	will-change: transform;
+}
+
+.zfb-certs--ltr .zfb-certs-track {
+	animation-name: zfbCertsLtr;
+}
+
+.zfb-certs-marquee.is-pause-hover:hover .zfb-certs-track {
+	animation-play-state: paused;
+}
+
+.zfb-certs-group {
+	display: flex;
+	align-items: stretch;
+	gap: 1rem;
+	padding-right: 1rem;
+}
+
+.zfb-certs-card {
+	flex: 0 0 auto;
+	width: 13.5rem;
+	height: 8.25rem;
+	background-color: var(--zfb-white);
+	border-radius: var(--zfb-radius-m);
+	padding: 1.125rem 1.5rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 6px 20px rgba(1, 11, 24, 0.04);
+	text-decoration: none;
+}
+
+.zfb-certs-card > img {
+	max-width: 100%;
+	max-height: 100%;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	display: block;
+}
+
+@keyframes zfbCertsRtl {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@keyframes zfbCertsLtr {
+	from {
+		transform: translateX(-50%);
+	}
+	to {
+		transform: translateX(0);
+	}
+}
+
+/* =============================================================================
+   DESKTOP (>= 1025px) Y WIDESCREEN (>= 1920px)
+   ============================================================================= */
+@media (min-width: 1025px) {
+	.zfb-certs {
+		padding-block: 3.5rem 4rem;
+	}
+
+	.zfb-certs-header {
+		margin-bottom: 2.75rem;
+	}
+
+	.zfb-certs-group {
+		gap: 1.5rem;
+		padding-right: 1.5rem;
+	}
+
+	.zfb-certs-card {
+		width: 16.5rem;
+		height: 10rem;
+		padding: 1.375rem 1.875rem;
+	}
+}
+
+@media (min-width: 1920px) {
+	.zfb-certs-header {
+		max-width: clamp(52rem, 54vw, 78rem);
+		margin-bottom: clamp(3rem, 3vw, 4.5rem);
+	}
+
+	.zfb-certs-group {
+		gap: clamp(1.5rem, 1.5vw, 2.5rem);
+		padding-right: clamp(1.5rem, 1.5vw, 2.5rem);
+	}
+
+	.zfb-certs-card {
+		width: clamp(18rem, 17vw, 26rem);
+		height: clamp(11rem, 10.5vw, 16rem);
+		padding: clamp(1.5rem, 1.5vw, 2.5rem) clamp(2rem, 2vw, 3rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-certs-track {
+		animation: none;
+	}
+}

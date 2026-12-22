@@ -85,6 +85,12 @@ final class Admin_Panel {
 				'description' => __( 'Mapa vectorial interactivo de América con 6 países editables, zoom suave y panel Glassmorphism.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'certifications' => [
+				'title'       => __( 'ZFB Certificaciones', 'zfb-modules' ),
+				'category'    => __( 'Confianza', 'zfb-modules' ),
+				'description' => __( 'Carrusel infinito (marquee) de logos de certificaciones de derecha a izquierda con velocidad editable y pausa al hover.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 

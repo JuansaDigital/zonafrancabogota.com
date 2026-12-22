@@ -237,6 +237,16 @@ final class Plugin
 			['zfb-tokens', 'zfb-leaflet'],
 			$intl_css_ver
 		);
+
+		$certs_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-certifications.css';
+		$certs_css_ver  = file_exists($certs_css_path) ? (string) filemtime($certs_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-certifications',
+			ZFB_MODULES_URL . 'assets/css/zfb-certifications.css',
+			['zfb-tokens'],
+			$certs_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -383,6 +393,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('international')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-international-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_International_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('certifications')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-certifications-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Certifications_Widget());
 		}
 	}
 
