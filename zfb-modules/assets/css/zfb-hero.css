@@ -535,6 +535,19 @@
 		transform: rotate(-45deg) translate3d(0, 0, 0);
 	}
 
+	.zfb-hero--style-4 .zfb-hero-content {
+		max-width: 64rem;
+	}
+
+	.zfb-hero--style-4 .zfb-hero-title-main,
+	.zfb-hero--style-4 .zfb-hero-title-accent {
+		display: inline;
+	}
+
+	.zfb-hero--style-4 .zfb-hero-title-main {
+		margin-right: 0.28em;
+	}
+
 	/* Estilo 3 (Cultura ZFB) Desktop: 3 cápsulas a la derecha */
 	.zfb-hero--style-3 .zfb-hero-shape-1 {
 		display: none;
