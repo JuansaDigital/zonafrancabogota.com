@@ -79,6 +79,12 @@ final class Admin_Panel {
 				'description' => __( 'Línea de tiempo interactiva con stepper progresivo vertical en PC, barra horizontal en móvil y etapas editables.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'international' => [
+				'title'       => __( 'ZFB Internacionalización', 'zfb-modules' ),
+				'category'    => __( 'Presencia global', 'zfb-modules' ),
+				'description' => __( 'Mapa vectorial interactivo de América con 6 países editables, zoom suave y panel Glassmorphism.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 

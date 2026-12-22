@@ -189,6 +189,16 @@ final class Plugin
 			['zfb-tokens'],
 			$tl_css_ver
 		);
+
+		$intl_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-international.css';
+		$intl_css_ver  = file_exists($intl_css_path) ? (string) filemtime($intl_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-international',
+			ZFB_MODULES_URL . 'assets/css/zfb-international.css',
+			['zfb-tokens'],
+			$intl_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -269,6 +279,17 @@ final class Plugin
 			$tl_js_ver,
 			true
 		);
+
+		$intl_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-international.js';
+		$intl_js_ver  = file_exists($intl_js_path) ? (string) filemtime($intl_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-international',
+			ZFB_MODULES_URL . 'assets/js/zfb-international.js',
+			[],
+			$intl_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -311,6 +332,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('timeline')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-timeline-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Timeline_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('international')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-international-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_International_Widget());
 		}
 	}
 

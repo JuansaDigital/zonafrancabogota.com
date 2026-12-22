@@ -1,0 +1,344 @@
+/**
+ * ZFB Internacionalización — Mapa interactivo con zoom suave y panel Glassmorphism.
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ */
+
+.zfb-intl {
+	--zfb-intl-pin-bg: var(--e-global-color-primary, var(--zfb-green-500));
+	--zfb-intl-duration: 700ms;
+	width: 100%;
+	padding-block: 2.5rem 3rem;
+}
+
+.zfb-intl-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+/* =============================================================================
+   1. ENCABEZADO CENTRADO
+   ============================================================================= */
+.zfb-intl-header {
+	text-align: center;
+	max-width: 48rem;
+	margin: 0 auto 2rem;
+}
+
+.zfb-intl-heading {
+	margin: 0 0 1rem;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-headline-l);
+	font-weight: 400;
+	line-height: 1.18;
+	letter-spacing: -0.02em;
+	color: var(--e-global-color-primary, var(--zfb-green-500));
+}
+
+.zfb-intl-desc {
+	margin: 0 auto;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-m);
+	font-weight: 400;
+	line-height: 1.6;
+	color: var(--zfb-gray-600);
+	max-width: 62ch;
+}
+
+/* =============================================================================
+   2. CONTENEDOR DEL MAPA
+   ============================================================================= */
+.zfb-intl-shell {
+	background-color: var(--zfb-white);
+	border-radius: var(--zfb-radius-l);
+	padding: 0.75rem;
+	box-shadow: 0 10px 30px rgba(1, 11, 24, 0.05);
+}
+
+.zfb-intl-stage {
+	position: relative;
+	width: 100%;
+	height: 30rem;
+	border-radius: var(--zfb-radius-m);
+	overflow: hidden;
+	background-color: #d6e1e5;
+}
+
+.zfb-intl-canvas {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	transform-origin: 0 0;
+	transition: transform var(--zfb-intl-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	will-change: transform;
+}
+
+.zfb-intl-canvas > img.zfb-intl-map-img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	display: block;
+	pointer-events: none;
+	user-select: none;
+}
+
+/* Pines interactivos */
+.zfb-intl button.zfb-intl-pin {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	width: 2.75rem;
+	height: 2.75rem;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 !important;
+	border-radius: 50% !important;
+	background-color: var(--zfb-intl-pin-bg) !important;
+	border: 2px solid var(--zfb-white) !important;
+	box-shadow: 0 6px 18px rgba(0, 105, 55, 0.32) !important;
+	color: var(--zfb-white);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	z-index: 2;
+	transition:
+		transform 0.25s ease,
+		opacity var(--zfb-intl-duration, 700ms) ease,
+		box-shadow 0.25s ease;
+}
+
+.zfb-intl button.zfb-intl-pin svg {
+	width: 50%;
+	height: 50%;
+	display: block;
+}
+
+.zfb-intl button.zfb-intl-pin:hover,
+.zfb-intl button.zfb-intl-pin:focus-visible {
+	transform: translate(-50%, -50%) scale(1.12);
+	box-shadow: 0 10px 24px rgba(0, 105, 55, 0.45) !important;
+}
+
+.zfb-intl-stage.is-zoomed button.zfb-intl-pin:not(.is-active) {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.zfb-intl-stage.is-zoomed button.zfb-intl-pin.is-active {
+	z-index: 3;
+}
+
+/* =============================================================================
+   3. TARJETA DE PAÍS (MÓVIL: CUBRE EL MAPA | DESKTOP: FLOTANTE DERECHA)
+   ============================================================================= */
+.zfb-intl-card {
+	position: absolute;
+	inset: 0.75rem;
+	z-index: 5;
+	border-radius: var(--zfb-radius-m);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	background-color: #d2d5d9;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translateY(16px);
+	transition:
+		opacity var(--zfb-intl-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+		transform var(--zfb-intl-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+		visibility var(--zfb-intl-duration, 700ms) ease;
+}
+
+.zfb-intl-stage.is-zoomed .zfb-intl-card {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: translateY(0);
+}
+
+.zfb-intl-card-media {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+}
+
+.zfb-intl-card-media > img.zfb-intl-card-img {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	display: block;
+}
+
+.zfb-intl-card-placeholder {
+	width: 100%;
+	height: 100%;
+	background-color: #d2d5d9;
+}
+
+.zfb-intl-card-glass {
+	position: relative;
+	z-index: 2;
+	padding: 1.5rem 1.375rem;
+	background: linear-gradient(180deg, rgba(112, 118, 126, 0.52) 0%, rgba(46, 52, 60, 0.86) 100%);
+	border-top: 1px solid rgba(255, 255, 255, 0.25);
+	-webkit-backdrop-filter: blur(18px) saturate(130%);
+	backdrop-filter: blur(18px) saturate(130%);
+	color: var(--zfb-white);
+}
+
+.zfb-intl-card-title {
+	margin: 0 0 0.625rem;
+	font-family: var(--zfb-font-family);
+	font-size: 1.625rem;
+	font-weight: 400;
+	line-height: 1.2;
+	color: var(--zfb-white);
+}
+
+.zfb-intl-card-desc {
+	margin: 0 0 1.25rem;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-s);
+	font-weight: 300;
+	line-height: 1.55;
+	color: rgba(255, 255, 255, 0.94);
+}
+
+.zfb-intl button.zfb-intl-back {
+	padding: 0 !important;
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	color: var(--zfb-white);
+	font-family: var(--zfb-font-family);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.zfb-intl-back-icon {
+	width: 2.5rem;
+	height: 2.5rem;
+	min-width: 40px;
+	min-height: 40px;
+	border-radius: 50%;
+	border: 1px solid rgba(255, 255, 255, 0.78);
+	background-color: transparent;
+	color: var(--zfb-white);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.zfb-intl-back-icon svg {
+	width: 38%;
+	height: 38%;
+	display: block;
+}
+
+.zfb-intl button.zfb-intl-back:hover .zfb-intl-back-icon,
+.zfb-intl button.zfb-intl-back:focus-visible .zfb-intl-back-icon {
+	background-color: var(--zfb-white);
+	border-color: var(--zfb-white);
+	color: #1f2937;
+}
+
+/* =============================================================================
+   4. DESKTOP (>= 1025px)
+   ============================================================================= */
+@media (min-width: 1025px) {
+	.zfb-intl {
+		padding-block: 3.5rem 4rem;
+	}
+
+	.zfb-intl-header {
+		margin-bottom: 2.5rem;
+	}
+
+	.zfb-intl-shell {
+		padding: 1.25rem;
+	}
+
+	.zfb-intl-stage {
+		height: 38rem;
+	}
+
+	.zfb-intl-card {
+		inset: 1.25rem 1.25rem 1.25rem auto;
+		width: 23rem;
+		transform: translateX(28px);
+	}
+
+	.zfb-intl-stage.is-zoomed .zfb-intl-card {
+		transform: translateX(0);
+	}
+}
+
+/* =============================================================================
+   5. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-intl-header {
+		max-width: clamp(48rem, 48vw, 72rem);
+		margin-bottom: clamp(2.75rem, 2.8vw, 4.5rem);
+	}
+
+	.zfb-intl-desc {
+		font-size: clamp(1.125rem, 1.05vw, 1.6rem);
+	}
+
+	.zfb-intl-shell {
+		padding: clamp(1.25rem, 1.3vw, 2rem);
+	}
+
+	.zfb-intl-stage {
+		height: clamp(42rem, 42vw, 62rem);
+	}
+
+	.zfb-intl button.zfb-intl-pin {
+		width: clamp(3rem, 2.8vw, 4.25rem);
+		height: clamp(3rem, 2.8vw, 4.25rem);
+	}
+
+	.zfb-intl-card {
+		width: clamp(25rem, 25vw, 38rem);
+	}
+
+	.zfb-intl-card-glass {
+		padding: clamp(1.75rem, 1.8vw, 2.75rem);
+	}
+
+	.zfb-intl-card-title {
+		font-size: clamp(1.75rem, 1.65vw, 2.5rem);
+	}
+
+	.zfb-intl-card-desc {
+		font-size: clamp(1rem, 0.95vw, 1.45rem);
+	}
+
+	.zfb-intl button.zfb-intl-back {
+		font-size: clamp(1rem, 0.95vw, 1.4rem);
+	}
+
+	.zfb-intl-back-icon {
+		width: clamp(2.75rem, 2.6vw, 3.75rem);
+		height: clamp(2.75rem, 2.6vw, 3.75rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-intl-canvas,
+	.zfb-intl-card,
+	.zfb-intl button.zfb-intl-pin {
+		transition: none;
+	}
+}
