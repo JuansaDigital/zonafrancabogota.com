@@ -47,47 +47,30 @@
 		opacity var(--zfb-cta-shapes-duration, 850ms) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Cápsula 1: horizontal superior izquierda */
-.zfb-cta-shape-1 {
-	top: -12%;
-	left: -4%;
-	width: 30%;
-	height: 24%;
-	background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.18) 100%);
-	transform: translate3d(-45%, 0, 0);
-}
-
-/* Cápsula 2: diagonal superior derecha (-45deg) */
-.zfb-cta-shape-2 {
-	top: -18%;
-	right: 16%;
-	width: 24%;
-	height: 22%;
-	background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 100%);
-	transform: rotate(-45deg) translate3d(55%, 0, 0);
-	transition-delay: 80ms;
-}
-
-/* Cápsula 3: diagonal larga central derecha (-45deg) */
-.zfb-cta-shape-3 {
-	top: 16%;
-	right: 2%;
-	width: 36%;
-	height: 23%;
-	background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 100%);
-	transform: rotate(-45deg) translate3d(65%, 0, 0);
-	transition-delay: 140ms;
-}
-
-/* Cápsula 4: horizontal inferior derecha */
+/* Cápsulas en MÓVIL (<= 767px): 2 diagonales sutiles en la esquina superior izquierda */
+.zfb-cta-shape-1,
 .zfb-cta-shape-4 {
-	bottom: -14%;
-	right: -4%;
-	width: 28%;
-	height: 36%;
-	background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.02) 100%);
-	transform: translate3d(45%, 0, 0);
-	transition-delay: 200ms;
+	display: none;
+}
+
+.zfb-cta-shape-2 {
+	top: -10%;
+	left: -18%;
+	width: 72%;
+	height: 22%;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 100%);
+	transform: rotate(-45deg) translate3d(-45%, 0, 0);
+	transition-delay: 60ms;
+}
+
+.zfb-cta-shape-3 {
+	top: 18%;
+	left: -24%;
+	width: 96%;
+	height: 24%;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.01) 100%);
+	transform: rotate(-45deg) translate3d(-55%, 0, 0);
+	transition-delay: 140ms;
 }
 
 /* Estado final al entrar en pantalla (scroll) */
@@ -242,6 +225,17 @@
 	display: block;
 }
 
+@media (max-width: 767px) {
+	.zfb-cta-card.is-no-roll-mobile .zfb-cta-btn-roll::after {
+		display: none;
+	}
+
+	.zfb-cta-card.is-no-roll-mobile a.zfb-cta-btn:hover .zfb-cta-btn-roll-inner,
+	.zfb-cta-card.is-no-roll-mobile a.zfb-cta-btn:focus-visible .zfb-cta-btn-roll-inner {
+		transform: none;
+	}
+}
+
 /* =============================================================================
    4. TABLET (>= 768px) Y DESKTOP (>= 1025px)
    ============================================================================= */
@@ -249,6 +243,53 @@
 	.zfb-cta-card {
 		min-height: 25rem;
 		padding: 3.5rem 3rem;
+	}
+
+	/* 4 Cápsulas en Tablet / Desktop / Widescreen */
+	.zfb-cta-shape-1,
+	.zfb-cta-shape-4 {
+		display: block;
+	}
+
+	.zfb-cta-shape-1 {
+		top: -14%;
+		left: -3%;
+		width: 29%;
+		height: 24%;
+		background: linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.16) 100%);
+		transform: translate3d(-45%, 0, 0);
+	}
+
+	.zfb-cta-shape-2 {
+		top: -16%;
+		left: auto;
+		right: 17%;
+		width: 22%;
+		height: 26%;
+		background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.02) 100%);
+		transform: rotate(-45deg) translate3d(55%, 0, 0);
+		transition-delay: 80ms;
+	}
+
+	.zfb-cta-shape-3 {
+		top: 22%;
+		left: auto;
+		right: 3%;
+		width: 34%;
+		height: 26%;
+		background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.01) 100%);
+		transform: rotate(-45deg) translate3d(65%, 0, 0);
+		transition-delay: 140ms;
+	}
+
+	.zfb-cta-shape-4 {
+		bottom: -16%;
+		right: -3%;
+		width: 26%;
+		height: 38%;
+		background: linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.01) 100%);
+		transform: translate3d(45%, 0, 0);
+		transition-delay: 200ms;
 	}
 }
 

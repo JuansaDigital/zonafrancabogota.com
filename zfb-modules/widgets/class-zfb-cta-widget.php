@@ -497,6 +497,17 @@ final class CTA_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'enable_btn_roll_mobile',
+			[
+				'label'        => esc_html__( 'Animación text-roll en móvil', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+				'condition'    => [ 'enable_btn_roll' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
 			'btn_roll_duration',
 			[
 				'label'      => esc_html__( 'Velocidad de animación (ms)', 'zfb-modules' ),
@@ -526,15 +537,19 @@ final class CTA_Widget extends Widget_Base {
 		$btn_label     = (string) ( $settings['btn_label'] ?? '' );
 		$btn_url       = ! empty( $settings['btn_url']['url'] ) ? (string) $settings['btn_url']['url'] : '#';
 		$btn_target    = ! empty( $settings['btn_url']['is_external'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
-		$show_shapes   = 'yes' === ( $settings['show_shapes'] ?? 'yes' );
-		$enable_roll   = 'yes' === ( $settings['enable_btn_roll'] ?? 'yes' );
-		$is_editor     = \Elementor\Plugin::$instance->editor->is_edit_mode();
-		$card_classes  = 'zfb-cta-card';
+		$show_shapes        = 'yes' === ( $settings['show_shapes'] ?? 'yes' );
+		$enable_roll        = 'yes' === ( $settings['enable_btn_roll'] ?? 'yes' );
+		$enable_roll_mobile = 'yes' === ( $settings['enable_btn_roll_mobile'] ?? '' );
+		$is_editor          = \Elementor\Plugin::$instance->editor->is_edit_mode();
+		$card_classes       = 'zfb-cta-card';
 		if ( $is_editor ) {
 			$card_classes .= ' is-visible';
 		}
 		if ( ! $enable_roll ) {
 			$card_classes .= ' is-no-roll';
+		}
+		if ( ! $enable_roll_mobile ) {
+			$card_classes .= ' is-no-roll-mobile';
 		}
 		?>
 		<section class="zfb-module zfb-cta" data-zfb-unit="<?php echo esc_attr( $unit ); ?>">
