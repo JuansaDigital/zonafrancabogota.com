@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Widget Elementor: ZFB FundaciÃ³n (Tarjeta editorial sobre fotografÃ­a).
  *

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Widget de Elementor: ZFB CTA (General y Unidades de Negocio) con animaciÃ³n scroll de cÃ¡psulas
  * y botÃ³n bajo EstÃ¡ndar Universal ZFB (text-roll + controles completos).

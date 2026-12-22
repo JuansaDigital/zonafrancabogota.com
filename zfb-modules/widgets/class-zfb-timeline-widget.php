@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Widget Elementor: ZFB Timeline (LÃ­nea de tiempo histÃ³rica con stepper progresivo).
  *

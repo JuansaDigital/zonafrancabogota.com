@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Widget Elementor: ZFB EstadÃ­sticas (Estilos General y Negocios).
  *

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Widget de Elementor: ZFB Footer (Desktop 3 columnas + AcordeÃ³n MÃ³vil).
  *

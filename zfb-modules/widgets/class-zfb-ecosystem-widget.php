@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Widget Elementor: ZFB Ecosistema (AcordeÃ³n interactivo con temporizador).
  *

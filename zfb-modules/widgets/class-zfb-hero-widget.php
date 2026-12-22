@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Widget de Elementor: ZFB Hero Principal.
  * Incluye foto LCP optimizada, 3 cÃ¡psulas animadas de entrada, altura en vh/dvh

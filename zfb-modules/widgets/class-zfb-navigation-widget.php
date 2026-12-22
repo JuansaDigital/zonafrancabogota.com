@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Widget de Elementor: ZFB NavegaciÃ³n conectado a Apariencia -> MenÃºs de WordPress.
  * Soporta 3 niveles (Barra principal, Mega MenÃº de columnas con descripciÃ³n y Subenlaces)

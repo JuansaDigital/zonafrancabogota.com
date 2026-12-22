@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Widget Elementor: ZFB InternacionalizaciÃ³n (Mapa interactivo con zoom y panel Glassmorphism).
  *
