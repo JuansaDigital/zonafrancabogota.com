@@ -257,6 +257,16 @@ final class Plugin
 			['zfb-tokens'],
 			$gov_css_ver
 		);
+
+		$hc_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-hero-compact.css';
+		$hc_css_ver  = file_exists($hc_css_path) ? (string) filemtime($hc_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-hero-compact',
+			ZFB_MODULES_URL . 'assets/css/zfb-hero-compact.css',
+			['zfb-tokens'],
+			$hc_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -424,6 +434,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('governance')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-governance-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Governance_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('hero_compact')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-hero-compact-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Hero_Compact_Widget());
 		}
 	}
 

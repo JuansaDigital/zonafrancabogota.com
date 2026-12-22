@@ -1,0 +1,349 @@
+/**
+ * ZFB Hero Reducido v1 — Hero compacto en 4 estilos (Consultoría, Operador, PICIZ, Inmobiliario).
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ * Usa svh para evitar saltos al ocultar/mostrar la barra del navegador en móvil.
+ */
+
+.zfb-hc {
+	width: 100%;
+	padding: var(--zfb-margin-x-wide);
+}
+
+.zfb-hc-card {
+	position: relative;
+	width: 100%;
+	min-height: 68svh;
+	border-radius: var(--zfb-radius-l);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 2rem 1.5rem 2.25rem;
+	background-color: #0f172a;
+	isolation: isolate;
+}
+
+/* =============================================================================
+   1. MEDIOS DE FONDO (IMAGEN, VIDEO LOCAL, YOUTUBE) + OVERLAY
+   ============================================================================= */
+.zfb-hc-card > img.zfb-hc-bg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: center;
+	z-index: 0;
+	pointer-events: none;
+	user-select: none;
+}
+
+.zfb-hc-video-wrap {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.zfb-hc-video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.zfb-hc-yt-iframe {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 177.78vh;
+	min-width: 100%;
+	height: 56.25vw;
+	min-height: 100%;
+	transform: translate(-50%, -50%) scale(1.06);
+	border: 0;
+	pointer-events: none;
+}
+
+.zfb-hc-overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(
+		180deg,
+		rgba(1, 11, 24, 0.28) 0%,
+		rgba(1, 11, 24, 0.56) 55%,
+		rgba(1, 11, 24, 0.82) 100%
+	);
+	pointer-events: none;
+}
+
+/* =============================================================================
+   2. CONTENIDO TEXTUAL
+   ============================================================================= */
+.zfb-hc-content {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	max-width: 44rem;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1rem;
+}
+
+.zfb-hc-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-eyebrow);
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--zfb-white);
+	line-height: 1.3;
+}
+
+.zfb-hc-dot {
+	width: 0.55rem;
+	height: 0.55rem;
+	border-radius: 50%;
+	background-color: var(--zfb-hc-dot, var(--zfb-orange-500));
+	flex-shrink: 0;
+}
+
+.zfb-hc-title {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-display);
+	font-weight: 300;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	color: var(--zfb-white);
+}
+
+.zfb-hc-title-main {
+	color: var(--zfb-white);
+}
+
+.zfb-hc-title-accent {
+	color: var(--zfb-hc-accent-mobile, var(--zfb-white));
+}
+
+.zfb-hc-title-break {
+	display: block;
+}
+
+.zfb-hc-desc {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-m);
+	font-weight: 300;
+	line-height: 1.55;
+	color: rgba(255, 255, 255, 0.92);
+	max-width: 52ch;
+}
+
+/* =============================================================================
+   3. ESTILOS PRECONFIGURADOS (COLORES MÓVIL POR DEFECTO)
+   ============================================================================= */
+/* Estilo 1: Consultoría — punto naranja + acento naranja en móvil y PC */
+.zfb-hc--style-1 {
+	--zfb-hc-dot: #F16805;
+	--zfb-hc-accent-mobile: #F16805;
+	--zfb-hc-accent-desktop: #F16805;
+}
+
+/* Estilo 2: Usuario Operador — punto naranja + texto blanco en móvil y PC */
+.zfb-hc--style-2 {
+	--zfb-hc-dot: #F16805;
+	--zfb-hc-accent-mobile: #FFFFFF;
+	--zfb-hc-accent-desktop: #FFFFFF;
+}
+
+/* Estilo 3: PICIZ — acento blanco en móvil, naranja/ámbar en PC */
+.zfb-hc--style-3 {
+	--zfb-hc-dot: #F6A03B;
+	--zfb-hc-accent-mobile: #FFFFFF;
+	--zfb-hc-accent-desktop: #F6A03B;
+}
+
+/* Estilo 4: Gestor Inmobiliario — punto amarillo + acento blanco en móvil, amarillo en PC */
+.zfb-hc--style-4 {
+	--zfb-hc-dot: #F5D93F;
+	--zfb-hc-accent-mobile: #FFFFFF;
+	--zfb-hc-accent-desktop: #F5D93F;
+}
+
+/* =============================================================================
+   4. BOTÓN CTA OPCIONAL (ESTÁNDAR UNIVERSAL ZFB + TEXT-ROLL 700ms)
+   ============================================================================= */
+.zfb-hc a.zfb-hc-btn {
+	position: relative;
+	overflow: hidden;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	min-height: 52px;
+	margin-top: 0.5rem;
+	padding: 0.45rem 0.55rem 0.45rem 1.5rem;
+	background-color: var(--zfb-white);
+	color: var(--zfb-green-500);
+	border-radius: 9999px;
+	text-decoration: none;
+	font-family: var(--zfb-font-family);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.3;
+	transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.zfb-hc .zfb-hc-btn-roll {
+	position: relative;
+	display: inline-block;
+	height: 1.3em;
+	line-height: 1.3em;
+	overflow: visible;
+}
+
+.zfb-hc .zfb-hc-btn-roll-inner {
+	display: block;
+	height: 1.3em;
+	line-height: 1.3em;
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-hc .zfb-hc-btn-roll::after {
+	content: attr(data-text);
+	position: absolute;
+	left: 0;
+	top: 190%;
+	width: 100%;
+	height: 1.3em;
+	line-height: 1.3em;
+	color: inherit;
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	pointer-events: none;
+}
+
+.zfb-hc a.zfb-hc-btn:hover .zfb-hc-btn-roll-inner,
+.zfb-hc a.zfb-hc-btn:focus-visible .zfb-hc-btn-roll-inner,
+.zfb-hc a.zfb-hc-btn:hover .zfb-hc-btn-roll::after,
+.zfb-hc a.zfb-hc-btn:focus-visible .zfb-hc-btn-roll::after {
+	transform: translateY(-190%);
+}
+
+.zfb-hc.is-no-roll .zfb-hc-btn-roll::after {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.zfb-hc.is-no-roll-mobile .zfb-hc-btn-roll::after {
+		display: none;
+	}
+	.zfb-hc.is-no-roll-mobile a.zfb-hc-btn:hover .zfb-hc-btn-roll-inner {
+		transform: none;
+	}
+}
+
+.zfb-hc .zfb-hc-btn-icon {
+	width: 2.4em;
+	height: 2.4em;
+	border-radius: 50%;
+	background-color: var(--zfb-green-500);
+	color: var(--zfb-white);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.zfb-hc .zfb-hc-btn-icon svg {
+	width: 1.05em;
+	height: 1.05em;
+	display: block;
+}
+
+/* =============================================================================
+   5. TABLET (768px - 1024px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	.zfb-hc-card {
+		min-height: 54svh;
+		padding: 2.75rem 2.5rem 3rem;
+	}
+
+	.zfb-hc-overlay {
+		background: linear-gradient(
+			90deg,
+			rgba(1, 11, 24, 0.78) 0%,
+			rgba(1, 11, 24, 0.52) 48%,
+			rgba(1, 11, 24, 0.16) 100%
+		);
+	}
+
+	.zfb-hc-title-accent {
+		color: var(--zfb-hc-accent-desktop, var(--zfb-white));
+	}
+}
+
+/* =============================================================================
+   6. DESKTOP (1025px - 1919px)
+   ============================================================================= */
+@media (min-width: 1025px) {
+	.zfb-hc-card {
+		min-height: 52svh;
+		justify-content: center;
+		padding: 3.5rem 3.5rem;
+	}
+
+	.zfb-hc-content {
+		max-width: 46rem;
+		gap: 1.25rem;
+	}
+}
+
+/* =============================================================================
+   7. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-hc-card {
+		padding: clamp(4rem, 4.2vw, 6.5rem) clamp(4rem, 4.2vw, 6.5rem);
+	}
+
+	.zfb-hc-content {
+		max-width: clamp(48rem, 48vw, 72rem);
+		gap: clamp(1.25rem, 1.3vw, 2rem);
+	}
+
+	.zfb-hc-dot {
+		width: clamp(0.6rem, 0.55vw, 0.85rem);
+		height: clamp(0.6rem, 0.55vw, 0.85rem);
+	}
+
+	.zfb-hc-desc {
+		max-width: 56ch;
+	}
+
+	.zfb-hc a.zfb-hc-btn {
+		font-size: clamp(1rem, 0.92vw, 1.45rem);
+		padding: 0.45em 0.55em 0.45em 1.5em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-hc .zfb-hc-btn-roll-inner,
+	.zfb-hc .zfb-hc-btn-roll::after {
+		transition: none;
+	}
+	.zfb-hc .zfb-hc-btn-roll::after {
+		display: none;
+	}
+}

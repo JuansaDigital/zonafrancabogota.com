@@ -97,6 +97,12 @@ final class Admin_Panel {
 				'description' => __( 'Sección de Gobierno Corporativo con tarjetas de documentos por URL externa y selector de Informes de gestión por año.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'hero_compact' => [
+				'title'       => __( 'ZFB Hero Reducido v1', 'zfb-modules' ),
+				'category'    => __( 'Portada', 'zfb-modules' ),
+				'description' => __( 'Hero compacto en 4 estilos (Consultoría, Usuario Operador, PICIZ, Gestor Inmobiliario) con imagen, video o YouTube, altura crecible y colores responsivos.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 
