@@ -198,7 +198,8 @@
 }
 
 /* =============================================================================
-   3. DRAWER MÓVIL / TABLET MULTINIVEL (<= 1024px) — SLIDE DERECHA A IZQUIERDA
+   3. DRAWER MÓVIL / TABLET MULTINIVEL (<= 1024px)
+      Apertura principal: arriba -> abajo | Subniveles: derecha -> izquierda
    ============================================================================= */
 .zfb-nav-drawer {
 	position: fixed;
@@ -207,14 +208,14 @@
 	background: var(--zfb-white);
 	z-index: 89;
 	overflow: hidden;
-	transform: translateX(100%);
+	transform: translateY(-100%);
 	visibility: hidden;
 	pointer-events: none;
 	transition: transform var(--zfb-drawer-duration, 320ms) cubic-bezier(0.22, 1, 0.36, 1), visibility var(--zfb-drawer-duration, 320ms) ease;
 }
 
 .zfb-nav-drawer.is-open {
-	transform: translateX(0);
+	transform: translateY(0);
 	visibility: visible;
 	pointer-events: auto;
 }
