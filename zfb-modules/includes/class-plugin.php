@@ -29,9 +29,11 @@ final class Plugin
 	private function __construct()
 	{
 		require_once ZFB_MODULES_PATH . 'includes/class-admin-panel.php';
+		require_once ZFB_MODULES_PATH . 'includes/class-content-types.php';
 		if (is_admin()) {
 			new Admin_Panel();
 		}
+		new Content_Types();
 
 		if (!$this->is_compatible()) {
 			return;
@@ -45,6 +47,7 @@ final class Plugin
 		add_action('elementor/frontend/after_register_styles', [$this, 'register_styles']);
 		add_action('elementor/frontend/after_register_scripts', [$this, 'register_scripts']);
 		add_action('elementor/widgets/register', [$this, 'register_widgets']);
+		add_action('elementor/dynamic_tags/register', [$this, 'register_dynamic_tags']);
 	}
 
 	public function enqueue_brand_fonts(): void
@@ -283,6 +286,26 @@ final class Plugin
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-foundation-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Foundation_Widget());
 		}
+	}
+
+	public function register_dynamic_tags(\Elementor\Core\DynamicTags\Manager $dynamic_tags_manager): void
+	{
+		$dynamic_tags_manager->register_group(
+			'zfb-dynamic-fields',
+			[
+				'title' => esc_html__('ZFB Campos Dinámicos', 'zfb-modules'),
+			]
+		);
+
+		require_once ZFB_MODULES_PATH . 'includes/dynamic-tags/class-zfb-dynamic-text-tag.php';
+		require_once ZFB_MODULES_PATH . 'includes/dynamic-tags/class-zfb-dynamic-image-tag.php';
+		require_once ZFB_MODULES_PATH . 'includes/dynamic-tags/class-zfb-dynamic-url-tag.php';
+		require_once ZFB_MODULES_PATH . 'includes/dynamic-tags/class-zfb-dynamic-color-tag.php';
+
+		$dynamic_tags_manager->register(new \ZFB_Modules\Dynamic_Tags\Text_Tag());
+		$dynamic_tags_manager->register(new \ZFB_Modules\Dynamic_Tags\Image_Tag());
+		$dynamic_tags_manager->register(new \ZFB_Modules\Dynamic_Tags\Url_Tag());
+		$dynamic_tags_manager->register(new \ZFB_Modules\Dynamic_Tags\Color_Tag());
 	}
 
 	public function admin_notice_missing_elementor(): void
