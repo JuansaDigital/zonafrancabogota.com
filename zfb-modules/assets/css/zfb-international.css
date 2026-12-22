@@ -84,15 +84,15 @@
 
 /* Pines interactivos */
 .zfb-intl button.zfb-intl-pin {
-	width: 2.75rem;
-	height: 2.75rem;
-	min-width: 44px;
-	min-height: 44px;
+	width: 2.5rem;
+	height: 2.5rem;
+	min-width: 40px;
+	min-height: 40px;
 	padding: 0 !important;
 	border-radius: 50% !important;
 	background-color: var(--zfb-intl-pin-bg) !important;
-	border: 2px solid var(--zfb-white) !important;
-	box-shadow: 0 6px 18px rgba(0, 105, 55, 0.32) !important;
+	border: 0 !important;
+	box-shadow: 0 4px 12px rgba(0, 105, 55, 0.22) !important;
 	color: var(--zfb-white);
 	display: inline-flex;
 	align-items: center;
@@ -105,15 +105,15 @@
 }
 
 .zfb-intl button.zfb-intl-pin svg {
-	width: 50%;
-	height: 50%;
+	width: 48%;
+	height: 48%;
 	display: block;
 }
 
 .zfb-intl button.zfb-intl-pin:hover,
 .zfb-intl button.zfb-intl-pin:focus-visible {
 	transform: scale(1.12);
-	box-shadow: 0 10px 24px rgba(0, 105, 55, 0.45) !important;
+	box-shadow: 0 8px 20px rgba(0, 105, 55, 0.36) !important;
 }
 
 .zfb-intl-stage.is-zoomed button.zfb-intl-pin:not(.is-active) {
