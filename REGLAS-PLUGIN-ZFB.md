@@ -157,3 +157,24 @@ zfb-modules/
     └── js/
         └── (un JS por módulo si requiere interactividad)
 ```
+
+---
+
+## 7. Estándares de Desarrollo de Widgets (Aprendizajes consolidados)
+
+1. **Convivencia limpia con Elementor `Kit #8`:**
+   - Heredar siempre Colores Globales (`--e-global-color-*`) y Tipografía Global (`--e-global-typography-primary-font-family`, `Montserrat 300–700`) desde Elementor + `zfb-tokens.css`.
+   - Blindar `<button>` internos (hamburguesa, triggers, `< Volver`) contra el estilo global de botones del `Kit #8` usando `background: transparent !important; border: 0 !important; box-shadow: none !important;`, **pero nunca usar `!important` en `color`, `font-size` ni propiedades editables** desde la pestaña **Estilo**.
+   - Blindar botones hechos con `<a>` usando especificidad `.zfb-* a.clase` para que el color global de enlaces (`a { color: #006937 }`) no pise el texto blanco.
+2. **Controles completos (`Contenido` + `Estilo`) para Desktop y Móvil:**
+   - Todo control de color, tipografía o espaciado en **Estilo** debe cubrir tanto la variante Desktop como la variante Móvil/Tablet.
+   - Incluir controles de **velocidad de animación (ms)**, **espaciados móviles** y **tamaño de íconos** siempre que el módulo tenga micro-interacciones.
+3. **Full-Width + Escalado Proporcional en Widescreen (`≥ 1920px`):**
+   - Trabajar al `100%` del ancho sin efecto caja (usando `--zfb-margin-x` / `--zfb-margin-x-wide`).
+   - En `@media (min-width: 1920px)`, escalar textos, logos, botones, íconos y paddings proporcionalmente con `clamp(mín_rem, vw, máx_rem)` para monitores 2K/4K.
+4. **Micro-interacciones pulidas (CSS puro + JS vanilla):**
+   - Curva estándar `cubic-bezier(0.22, 1, 0.36, 1)` y soporte a `@media (prefers-reduced-motion: reduce)`.
+   - En botones/enlaces con animación *text-roll*, el `overflow: hidden` va en la píldora completa para que el texto recorra el padding superior e inferior sin cortes prematuros.
+5. **Despliegue y caché sin fricción:**
+   - Usar `filemtime()` en `wp_register_style` y `wp_register_script` para cache-busting automático.
+   - En cada cambio: validar sintaxis con `php -l`, limpiar caché (`wp elementor flush-css` + `wp cache flush`) y sincronizar con GitHub (`JuansaDigital/zonafrancabogota.com`).
