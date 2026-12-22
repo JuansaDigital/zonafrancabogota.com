@@ -255,6 +255,65 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
+		   CONTENIDO 3: TEMPORIZADOR AUTOMÁTICO
+		   ===================================================================== */
+		$this->start_controls_section(
+			'section_timer',
+			[
+				'label' => esc_html__( 'Temporizador automático', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		$this->add_control(
+			'autoplay',
+			[
+				'label'        => esc_html__( 'Cambio automático (Escritorio)', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->add_control(
+			'autoplay_mobile',
+			[
+				'label'        => esc_html__( 'Cambio automático en móvil', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+				'condition'    => [ 'autoplay' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'autoplay_duration',
+			[
+				'label'      => esc_html__( 'Duración del temporizador (segundos)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 's' ],
+				'range'      => [
+					's' => [ 'min' => 2, 'max' => 20, 'step' => 0.5 ],
+				],
+				'default'    => [ 'unit' => 's', 'size' => 6 ],
+				'condition'  => [ 'autoplay' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'pause_on_hover',
+			[
+				'label'        => esc_html__( 'Pausar al pasar el mouse', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'condition'    => [ 'autoplay' => 'yes' ],
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
 		   ESTILO 1: CONTENEDOR Y TRANSICIÓN
 		   ===================================================================== */
 		$this->start_controls_section(
@@ -403,10 +462,14 @@ class ZFB_Timeline_Widget extends Widget_Base {
 			return;
 		}
 
-		$heading     = (string) ( $settings['heading'] ?? '' );
-		$heading_tag = in_array( (string) ( $settings['heading_tag'] ?? 'h2' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['heading_tag'] : 'h2';
-		$description = (string) ( $settings['description'] ?? '' );
-		$total_eras  = count( $eras );
+		$heading       = (string) ( $settings['heading'] ?? '' );
+		$heading_tag   = in_array( (string) ( $settings['heading_tag'] ?? 'h2' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['heading_tag'] : 'h2';
+		$description   = (string) ( $settings['description'] ?? '' );
+		$autoplay      = 'yes' === ( $settings['autoplay'] ?? 'yes' );
+		$autoplay_mob  = 'yes' === ( $settings['autoplay_mobile'] ?? '' );
+		$duration_sec  = isset( $settings['autoplay_duration']['size'] ) ? max( 2, (float) $settings['autoplay_duration']['size'] ) : 6;
+		$duration_ms   = (int) round( $duration_sec * 1000 );
+		$pause_hover   = 'yes' === ( $settings['pause_on_hover'] ?? 'yes' );
 
 		$default_era1_imgs = [
 			1 => ZFB_MODULES_URL . 'assets/img/timeline-1993.webp',
@@ -421,7 +484,14 @@ class ZFB_Timeline_Widget extends Widget_Base {
 			'span'   => [ 'class' => [] ],
 		];
 		?>
-		<section class="zfb-module zfb-tl" data-zfb-timeline>
+		<section
+			class="zfb-module zfb-tl"
+			data-zfb-timeline
+			data-autoplay="<?php echo $autoplay ? '1' : '0'; ?>"
+			data-autoplay-mobile="<?php echo $autoplay_mob ? '1' : '0'; ?>"
+			data-duration="<?php echo esc_attr( (string) $duration_ms ); ?>"
+			data-pause-hover="<?php echo $pause_hover ? '1' : '0'; ?>"
+		>
 			<div class="zfb-tl-wrap">
 				<header class="zfb-tl-header">
 					<div class="zfb-tl-header-text">
@@ -489,8 +559,9 @@ class ZFB_Timeline_Widget extends Widget_Base {
 						</div>
 					</aside>
 
-					<!-- Paneles de etapas -->
+					<!-- Paneles de etapas (Carrusel horizontal continuo) -->
 					<div class="zfb-tl-panels">
+						<div class="zfb-tl-panels-track" data-tl-track>
 						<?php foreach ( $eras as $idx => $era ) : ?>
 							<?php
 							$is_first   = ( 0 === $idx );
@@ -515,7 +586,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 								class="zfb-tl-panel<?php echo $is_first ? ' is-active' : ''; ?>"
 								data-tl-panel="<?php echo esc_attr( (string) $idx ); ?>"
 								data-era-range="<?php echo esc_attr( (string) ( $era['era_range'] ?? '' ) ); ?>"
-								<?php echo $is_first ? '' : 'hidden'; ?>
+								aria-hidden="<?php echo $is_first ? 'false' : 'true'; ?>"
 							>
 								<?php if ( ! empty( $era['era_title'] ) ) : ?>
 									<h3 class="zfb-tl-era-title"><?php echo esc_html( (string) $era['era_title'] ); ?></h3>
@@ -554,6 +625,7 @@ class ZFB_Timeline_Widget extends Widget_Base {
 								</div>
 							</div>
 						<?php endforeach; ?>
+						</div>
 					</div>
 				</div>
 			</div>

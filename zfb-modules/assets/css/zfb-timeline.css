@@ -98,6 +98,24 @@
 	gap: 2rem;
 }
 
+.zfb-tl-panels {
+	width: 100%;
+	overflow: hidden;
+}
+
+.zfb-tl-panels-track {
+	display: flex;
+	width: 100%;
+	transition: transform var(--zfb-tl-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	will-change: transform;
+}
+
+.zfb-tl-panel {
+	flex: 0 0 100%;
+	width: 100%;
+	min-width: 0;
+}
+
 .zfb-tl-era-title {
 	margin: 0 0 1.25rem;
 	font-family: var(--zfb-font-family);
@@ -105,21 +123,6 @@
 	font-weight: 400;
 	line-height: 1.25;
 	color: var(--zfb-tl-accent);
-}
-
-.zfb-tl-panel.is-active {
-	animation: zfbTlFade var(--zfb-tl-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes zfbTlFade {
-	from {
-		opacity: 0;
-		transform: translateY(8px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
 }
 
 .zfb-tl-mobile-media {

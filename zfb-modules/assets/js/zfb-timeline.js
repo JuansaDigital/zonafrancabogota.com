@@ -1,5 +1,5 @@
 /**
- * ZFB Timeline — Navegación interactiva por etapas con stepper progresivo.
+ * ZFB Timeline — Carrusel horizontal continuo + stepper progresivo + temporizador configurable (6s).
  */
 (function () {
 	'use strict';
@@ -12,6 +12,7 @@
 
 		const steps = Array.from(root.querySelectorAll('[data-tl-step]'));
 		const panels = Array.from(root.querySelectorAll('[data-tl-panel]'));
+		const track = root.querySelector('[data-tl-track]');
 		const fill = root.querySelector('[data-tl-fill]');
 		const mobileRange = root.querySelector('[data-tl-mobile-range]');
 		const prevBtns = Array.from(root.querySelectorAll('[data-tl-prev]'));
@@ -21,14 +22,51 @@
 			return;
 		}
 
+		const autoplayDesktop = root.dataset.autoplay === '1';
+		const autoplayMobile = root.dataset.autoplayMobile === '1';
+		const duration = Math.max(2000, parseInt(root.dataset.duration || '6000', 10));
+		const pauseOnHover = root.dataset.pauseHover === '1';
+		const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const mobileMq = window.matchMedia('(max-width: 1024px)');
+
 		let activeIndex = 0;
+		let timerId = null;
+		let isPaused = false;
+
+		function shouldAutoplay() {
+			if (reduceMotion || !autoplayDesktop || steps.length < 2) {
+				return false;
+			}
+			return mobileMq.matches ? autoplayMobile : true;
+		}
+
+		function clearTimer() {
+			if (timerId !== null) {
+				window.clearTimeout(timerId);
+				timerId = null;
+			}
+		}
+
+		function scheduleNext() {
+			clearTimer();
+			if (!shouldAutoplay() || isPaused) {
+				return;
+			}
+			timerId = window.setTimeout(() => {
+				update((activeIndex + 1) % steps.length);
+			}, duration);
+		}
 
 		function update(index) {
-			activeIndex = Math.max(0, Math.min(steps.length - 1, index));
+			activeIndex = (index + steps.length) % steps.length;
 			const pct = steps.length > 1 ? (activeIndex / (steps.length - 1)) * 100 : 0;
 
 			if (fill) {
 				fill.style.setProperty('--zfb-tl-progress', pct + '%');
+			}
+
+			if (track) {
+				track.style.transform = 'translateX(-' + activeIndex * 100 + '%)';
 			}
 
 			steps.forEach((step, i) => {
@@ -45,18 +83,13 @@
 			panels.forEach((panel, i) => {
 				const isActive = i === activeIndex;
 				panel.classList.toggle('is-active', isActive);
-				panel.hidden = !isActive;
+				panel.setAttribute('aria-hidden', isActive ? 'false' : 'true');
 				if (isActive && mobileRange) {
 					mobileRange.textContent = panel.dataset.eraRange || '';
 				}
 			});
 
-			prevBtns.forEach((b) => {
-				b.disabled = activeIndex === 0;
-			});
-			nextBtns.forEach((b) => {
-				b.disabled = activeIndex === steps.length - 1;
-			});
+			scheduleNext();
 		}
 
 		steps.forEach((step, i) => {
@@ -72,6 +105,21 @@
 		nextBtns.forEach((b) => {
 			b.addEventListener('click', () => update(activeIndex + 1));
 		});
+
+		if (pauseOnHover) {
+			root.addEventListener('mouseenter', () => {
+				isPaused = true;
+				clearTimer();
+			});
+			root.addEventListener('mouseleave', () => {
+				isPaused = false;
+				scheduleNext();
+			});
+		}
+
+		if (mobileMq.addEventListener) {
+			mobileMq.addEventListener('change', () => scheduleNext());
+		}
 
 		update(0);
 	}
