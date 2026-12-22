@@ -1,0 +1,373 @@
+/**
+ * ZFB Hero Principal — Estilos aislados (.zfb-hero*)
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (≤767, 768–1024, 1025–1919, ≥1920).
+ * Altura en vh/dvh, cápsulas animadas de entrada, Glassmorphism en móvil y sólido blanco en desktop.
+ */
+
+.zfb-hero {
+	width: 100%;
+	padding-block: 0.75rem 1.25rem;
+}
+
+.zfb-hero-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+.zfb-hero-card {
+	position: relative;
+	width: 100%;
+	min-height: 74vh;
+	min-height: 74dvh;
+	border-radius: var(--zfb-radius-l);
+	padding: 2.25rem 1.5rem 2rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	overflow: hidden;
+	background-color: var(--zfb-navy-900);
+}
+
+.zfb-hero-bg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	z-index: 0;
+}
+
+.zfb-hero-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		180deg,
+		rgba(1, 11, 24, 0.42) 0%,
+		rgba(1, 11, 24, 0.32) 45%,
+		rgba(1, 11, 24, 0.68) 100%
+	);
+	z-index: 1;
+	pointer-events: none;
+}
+
+/* =============================================================================
+   1. CÁPSULAS DE MARCA ANIMADAS DE ENTRADA
+   ============================================================================= */
+.zfb-hero-shapes {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.zfb-hero-shape {
+	position: absolute;
+	border-radius: 9999px;
+	opacity: 0;
+	will-change: transform, opacity;
+	transition:
+		transform var(--zfb-hero-shapes-duration, 900ms) cubic-bezier(0.22, 1, 0.36, 1),
+		opacity var(--zfb-hero-shapes-duration, 900ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* En MÓVIL: cápsula diagonal amarilla ZF cruzando detrás del texto */
+.zfb-hero-shape-1,
+.zfb-hero-shape-3 {
+	display: none;
+}
+
+.zfb-hero-shape-2 {
+	bottom: 8%;
+	left: -12%;
+	width: 108%;
+	height: 44%;
+	background: linear-gradient(90deg, rgba(245, 217, 63, 0.48) 0%, rgba(245, 217, 63, 0.08) 100%);
+	transform: rotate(-45deg) translate3d(-45%, 0, 0);
+}
+
+.zfb-hero-card.is-visible .zfb-hero-shape-2 {
+	opacity: 1;
+	transform: rotate(-45deg) translate3d(0, 0, 0);
+}
+
+/* =============================================================================
+   2. CONTENIDO DEL HERO
+   ============================================================================= */
+.zfb-hero-content {
+	position: relative;
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	flex: 1;
+	gap: 2rem;
+	max-width: 46rem;
+}
+
+.zfb-hero-title {
+	margin: 0 0 1.25rem;
+	font-size: var(--zfb-text-display);
+	font-weight: 400;
+	line-height: 1.12;
+	letter-spacing: -0.025em;
+	color: var(--zfb-white);
+}
+
+.zfb-hero-title-main,
+.zfb-hero-title-accent {
+	display: block;
+}
+
+.zfb-hero-title-accent {
+	color: var(--e-global-color-accent, var(--zfb-yellow-500));
+}
+
+.zfb-hero-desc {
+	margin: 0;
+	font-size: var(--zfb-text-body-m);
+	font-weight: 300;
+	line-height: 1.55;
+	color: rgba(255, 255, 255, 0.94);
+	max-width: 46ch;
+}
+
+/* =============================================================================
+   3. BOTÓN HERO — MÓVIL: GLASSMORPHISM | DESKTOP: SÓLIDO BLANCO + TEXT-ROLL
+   ============================================================================= */
+.zfb-hero a.zfb-hero-btn {
+	position: relative;
+	overflow: hidden;
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.25rem;
+	width: 100%;
+	min-height: 54px;
+	padding: 0.5rem 0.625rem 0.5rem 1.5rem;
+	background-color: rgba(255, 255, 255, 0.14);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: 1px solid rgba(255, 255, 255, 0.45);
+	color: var(--zfb-white);
+	border-radius: 9999px;
+	text-decoration: none;
+	font-family: var(--zfb-font-family);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.3;
+	transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.zfb-hero .zfb-hero-btn-roll {
+	position: relative;
+	display: inline-block;
+	height: 1.3em;
+	line-height: 1.3em;
+	overflow: visible;
+}
+
+.zfb-hero .zfb-hero-btn-roll-inner {
+	display: block;
+	height: 1.3em;
+	line-height: 1.3em;
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 300ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-hero .zfb-hero-btn-roll::after {
+	content: attr(data-text);
+	position: absolute;
+	left: 0;
+	top: 190%;
+	width: 100%;
+	height: 1.3em;
+	line-height: 1.3em;
+	color: var(--zfb-btn-hover-color, currentColor);
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 300ms) cubic-bezier(0.22, 1, 0.36, 1);
+	pointer-events: none;
+}
+
+.zfb-hero a.zfb-hero-btn:hover .zfb-hero-btn-roll-inner,
+.zfb-hero a.zfb-hero-btn:focus-visible .zfb-hero-btn-roll-inner,
+.zfb-hero a.zfb-hero-btn:hover .zfb-hero-btn-roll::after,
+.zfb-hero a.zfb-hero-btn:focus-visible .zfb-hero-btn-roll::after {
+	transform: translateY(-190%);
+}
+
+.zfb-hero-card.is-no-roll .zfb-hero-btn-roll::after {
+	display: none;
+}
+
+.zfb-hero-card.is-no-roll a.zfb-hero-btn:hover .zfb-hero-btn-roll-inner,
+.zfb-hero-card.is-no-roll a.zfb-hero-btn:focus-visible .zfb-hero-btn-roll-inner {
+	transform: none;
+}
+
+@media (max-width: 767px) {
+	.zfb-hero-card.is-no-roll-mobile .zfb-hero-btn-roll::after {
+		display: none;
+	}
+
+	.zfb-hero-card.is-no-roll-mobile a.zfb-hero-btn:hover .zfb-hero-btn-roll-inner,
+	.zfb-hero-card.is-no-roll-mobile a.zfb-hero-btn:focus-visible .zfb-hero-btn-roll-inner {
+		transform: none;
+	}
+}
+
+.zfb-hero .zfb-hero-btn-icon {
+	width: 2.4em;
+	height: 2.4em;
+	border-radius: 50%;
+	background-color: var(--zfb-white);
+	color: var(--e-global-color-primary, var(--zfb-green-500));
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.zfb-hero .zfb-hero-btn-icon svg {
+	width: 1.05em;
+	height: 1.05em;
+	display: block;
+}
+
+/* =============================================================================
+   4. TABLET (>= 768px) Y DESKTOP (>= 1025px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	.zfb-hero-card {
+		min-height: 78vh;
+		min-height: 78dvh;
+		padding: 4rem 3.5rem 3.5rem;
+		justify-content: flex-end;
+	}
+
+	.zfb-hero-overlay {
+		background: linear-gradient(
+			180deg,
+			rgba(1, 11, 24, 0.08) 0%,
+			rgba(1, 11, 24, 0.34) 52%,
+			rgba(1, 11, 24, 0.72) 100%
+		);
+	}
+
+	.zfb-hero-content {
+		flex: 0 1 auto;
+		justify-content: flex-end;
+		gap: 2rem;
+	}
+
+	/* 3 Cápsulas en Desktop */
+	.zfb-hero-shape-1,
+	.zfb-hero-shape-3 {
+		display: block;
+	}
+
+	.zfb-hero-shape-1 {
+		top: -18%;
+		left: 2%;
+		width: 26%;
+		height: 28%;
+		background: linear-gradient(135deg, rgba(0, 105, 55, 0.42) 0%, rgba(0, 105, 55, 0.04) 100%);
+		transform: rotate(45deg) translate3d(-45%, -35%, 0);
+	}
+
+	.zfb-hero-shape-2 {
+		top: 22%;
+		bottom: auto;
+		left: auto;
+		right: -6%;
+		width: 34%;
+		height: 22%;
+		background: linear-gradient(90deg, rgba(245, 217, 63, 0.48) 0%, rgba(245, 217, 63, 0.06) 100%);
+		transform: rotate(-45deg) translate3d(55%, 0, 0);
+		transition-delay: 100ms;
+	}
+
+	.zfb-hero-shape-3 {
+		bottom: 4%;
+		right: -4%;
+		width: 38%;
+		height: 26%;
+		background: linear-gradient(90deg, rgba(0, 105, 55, 0.48) 0%, rgba(0, 105, 55, 0.06) 100%);
+		transform: translate3d(45%, 0, 0);
+		transition-delay: 180ms;
+	}
+
+	.zfb-hero-card.is-visible .zfb-hero-shape-1 {
+		opacity: 1;
+		transform: rotate(45deg) translate3d(0, 0, 0);
+	}
+
+	.zfb-hero-card.is-visible .zfb-hero-shape-3 {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+
+	/* Botón sólido blanco en Desktop */
+	.zfb-hero a.zfb-hero-btn {
+		width: auto;
+		align-self: flex-start;
+		background-color: var(--zfb-white);
+		border-color: transparent;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		color: var(--e-global-color-primary, var(--zfb-green-500));
+	}
+
+	.zfb-hero a.zfb-hero-btn:hover,
+	.zfb-hero a.zfb-hero-btn:focus-visible {
+		background-color: var(--zfb-gray-100);
+		color: var(--zfb-btn-hover-color, var(--zfb-green-600));
+	}
+
+	.zfb-hero .zfb-hero-btn-icon {
+		background-color: var(--e-global-color-primary, var(--zfb-green-500));
+		color: var(--zfb-white);
+	}
+}
+
+/* =============================================================================
+   5. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-hero-card {
+		padding: clamp(4.5rem, 4.5vw, 7rem) clamp(4rem, 4.2vw, 7rem);
+	}
+
+	.zfb-hero-content {
+		max-width: clamp(46rem, 46vw, 72rem);
+	}
+
+	.zfb-hero a.zfb-hero-btn {
+		font-size: clamp(1rem, 0.92vw, 1.45rem);
+		padding: 0.45em 0.55em 0.45em 1.5em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-hero-shape {
+		opacity: 1;
+		transition: none;
+	}
+	.zfb-hero-shape-1 {
+		transform: rotate(45deg);
+	}
+	.zfb-hero-shape-2 {
+		transform: rotate(-45deg);
+	}
+	.zfb-hero-shape-3 {
+		transform: none;
+	}
+	.zfb-hero .zfb-hero-btn-roll-inner,
+	.zfb-hero .zfb-hero-btn-roll::after {
+		transition: none;
+	}
+	.zfb-hero .zfb-hero-btn-roll::after {
+		display: none;
+	}
+}

@@ -173,9 +173,11 @@ zfb-modules/
    - Trabajar al `100%` del ancho sin efecto caja (usando `--zfb-margin-x` / `--zfb-margin-x-wide`).
    - Incluir en **Estilo** de cada widget un selector de **Margen lateral** (`Default UI Kit`, `Wide`, `Hasta el borde / 0`) más un control deslizante responsive (**Margen horizontal manual**) para ajustar hasta el borde cuando se desee.
    - En `@media (min-width: 1920px)`, escalar textos, logos, botones, íconos y paddings proporcionalmente con `clamp(mín_rem, vw, máx_rem)` para monitores 2K/4K.
-4. **Micro-interacciones pulidas y Estándar Universal de Botones (CSS puro + JS vanilla):**
+4. **Micro-interacciones pulidas y Estándar Universal de Botones (Sección Base de `Biblioteca de componentes.pdf`):**
    - Curva estándar `cubic-bezier(0.22, 1, 0.36, 1)` y soporte a `@media (prefers-reduced-motion: reduce)`.
-   - **Todo botón creado en cualquier widget** debe incluir la animación vertical *text-roll* recortada al borde completo de la píldora (`overflow: hidden` en el botón, no pegado al texto), junto con sus controles completos en **Estilo**: **Tipografía**, **Colores Normal y Hover** (texto y fondo), **Padding (responsive)**, **Radio de borde**, **Velocidad de animación (ms)** y, si lleva ícono, **tamaño del círculo y de la flecha**.
+   - **Variantes oficiales de botón:** (a) Sólido Verde ZF (`#006937` + texto blanco), (b) Sólido Blanco (`#FFFFFF` + texto Verde ZF + círculo verde con flecha blanca `→`), (c) **Glassmorphism sobre foto** (`rgba(255,255,255,0.14)`, `backdrop-filter: blur(12px)`, borde `1px solid rgba(255,255,255,0.45)`, texto blanco + círculo blanco con flecha Verde ZF `→`).
+   - **Íconos SVG:** vectoriales inline (`stroke-width: 1.6`, `stroke-linecap: round`, `stroke-linejoin: round`) escalados en `em` (`2.4em` círculo / `1.05em` flecha) para mantener proporción en los 4 breakpoints.
+   - **Controles obligatorios en todo botón:** animación vertical *text-roll* recortada al borde de la píldora, **interruptor `Animación text-roll en móvil`** (apagado por defecto en `≤ 767px`), velocidad (ms), padding responsive, radio de borde, tipografía, colores Normal/Hover y tamaño del círculo + flecha.
 5. **Despliegue y caché sin fricción:**
    - Usar `filemtime()` en `wp_register_style` y `wp_register_script` para cache-busting automático.
    - En cada cambio: validar sintaxis con `php -l`, limpiar caché (`wp elementor flush-css` + `wp cache flush`) y sincronizar con GitHub (`JuansaDigital/zonafrancabogota.com`).

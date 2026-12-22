@@ -136,6 +136,16 @@ final class Plugin
 			['zfb-tokens'],
 			$cta_css_ver
 		);
+
+		$hero_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-hero.css';
+		$hero_css_ver  = file_exists($hero_css_path) ? (string) filemtime($hero_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-hero',
+			ZFB_MODULES_URL . 'assets/css/zfb-hero.css',
+			['zfb-tokens'],
+			$hero_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -172,6 +182,17 @@ final class Plugin
 			$cta_js_ver,
 			true
 		);
+
+		$hero_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-hero.js';
+		$hero_js_ver  = file_exists($hero_js_path) ? (string) filemtime($hero_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-hero',
+			ZFB_MODULES_URL . 'assets/js/zfb-hero.js',
+			[],
+			$hero_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -179,6 +200,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('navigation')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-navigation-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\Navigation_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('hero')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-hero-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\Hero_Widget());
 		}
 
 		if (Admin_Panel::is_module_enabled('footer')) {

@@ -37,6 +37,12 @@ final class Admin_Panel {
 				'description' => __( 'Barra superior, navbar con logo, mega menú de 4 columnas para Unidades de negocio y cajón móvil multinivel.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'hero' => [
+				'title'       => __( 'ZFB Hero', 'zfb-modules' ),
+				'category'    => __( 'Portada', 'zfb-modules' ),
+				'description' => __( 'Hero principal con foto optimizada, altura en vh/dvh, cápsulas animadas de entrada y botón Glassmorphism en móvil.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 			'footer' => [
 				'title'       => __( 'ZFB Footer', 'zfb-modules' ),
 				'category'    => __( 'Estructura', 'zfb-modules' ),
