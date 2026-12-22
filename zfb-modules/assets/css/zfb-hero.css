@@ -17,10 +17,10 @@
 .zfb-hero-card {
 	position: relative;
 	width: 100%;
-	min-height: 74vh;
-	min-height: 74dvh;
+	min-height: 64vh;
+	min-height: 64svh;
 	border-radius: var(--zfb-radius-l);
-	padding: 2.25rem 1.5rem 2rem;
+	padding: 2rem 1.25rem 1.75rem;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
@@ -109,9 +109,9 @@
 
 .zfb-hero-title {
 	margin: 0 0 1.25rem;
-	font-size: var(--zfb-text-display);
-	font-weight: 400;
-	line-height: 1.12;
+	font-size: clamp(2.125rem, 8.5vw, 2.75rem);
+	font-weight: 300;
+	line-height: 1.15;
 	letter-spacing: -0.025em;
 	color: var(--zfb-white);
 }
@@ -127,7 +127,7 @@
 
 .zfb-hero-desc {
 	margin: 0;
-	font-size: var(--zfb-text-body-m);
+	font-size: 1.0625rem;
 	font-weight: 300;
 	line-height: 1.55;
 	color: rgba(255, 255, 255, 0.94);
@@ -142,9 +142,10 @@
 	overflow: hidden;
 	display: inline-flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 1.25rem;
-	width: 100%;
+	justify-content: center;
+	align-self: flex-start;
+	gap: 1rem;
+	width: auto;
 	min-height: 54px;
 	padding: 0.5rem 0.625rem 0.5rem 1.5rem;
 	background-color: rgba(255, 255, 255, 0.14);
@@ -242,9 +243,19 @@
 @media (min-width: 768px) {
 	.zfb-hero-card {
 		min-height: 78vh;
-		min-height: 78dvh;
+		min-height: 78svh;
 		padding: 4rem 3.5rem 3.5rem;
 		justify-content: flex-end;
+	}
+
+	.zfb-hero-title {
+		font-size: var(--zfb-text-display);
+		font-weight: 400;
+		line-height: 1.12;
+	}
+
+	.zfb-hero-desc {
+		font-size: var(--zfb-text-body-m);
 	}
 
 	.zfb-hero-overlay {
