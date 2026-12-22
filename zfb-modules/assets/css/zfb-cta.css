@@ -1,0 +1,309 @@
+/**
+ * ZFB CTA — Estilos aislados (.zfb-cta*)
+ * Soporta 5 Unidades de Negocio ([data-zfb-unit]), animación scroll de 4 cápsulas
+ * y botón bajo Estándar Universal ZFB (text-roll recortado al borde de la píldora).
+ */
+
+.zfb-cta {
+	width: 100%;
+}
+
+.zfb-cta-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x);
+}
+
+.zfb-cta-card {
+	position: relative;
+	width: 100%;
+	min-height: 22rem;
+	background-color: var(--zfb-unit-bg, var(--e-global-color-primary, var(--zfb-green-500)));
+	color: var(--zfb-unit-content, var(--zfb-white));
+	border-radius: var(--zfb-radius-l);
+	padding: 2.5rem 1.75rem;
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+}
+
+/* =============================================================================
+   1. FORMAS GEOMÉTRICAS ANIMADAS DE FONDO (4 CÁPSULAS ZFB)
+   ============================================================================= */
+.zfb-cta-shapes {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+	z-index: 0;
+}
+
+.zfb-cta-shape {
+	position: absolute;
+	border-radius: 9999px;
+	opacity: 0;
+	will-change: transform, opacity;
+	transition:
+		transform var(--zfb-cta-shapes-duration, 850ms) cubic-bezier(0.22, 1, 0.36, 1),
+		opacity var(--zfb-cta-shapes-duration, 850ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cápsula 1: horizontal superior izquierda */
+.zfb-cta-shape-1 {
+	top: -12%;
+	left: -4%;
+	width: 30%;
+	height: 24%;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.18) 100%);
+	transform: translate3d(-45%, 0, 0);
+}
+
+/* Cápsula 2: diagonal superior derecha (-45deg) */
+.zfb-cta-shape-2 {
+	top: -18%;
+	right: 16%;
+	width: 24%;
+	height: 22%;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 100%);
+	transform: rotate(-45deg) translate3d(55%, 0, 0);
+	transition-delay: 80ms;
+}
+
+/* Cápsula 3: diagonal larga central derecha (-45deg) */
+.zfb-cta-shape-3 {
+	top: 16%;
+	right: 2%;
+	width: 36%;
+	height: 23%;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 100%);
+	transform: rotate(-45deg) translate3d(65%, 0, 0);
+	transition-delay: 140ms;
+}
+
+/* Cápsula 4: horizontal inferior derecha */
+.zfb-cta-shape-4 {
+	bottom: -14%;
+	right: -4%;
+	width: 28%;
+	height: 36%;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.02) 100%);
+	transform: translate3d(45%, 0, 0);
+	transition-delay: 200ms;
+}
+
+/* Estado final al entrar en pantalla (scroll) */
+.zfb-cta-card.is-visible .zfb-cta-shape-1 {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+.zfb-cta-card.is-visible .zfb-cta-shape-2 {
+	opacity: 1;
+	transform: rotate(-45deg) translate3d(0, 0, 0);
+}
+
+.zfb-cta-card.is-visible .zfb-cta-shape-3 {
+	opacity: 1;
+	transform: rotate(-45deg) translate3d(0, 0, 0);
+}
+
+.zfb-cta-card.is-visible .zfb-cta-shape-4 {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+/* =============================================================================
+   2. CONTENIDO TEXTUAL
+   ============================================================================= */
+.zfb-cta-content {
+	position: relative;
+	z-index: 1;
+	max-width: 44rem;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.zfb-cta-title {
+	margin: 0 0 0.875rem;
+	font-size: var(--zfb-text-display);
+	font-weight: 400;
+	line-height: 1.15;
+	letter-spacing: -0.025em;
+	color: var(--zfb-white);
+}
+
+.zfb-cta-title-main,
+.zfb-cta-title-accent {
+	display: block;
+}
+
+.zfb-cta-title-accent {
+	color: var(--zfb-unit-accent, var(--e-global-color-accent, var(--zfb-yellow-500)));
+}
+
+.zfb-cta-subtitle {
+	margin: 0 0 2rem;
+	font-size: var(--zfb-text-body-m);
+	font-weight: 300;
+	line-height: 1.5;
+	color: rgba(255, 255, 255, 0.92);
+	max-width: 48ch;
+}
+
+/* =============================================================================
+   3. BOTÓN CTA (ESTÁNDAR UNIVERSAL ZFB: TEXT-ROLL + CÍRCULO FLECHA)
+   ============================================================================= */
+.zfb-cta a.zfb-cta-btn {
+	position: relative;
+	overflow: hidden;
+	display: inline-flex;
+	align-items: center;
+	gap: 1rem;
+	min-height: 48px;
+	padding: 0.45rem 0.5rem 0.45rem 1.5rem;
+	background-color: var(--zfb-white);
+	color: var(--zfb-unit-bg, var(--e-global-color-primary, var(--zfb-green-500)));
+	border-radius: 9999px;
+	text-decoration: none;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-s);
+	font-weight: 600;
+	line-height: 1.3;
+	transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.zfb-cta a.zfb-cta-btn:hover,
+.zfb-cta a.zfb-cta-btn:focus-visible {
+	background-color: var(--zfb-gray-100);
+	color: var(--zfb-btn-hover-color, var(--zfb-unit-bg, var(--zfb-green-600)));
+}
+
+.zfb-cta .zfb-cta-btn-roll {
+	position: relative;
+	display: inline-block;
+	height: 1.3em;
+	line-height: 1.3em;
+	overflow: visible;
+}
+
+.zfb-cta .zfb-cta-btn-roll-inner {
+	display: block;
+	height: 1.3em;
+	line-height: 1.3em;
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 300ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-cta .zfb-cta-btn-roll::after {
+	content: attr(data-text);
+	position: absolute;
+	left: 0;
+	top: 190%;
+	width: 100%;
+	height: 1.3em;
+	line-height: 1.3em;
+	color: var(--zfb-btn-hover-color, var(--zfb-unit-bg, var(--zfb-green-600)));
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 300ms) cubic-bezier(0.22, 1, 0.36, 1);
+	pointer-events: none;
+}
+
+.zfb-cta a.zfb-cta-btn:hover .zfb-cta-btn-roll-inner,
+.zfb-cta a.zfb-cta-btn:focus-visible .zfb-cta-btn-roll-inner,
+.zfb-cta a.zfb-cta-btn:hover .zfb-cta-btn-roll::after,
+.zfb-cta a.zfb-cta-btn:focus-visible .zfb-cta-btn-roll::after {
+	transform: translateY(-190%);
+}
+
+.zfb-cta-card.is-no-roll .zfb-cta-btn-roll::after {
+	display: none;
+}
+
+.zfb-cta-card.is-no-roll a.zfb-cta-btn:hover .zfb-cta-btn-roll-inner,
+.zfb-cta-card.is-no-roll a.zfb-cta-btn:focus-visible .zfb-cta-btn-roll-inner {
+	transform: none;
+}
+
+.zfb-cta .zfb-cta-btn-icon {
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background-color: var(--zfb-unit-bg, var(--e-global-color-primary, var(--zfb-green-500)));
+	color: var(--zfb-white);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-cta a.zfb-cta-btn:hover .zfb-cta-btn-icon {
+	transform: translateX(2px);
+}
+
+/* =============================================================================
+   4. TABLET (>= 768px) Y DESKTOP (>= 1025px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	.zfb-cta-card {
+		min-height: 25rem;
+		padding: 3.5rem 3rem;
+	}
+}
+
+@media (min-width: 1025px) {
+	.zfb-cta-card {
+		min-height: 28rem;
+		padding: 4.5rem 4.25rem;
+	}
+
+	.zfb-cta-subtitle {
+		margin-bottom: 2.5rem;
+	}
+}
+
+/* =============================================================================
+   5. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-cta-card {
+		min-height: clamp(28rem, 26vw, 42rem);
+		padding: clamp(4.5rem, 4.2vw, 7rem) clamp(4.25rem, 4.5vw, 7.5rem);
+	}
+
+	.zfb-cta-content {
+		max-width: clamp(44rem, 44vw, 68rem);
+	}
+
+	.zfb-cta a.zfb-cta-btn {
+		font-size: clamp(1rem, 0.92vw, 1.45rem);
+		padding: 0.45em 0.55em 0.45em 1.5em;
+	}
+
+	.zfb-cta .zfb-cta-btn-icon {
+		width: clamp(38px, 2.4vw, 54px);
+		height: clamp(38px, 2.4vw, 54px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-cta-shape {
+		opacity: 1;
+		transition: none;
+	}
+	.zfb-cta-shape-1,
+	.zfb-cta-shape-4 {
+		transform: none;
+	}
+	.zfb-cta-shape-2,
+	.zfb-cta-shape-3 {
+		transform: rotate(-45deg);
+	}
+	.zfb-cta .zfb-cta-btn-roll-inner,
+	.zfb-cta .zfb-cta-btn-roll::after {
+		transition: none;
+	}
+	.zfb-cta .zfb-cta-btn-roll::after {
+		display: none;
+	}
+}

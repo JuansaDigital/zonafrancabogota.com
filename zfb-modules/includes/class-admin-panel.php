@@ -43,6 +43,12 @@ final class Admin_Panel {
 				'description' => __( 'Pie de página corporativo con logo blanco, redes sociales, contacto, 3 columnas en desktop y acordeón en móvil.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'cta' => [
+				'title'       => __( 'ZFB CTA', 'zfb-modules' ),
+				'category'    => __( 'Conversión', 'zfb-modules' ),
+				'description' => __( 'Banner de llamado a la acción tematizable por unidad de negocio, con cápsulas animadas al hacer scroll y botón text-roll.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 

@@ -126,6 +126,16 @@ final class Plugin
 			['zfb-tokens'],
 			$footer_css_ver
 		);
+
+		$cta_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-cta.css';
+		$cta_css_ver  = file_exists($cta_css_path) ? (string) filemtime($cta_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-cta',
+			ZFB_MODULES_URL . 'assets/css/zfb-cta.css',
+			['zfb-tokens'],
+			$cta_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -151,6 +161,17 @@ final class Plugin
 			$footer_js_ver,
 			true
 		);
+
+		$cta_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-cta.js';
+		$cta_js_ver  = file_exists($cta_js_path) ? (string) filemtime($cta_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-cta',
+			ZFB_MODULES_URL . 'assets/js/zfb-cta.js',
+			[],
+			$cta_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -163,6 +184,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('footer')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-footer-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\Footer_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('cta')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-cta-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\CTA_Widget());
 		}
 	}
 
