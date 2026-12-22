@@ -344,6 +344,9 @@ final class Hero_Widget extends Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 2: TIPOGRAFÍA Y COLORES
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_typography',
