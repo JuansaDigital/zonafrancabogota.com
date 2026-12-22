@@ -110,8 +110,8 @@
 	display: block;
 }
 
-.zfb-intl button.zfb-intl-pin:hover,
-.zfb-intl button.zfb-intl-pin:focus-visible {
+.zfb-intl.is-pin-hover button.zfb-intl-pin:hover,
+.zfb-intl.is-pin-hover button.zfb-intl-pin:focus-visible {
 	transform: scale(1.12);
 	box-shadow: 0 8px 20px rgba(0, 105, 55, 0.36) !important;
 }

@@ -202,7 +202,7 @@ class ZFB_International_Widget extends Widget_Base {
 				'default'     => [
 					[
 						'name'        => 'Estados Unidos',
-						'description' => 'Conexión estratégica con el mercado norteamericano para impulsar la internacionalización y la atracción de inversión.',
+						'description' => 'Diversificación del portafolio internacional a través de vehículos de inversión inmobiliaria, de la mano de aliados estratégicos especializados, accediendo a nuevas oportunidades de negocio y generación de valor en uno de los mercados más consolidados del mundo.',
 						'lat'         => 38.5,
 						'lng'         => -97.0,
 						'zoom'        => [ 'size' => 5 ],
@@ -216,21 +216,21 @@ class ZFB_International_Widget extends Widget_Base {
 					],
 					[
 						'name'        => 'Guatemala',
-						'description' => 'Acompañamiento especializado en soluciones de comercio exterior y operación logística en Centroamérica.',
+						'description' => 'Ofrece consultoría especializada en gerencia de proyectos de construcción, aportando experiencia técnica y estratégica para garantizar una gestión eficiente de las inversiones.',
 						'lat'         => 15.6,
 						'lng'         => -90.3,
 						'zoom'        => [ 'size' => 7 ],
 					],
 					[
 						'name'        => 'Jamaica',
-						'description' => 'Presencia en el Caribe facilitando la expansión de operaciones empresariales e inversión regional.',
+						'description' => 'Aporta su experiencia en consultoría para la ejecución de proyectos constructivos, consolidando su presencia en el Caribe.',
 						'lat'         => 18.1,
 						'lng'         => -77.3,
 						'zoom'        => [ 'size' => 7 ],
 					],
 					[
 						'name'        => 'Panamá',
-						'description' => 'Hub logístico y comercial clave para conectar cadenas de suministro internacionales.',
+						'description' => 'Desarrolla la gerencia de proyectos y soluciones especializadas dentro y fuera de zonas francas, aprovechando su conectividad global.',
 						'lat'         => 8.6,
 						'lng'         => -80.1,
 						'zoom'        => [ 'size' => 7 ],
@@ -338,6 +338,16 @@ class ZFB_International_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'enable_pin_hover',
+			[
+				'label'        => esc_html__( 'Efecto hover en pines', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+			]
+		);
+
 		$this->end_controls_section();
 
 		/* =====================================================================
@@ -422,8 +432,9 @@ class ZFB_International_Widget extends Widget_Base {
 				'zoom' => isset( $country['zoom']['size'] ) && (int) $country['zoom']['size'] >= 3 ? (int) $country['zoom']['size'] : (int) $fb['zoom'],
 			];
 		}
+		$enable_pin_hover = 'yes' === ( $settings['enable_pin_hover'] ?? '' );
 		?>
-		<section class="zfb-module zfb-intl" data-zfb-international data-countries="<?php echo esc_attr( wp_json_encode( $payload ) ); ?>" data-geojson="<?php echo esc_url( ZFB_MODULES_URL . 'assets/data/americas.geojson' ); ?>">
+		<section class="zfb-module zfb-intl<?php echo $enable_pin_hover ? ' is-pin-hover' : ''; ?>" data-zfb-international data-countries="<?php echo esc_attr( wp_json_encode( $payload ) ); ?>" data-geojson="<?php echo esc_url( ZFB_MODULES_URL . 'assets/data/americas.geojson' ); ?>">
 			<div class="zfb-intl-wrap">
 				<?php if ( '' !== $heading || '' !== $description ) : ?>
 					<header class="zfb-intl-header">
