@@ -225,8 +225,8 @@
 }
 
 .zfb-cta .zfb-cta-btn-icon {
-	width: 36px;
-	height: 36px;
+	width: 2.4em;
+	height: 2.4em;
 	border-radius: 50%;
 	background-color: var(--zfb-unit-bg, var(--e-global-color-primary, var(--zfb-green-500)));
 	color: var(--zfb-white);
@@ -234,6 +234,12 @@
 	align-items: center;
 	justify-content: center;
 	flex-shrink: 0;
+}
+
+.zfb-cta .zfb-cta-btn-icon svg {
+	width: 1.05em;
+	height: 1.05em;
+	display: block;
 }
 
 /* =============================================================================
@@ -273,11 +279,6 @@
 	.zfb-cta a.zfb-cta-btn {
 		font-size: clamp(1rem, 0.92vw, 1.45rem);
 		padding: 0.45em 0.55em 0.45em 1.5em;
-	}
-
-	.zfb-cta .zfb-cta-btn-icon {
-		width: clamp(38px, 2.4vw, 54px);
-		height: clamp(38px, 2.4vw, 54px);
 	}
 }
 
