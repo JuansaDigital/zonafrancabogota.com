@@ -128,7 +128,8 @@
 }
 
 @media (max-width: 767px) {
-	.zfb-hc-title br {
+	.zfb-hc-title br,
+	.zfb-hc-desc br {
 		display: none;
 	}
 }
