@@ -123,7 +123,6 @@
 
 .zfb-found a.zfb-found-btn:hover,
 .zfb-found a.zfb-found-btn:focus-visible {
-	background-color: var(--zfb-green-600);
 	color: var(--zfb-btn-hover-color, var(--zfb-white));
 }
 
