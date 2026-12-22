@@ -736,7 +736,7 @@ class ZFB_Governance_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Fondo del círculo de flecha', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .zfb-gov-btn-arrow' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-gov-btn-icon' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -747,7 +747,7 @@ class ZFB_Governance_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Color de la flecha', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .zfb-gov-btn-arrow' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-gov-btn-icon' => 'color: {{VALUE}};',
 				],
 			]
 		);

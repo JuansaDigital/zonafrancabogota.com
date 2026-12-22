@@ -365,13 +365,25 @@
 		font-size: clamp(1rem, 0.95vw, 1.4rem);
 	}
 
+	.zfb-gov-doc-badge {
+		font-size: clamp(0.9375rem, 0.85vw, 1.3rem);
+	}
+
 	.zfb-gov-doc-icon {
 		width: clamp(3.25rem, 3vw, 4.5rem);
 		height: clamp(3.25rem, 3vw, 4.5rem);
 	}
 
+	.zfb-gov-select-label {
+		font-size: clamp(0.9375rem, 0.85vw, 1.25rem);
+	}
+
 	.zfb-gov-select {
 		font-size: clamp(1.0625rem, 0.98vw, 1.45rem);
+	}
+
+	.zfb-gov-reports-note {
+		font-size: clamp(0.9375rem, 0.88vw, 1.3rem);
 	}
 
 	.zfb-gov a.zfb-gov-btn {
