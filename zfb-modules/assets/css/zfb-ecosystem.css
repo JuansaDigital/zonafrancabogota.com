@@ -148,6 +148,12 @@
 	transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
+.zfb-eco-pill-plus svg {
+	width: 44%;
+	height: 44%;
+	display: block;
+}
+
 .zfb-eco-card:not(.is-active):hover .zfb-eco-pill-plus {
 	background-color: rgba(255, 255, 255, 0.24);
 	transform: scale(1.06);

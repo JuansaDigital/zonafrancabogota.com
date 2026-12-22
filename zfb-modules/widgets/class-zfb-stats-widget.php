@@ -161,6 +161,30 @@ class ZFB_Stats_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'enable_counter',
+			[
+				'label'        => esc_html__( 'Animar cifras (contador al hacer scroll)', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->add_control(
+			'counter_duration',
+			[
+				'label'      => esc_html__( 'Duración del contador (ms)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'ms' ],
+				'range'      => [
+					'ms' => [ 'min' => 400, 'max' => 3000, 'step' => 100 ],
+				],
+				'default'    => [ 'unit' => 'ms', 'size' => 1400 ],
+				'condition'  => [ 'enable_counter' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
 			'card2_heading',
 			[
 				'label'     => esc_html__( 'Tarjeta 2 (Centro arriba)', 'zfb-modules' ),
@@ -558,9 +582,11 @@ class ZFB_Stats_Widget extends Widget_Base {
 		$heading     = (string) ( $settings['heading'] ?? '' );
 		$heading_tag = in_array( (string) ( $settings['heading_tag'] ?? 'h2' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['heading_tag'] : 'h2';
 		$subtitle    = (string) ( $settings['subtitle'] ?? '' );
-		$show_shapes = 'yes' === ( $settings['show_shapes'] ?? 'yes' );
-		$show_glass  = 'yes' === ( $settings['show_glass_panel'] ?? 'yes' );
-		$is_editor   = \Elementor\Plugin::$instance->editor->is_edit_mode();
+		$show_shapes      = 'yes' === ( $settings['show_shapes'] ?? 'yes' );
+		$show_glass       = 'yes' === ( $settings['show_glass_panel'] ?? 'yes' );
+		$enable_counter   = 'yes' === ( $settings['enable_counter'] ?? 'yes' );
+		$counter_duration = isset( $settings['counter_duration']['size'] ) ? max( 400, (int) $settings['counter_duration']['size'] ) : 1400;
+		$is_editor        = \Elementor\Plugin::$instance->editor->is_edit_mode();
 
 		$default_media = 'negocios' === $style
 			? ZFB_MODULES_URL . 'assets/img/stats-negocios.webp'
@@ -596,7 +622,12 @@ class ZFB_Stats_Widget extends Widget_Base {
 					</header>
 				<?php endif; ?>
 
-				<div class="<?php echo esc_attr( $grid_classes ); ?>" data-zfb-stats-reveal>
+				<div
+					class="<?php echo esc_attr( $grid_classes ); ?>"
+					data-zfb-stats-reveal
+					data-counter="<?php echo $enable_counter ? '1' : '0'; ?>"
+					data-counter-duration="<?php echo esc_attr( (string) $counter_duration ); ?>"
+				>
 					<!-- Columna 1: Tarjeta principal con cápsulas animadas -->
 					<article class="zfb-stats-card zfb-stats-card--primary">
 						<?php if ( $show_shapes ) : ?>
