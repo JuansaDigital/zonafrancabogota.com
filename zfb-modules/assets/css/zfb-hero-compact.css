@@ -158,11 +158,11 @@
 	--zfb-hc-accent-desktop: #F16805;
 }
 
-/* Estilo 2: Usuario Operador — punto naranja + acento blanco en móvil, naranja en PC */
+/* Estilo 2: Usuario Operador — punto ámbar (#F6A03B) + acento blanco en móvil, ámbar (#F6A03B) en PC */
 .zfb-hc--style-2 {
-	--zfb-hc-dot: #F16805;
+	--zfb-hc-dot: #F6A03B;
 	--zfb-hc-accent-mobile: #FFFFFF;
-	--zfb-hc-accent-desktop: #F16805;
+	--zfb-hc-accent-desktop: #F6A03B;
 }
 
 /* Estilo 3: PICIZ — acento blanco en móvil, naranja/ámbar en PC */
