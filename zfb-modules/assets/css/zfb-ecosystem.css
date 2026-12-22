@@ -84,11 +84,6 @@
 	object-fit: cover;
 	object-position: center;
 	z-index: 0;
-	transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.zfb-eco-card:not(.is-active):hover > img.zfb-eco-bg {
-	transform: scale(1.04);
 }
 
 /* Degradado con color de unidad sobre píldoras colapsadas (Móvil: horizontal) */
@@ -107,11 +102,11 @@
 }
 
 .zfb-eco-card.is-active .zfb-eco-gradient {
-	background: linear-gradient(
-		180deg,
-		rgba(var(--zfb-eco-accent-rgb, 0, 105, 55), 0.04) 0%,
-		rgba(var(--zfb-eco-accent-rgb, 0, 105, 55), 0.14) 52%,
-		rgba(var(--zfb-eco-accent-rgb, 0, 105, 55), 0.58) 100%
+	background: radial-gradient(
+		ellipse 70% 65% at 0% 100%,
+		rgba(var(--zfb-eco-accent-rgb, 0, 105, 55), 0.72) 0%,
+		rgba(var(--zfb-eco-accent-rgb, 0, 105, 55), 0.28) 45%,
+		transparent 75%
 	);
 }
 
@@ -189,11 +184,9 @@
 @keyframes zfbEcoFadeIn {
 	from {
 		opacity: 0;
-		transform: translateY(8px);
 	}
 	to {
 		opacity: 1;
-		transform: translateY(0);
 	}
 }
 
