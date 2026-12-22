@@ -402,6 +402,14 @@
 }
 
 @media (max-width: 1024px) {
+	.zfb-eco-card > img.zfb-eco-bg {
+		inset: 50% 0 auto 0;
+		width: 100%;
+		height: 32rem;
+		min-height: 100%;
+		transform: translateY(-50%);
+	}
+
 	.zfb-eco-stage.is-no-autoplay-mobile .zfb-eco-progress {
 		display: none;
 	}
