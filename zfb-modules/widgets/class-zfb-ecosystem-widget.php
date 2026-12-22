@@ -369,6 +369,22 @@ class ZFB_Ecosystem_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'transition_speed',
+			[
+				'label'      => esc_html__( 'Velocidad de transición entre tarjetas (ms)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'ms' ],
+				'range'      => [
+					'ms' => [ 'min' => 250, 'max' => 1500, 'step' => 50 ],
+				],
+				'default'    => [ 'unit' => 'ms', 'size' => 600 ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-eco-stage' => '--zfb-eco-transition: {{SIZE}}ms;',
+				],
+			]
+		);
+
 		$this->end_controls_section();
 
 		/* =====================================================================
