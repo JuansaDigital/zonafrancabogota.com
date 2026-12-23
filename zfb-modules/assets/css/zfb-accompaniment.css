@@ -1,0 +1,282 @@
+/**
+ * ZFB Acompañamiento — Sección editorial de 2 columnas (texto + fotografía redondeada).
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ */
+
+.zfb-acc {
+	--zfb-acc-accent: var(--e-global-color-primary, var(--zfb-green-500));
+	width: 100%;
+	padding-block: 2.5rem 3rem;
+}
+
+.zfb-acc-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+.zfb-acc-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 2rem;
+	align-items: start;
+}
+
+/* =============================================================================
+   1. COLUMNA DE CONTENIDO
+   ============================================================================= */
+.zfb-acc-content {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.zfb-acc-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-eyebrow);
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--zfb-gray-600);
+}
+
+.zfb-acc-dot {
+	width: 0.55rem;
+	height: 0.55rem;
+	border-radius: 50%;
+	background-color: var(--e-global-color-accent, var(--zfb-yellow-500));
+	flex-shrink: 0;
+}
+
+.zfb-acc-heading {
+	margin: 0 0 1.25rem;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-headline-l);
+	font-weight: 400;
+	line-height: 1.18;
+	letter-spacing: -0.02em;
+	color: var(--zfb-acc-accent);
+	text-wrap: balance;
+}
+
+.zfb-acc-heading strong,
+.zfb-acc-heading b {
+	font-weight: 700;
+}
+
+.zfb-acc-body {
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-m);
+	font-weight: 400;
+	line-height: 1.6;
+	color: var(--zfb-gray-600);
+	max-width: 52ch;
+	text-wrap: pretty;
+}
+
+.zfb-acc-body p {
+	margin: 0 0 1rem;
+}
+
+.zfb-acc-body p:last-child {
+	margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+	.zfb-acc-heading br {
+		display: none;
+	}
+}
+
+/* =============================================================================
+   2. BOTÓN CTA OPCIONAL (ESTÁNDAR UNIVERSAL ZFB + TEXT-ROLL 700ms)
+   ============================================================================= */
+.zfb-acc a.zfb-acc-btn {
+	position: relative;
+	overflow: hidden;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	min-height: 52px;
+	margin-top: 1.75rem;
+	padding: 0.45rem 0.55rem 0.45rem 1.5rem;
+	background-color: var(--zfb-acc-accent);
+	color: var(--zfb-white);
+	border-radius: 9999px;
+	text-decoration: none;
+	font-family: var(--zfb-font-family);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.3;
+	transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.zfb-acc .zfb-acc-btn-roll {
+	position: relative;
+	display: inline-block;
+	height: 1.3em;
+	line-height: 1.3em;
+	overflow: visible;
+}
+
+.zfb-acc .zfb-acc-btn-roll-inner {
+	display: block;
+	height: 1.3em;
+	line-height: 1.3em;
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-acc .zfb-acc-btn-roll::after {
+	content: attr(data-text);
+	position: absolute;
+	left: 0;
+	top: 190%;
+	width: 100%;
+	height: 1.3em;
+	line-height: 1.3em;
+	color: inherit;
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	pointer-events: none;
+}
+
+.zfb-acc a.zfb-acc-btn:hover .zfb-acc-btn-roll-inner,
+.zfb-acc a.zfb-acc-btn:focus-visible .zfb-acc-btn-roll-inner,
+.zfb-acc a.zfb-acc-btn:hover .zfb-acc-btn-roll::after,
+.zfb-acc a.zfb-acc-btn:focus-visible .zfb-acc-btn-roll::after {
+	transform: translateY(-190%);
+}
+
+.zfb-acc.is-no-roll .zfb-acc-btn-roll::after {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.zfb-acc.is-no-roll-mobile .zfb-acc-btn-roll::after {
+		display: none;
+	}
+	.zfb-acc.is-no-roll-mobile a.zfb-acc-btn:hover .zfb-acc-btn-roll-inner {
+		transform: none;
+	}
+}
+
+.zfb-acc .zfb-acc-btn-icon {
+	width: 2.4em;
+	height: 2.4em;
+	border-radius: 50%;
+	background-color: var(--zfb-white);
+	color: var(--zfb-acc-accent);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.zfb-acc .zfb-acc-btn-icon svg {
+	width: 1.05em;
+	height: 1.05em;
+	display: block;
+}
+
+/* =============================================================================
+   3. COLUMNA DE IMAGEN
+   ============================================================================= */
+.zfb-acc-media {
+	width: 100%;
+	border-radius: var(--zfb-radius-l);
+	overflow: hidden;
+	aspect-ratio: 4 / 3;
+	background-color: var(--zfb-gray-100);
+}
+
+.zfb-acc-media > img.zfb-acc-img {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	display: block;
+	object-fit: cover;
+	object-position: center;
+}
+
+/* =============================================================================
+   4. TABLET (768px - 1024px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	.zfb-acc {
+		padding-block: 3rem 3.5rem;
+	}
+
+	.zfb-acc-grid {
+		gap: 2.5rem;
+	}
+}
+
+/* =============================================================================
+   5. DESKTOP (1025px - 1919px)
+   ============================================================================= */
+@media (min-width: 1025px) {
+	.zfb-acc {
+		padding-block: 3.5rem 4rem;
+	}
+
+	.zfb-acc-grid {
+		grid-template-columns: 0.9fr 1.1fr;
+		gap: 4rem;
+		align-items: start;
+	}
+
+	.zfb-acc.is-img-left .zfb-acc-grid {
+		grid-template-columns: 1.1fr 0.9fr;
+	}
+
+	.zfb-acc.is-img-left .zfb-acc-media {
+		order: -1;
+	}
+
+	.zfb-acc-heading {
+		margin-bottom: 1.5rem;
+	}
+}
+
+/* =============================================================================
+   6. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-acc {
+		padding-block: clamp(4rem, 4.2vw, 6.5rem);
+	}
+
+	.zfb-acc-grid {
+		gap: clamp(4.5rem, 5vw, 8rem);
+	}
+
+	.zfb-acc-dot {
+		width: clamp(0.6rem, 0.55vw, 0.85rem);
+		height: clamp(0.6rem, 0.55vw, 0.85rem);
+	}
+
+	.zfb-acc-heading {
+		margin-bottom: clamp(1.5rem, 1.6vw, 2.5rem);
+	}
+
+	.zfb-acc a.zfb-acc-btn {
+		margin-top: clamp(2rem, 2vw, 3rem);
+		font-size: clamp(1rem, 0.92vw, 1.45rem);
+		padding: 0.45em 0.55em 0.45em 1.5em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-acc .zfb-acc-btn-roll-inner,
+	.zfb-acc .zfb-acc-btn-roll::after {
+		transition: none;
+	}
+	.zfb-acc .zfb-acc-btn-roll::after {
+		display: none;
+	}
+}

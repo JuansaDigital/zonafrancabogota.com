@@ -103,6 +103,12 @@ final class Admin_Panel {
 				'description' => __( 'Hero compacto en 4 estilos (Consultoría, Usuario Operador, PICIZ, Gestor Inmobiliario) con imagen, video o YouTube, altura crecible y colores responsivos.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'accompaniment' => [
+				'title'       => __( 'ZFB Acompañamiento', 'zfb-modules' ),
+				'category'    => __( 'Consultoría', 'zfb-modules' ),
+				'description' => __( 'Bloque editorial de 2 columnas (título, descripción y fotografía redondeada) con inversión izquierda/derecha, eyebrow y botón CTA opcionales.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 

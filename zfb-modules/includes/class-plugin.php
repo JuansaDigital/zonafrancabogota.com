@@ -267,6 +267,16 @@ final class Plugin
 			['zfb-tokens'],
 			$hc_css_ver
 		);
+
+		$acc_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-accompaniment.css';
+		$acc_css_ver  = file_exists($acc_css_path) ? (string) filemtime($acc_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-accompaniment',
+			ZFB_MODULES_URL . 'assets/css/zfb-accompaniment.css',
+			['zfb-tokens'],
+			$acc_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -439,6 +449,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('hero_compact')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-hero-compact-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Hero_Compact_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('accompaniment')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-accompaniment-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Accompaniment_Widget());
 		}
 	}
 
