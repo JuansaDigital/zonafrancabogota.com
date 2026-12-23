@@ -6,25 +6,7 @@
 
 .zfb-hc {
 	width: 100%;
-	padding: 0.75rem var(--zfb-margin-x-wide);
-}
-
-@media (min-width: 768px) {
-	.zfb-hc {
-		padding: 1.25rem var(--zfb-margin-x-wide);
-	}
-}
-
-@media (min-width: 1025px) {
-	.zfb-hc {
-		padding: 1.5rem var(--zfb-margin-x-wide);
-	}
-}
-
-@media (min-width: 1920px) {
-	.zfb-hc {
-		padding: clamp(1.5rem, 1.8vw, 3rem) var(--zfb-margin-x-wide);
-	}
+	padding: var(--zfb-margin-x-wide);
 }
 
 .zfb-hc-card {

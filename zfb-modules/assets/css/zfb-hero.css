@@ -6,25 +6,7 @@
 
 .zfb-hero {
 	width: 100%;
-	padding-block: 0.75rem;
-}
-
-@media (min-width: 768px) {
-	.zfb-hero {
-		padding-block: 1.25rem;
-	}
-}
-
-@media (min-width: 1025px) {
-	.zfb-hero {
-		padding-block: 1.5rem;
-	}
-}
-
-@media (min-width: 1920px) {
-	.zfb-hero {
-		padding-block: clamp(1.5rem, 1.8vw, 3rem);
-	}
+	padding-block: var(--zfb-margin-x-wide);
 }
 
 .zfb-hero-wrap {
@@ -295,8 +277,8 @@
    ============================================================================= */
 @media (min-width: 768px) {
 	.zfb-hero-card {
-		min-height: 78vh;
-		min-height: 78svh;
+		min-height: max(30rem, calc(100vh - 7.5rem - (var(--zfb-margin-x-wide) * 2)));
+		min-height: max(30rem, calc(100svh - 7.5rem - (var(--zfb-margin-x-wide) * 2)));
 		padding: 2.75rem 2.75rem 2.75rem;
 		justify-content: flex-end;
 	}
@@ -401,8 +383,8 @@
    ============================================================================= */
 @media (min-width: 1920px) {
 	.zfb-hero-card {
-		min-height: 74vh;
-		min-height: 74svh;
+		min-height: max(34rem, calc(100vh - 8.5rem - (var(--zfb-margin-x-wide) * 2)));
+		min-height: max(34rem, calc(100svh - 8.5rem - (var(--zfb-margin-x-wide) * 2)));
 		padding: clamp(3.25rem, 3.2vw, 5rem) clamp(3.25rem, 3.2vw, 5rem);
 	}
 
