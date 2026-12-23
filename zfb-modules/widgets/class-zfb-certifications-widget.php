@@ -210,8 +210,17 @@ class ZFB_Certifications_Widget extends Widget_Base {
 		$this->start_controls_section(
 			'style_section',
 			[
-				'label' => esc_html__( 'Estilos y márgenes', 'zfb-modules' ),
+				'label' => esc_html__( 'Estilos, medidas y tarjetas', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'zfb_res_reference',
+			[
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => '<div style="font-size:11px;line-height:1.5;background:#f4f7f5;border-left:3px solid #006937;padding:8px 10px;border-radius:4px;color:#1f2937;"><strong>Medidas por defecto (referencia):</strong><br>• <b>Título:</b> Móvil <code>1.75rem</code> (28px) · Tablet <code>2.125rem</code> (34px) · Desktop <code>2.5rem</code> (40px) · ≥1920px <code>2.625–4rem</code><br>• <b>Tarjeta logo:</b> Móvil <code>11.5×6.75rem</code> · Desktop <code>16.5×10rem</code> · ≥1920px <code>18–26rem × 11–16rem</code><br>• <b>Fondo tarjeta:</b> <code>#FFFFFF</code> · <b>Título:</b> <code>#006937</code></div>',
+				'content_classes' => 'zfb-res-ref',
 			]
 		);
 
@@ -250,12 +259,24 @@ class ZFB_Certifications_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'section_bg',
+			[
+				'label'     => esc_html__( 'Color de fondo de la sección', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-certs' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
-				'name'     => 'heading_typography',
-				'label'    => esc_html__( 'Tipografía del título', 'zfb-modules' ),
-				'selector' => '{{WRAPPER}} .zfb-certs-heading',
+				'name'      => 'heading_typography',
+				'label'     => esc_html__( 'Tipografía del título', 'zfb-modules' ),
+				'selector'  => '{{WRAPPER}} .zfb-certs-heading',
+				'separator' => 'before',
 			]
 		);
 
@@ -270,13 +291,91 @@ class ZFB_Certifications_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'header_max_width',
+			[
+				'label'      => esc_html__( 'Ancho máximo del encabezado', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px', '%' ],
+				'range'      => [
+					'rem' => [ 'min' => 20, 'max' => 90 ],
+					'px'  => [ 'min' => 300, 'max' => 1400, 'step' => 10 ],
+					'%'   => [ 'min' => 40, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-certs-header' => 'max-width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
 		$this->add_control(
 			'card_bg',
 			[
 				'label'     => esc_html__( 'Fondo de tarjetas', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
 				'selectors' => [
 					'{{WRAPPER}} .zfb-certs-card' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'card_width',
+			[
+				'label'      => esc_html__( 'Ancho de tarjeta', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 8, 'max' => 30, 'step' => 0.5 ],
+					'px'  => [ 'min' => 120, 'max' => 480, 'step' => 4 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-certs-card' => 'width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'card_height',
+			[
+				'label'      => esc_html__( 'Alto de tarjeta', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 4, 'max' => 20, 'step' => 0.5 ],
+					'px'  => [ 'min' => 64, 'max' => 320, 'step' => 4 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-certs-card' => 'height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'card_gap',
+			[
+				'label'      => esc_html__( 'Separación entre tarjetas', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 0.5, 'max' => 4, 'step' => 0.125 ],
+					'px'  => [ 'min' => 8, 'max' => 64 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-certs-group' => 'gap: {{SIZE}}{{UNIT}}; padding-right: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'card_padding',
+			[
+				'label'      => esc_html__( 'Padding interior de tarjeta', 'zfb-modules' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'rem', 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-certs-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);

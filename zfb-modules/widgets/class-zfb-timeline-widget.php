@@ -336,6 +336,15 @@ class ZFB_Timeline_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'zfb_res_reference',
+			[
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => '<div style="font-size:11px;line-height:1.5;background:#f4f7f5;border-left:3px solid #006937;padding:8px 10px;border-radius:4px;color:#1f2937;"><strong>Medidas por defecto (referencia):</strong><br>• <b>Título:</b> Móvil <code>1.75rem</code> (28px) · Tablet <code>2.125rem</code> · Desktop <code>2.5rem</code> · ≥1920px <code>2.625–4rem</code><br>• <b>Etapa:</b> Móvil <code>1.625rem</code> (26px) · Desktop <code>2rem</code> (32px) · ≥1920px <code>2.25–3.25rem</code><br>• <b>Hito título:</b> <code>1.125rem</code> (18px) · ≥1920px <code>1.25–1.85rem</code></div>',
+				'content_classes' => 'zfb-res-ref',
+			]
+		);
+
+		$this->add_control(
 			'content_margin_mode',
 			[
 				'label'                => esc_html__( 'Margen lateral del bloque', 'zfb-modules' ),
@@ -433,6 +442,102 @@ class ZFB_Timeline_Widget extends Widget_Base {
 				'name'     => 'heading_typography',
 				'label'    => esc_html__( 'Tipografía del título principal', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-tl-heading',
+			]
+		);
+		$this->add_control(
+			'section_bg',
+			[
+				'label'     => esc_html__( 'Color de fondo de la sección', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-tl' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'heading_color',
+			[
+				'label'     => esc_html__( 'Color del título principal', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-tl-heading' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'desc_typography',
+				'label'    => esc_html__( 'Tipografía de la descripción', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-tl-desc',
+			]
+		);
+
+		$this->add_responsive_control(
+			'desc_color',
+			[
+				'label'     => esc_html__( 'Color de la descripción', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-tl-desc' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'era_title_color',
+			[
+				'label'     => esc_html__( 'Color título de etapa', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-tl-era-title' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'step_range_typography',
+				'label'    => esc_html__( 'Tipografía años del stepper', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-tl-step-range',
+			]
+		);
+
+		$this->add_control(
+			'milestone_year_color',
+			[
+				'label'     => esc_html__( 'Color del año del hito', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-tl-item-year' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'milestone_title_color',
+			[
+				'label'     => esc_html__( 'Color del título del hito', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-tl-item-title' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'milestone_desc_color',
+			[
+				'label'     => esc_html__( 'Color de descripción del hito', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-tl-item-desc' => 'color: {{VALUE}};',
+				],
 			]
 		);
 

@@ -259,6 +259,15 @@ final class Hero_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'zfb_res_reference',
+			[
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => '<div style="font-size:11px;line-height:1.5;background:#f4f7f5;border-left:3px solid #006937;padding:8px 10px;border-radius:4px;color:#1f2937;"><strong>Medidas por defecto (referencia):</strong><br>• <b>Altura:</b> Móvil <code>64svh</code> · Desktop <code>78svh</code><br>• <b>Título:</b> Móvil <code>2.125–2.75rem</code> · Desktop <code>2.75–3.375rem</code> · ≥1920px <code>3.5–5.5rem</code><br>• <b>Padding interno:</b> Móvil <code>1.5×1.25rem</code> · Desktop <code>2.75rem</code> · ≥1920px <code>3.25–5rem</code></div>',
+				'content_classes' => 'zfb-res-ref',
+			]
+		);
+
+		$this->add_control(
 			'content_margin_mode',
 			[
 				'label'                => esc_html__( 'Margen lateral del Hero', 'zfb-modules' ),

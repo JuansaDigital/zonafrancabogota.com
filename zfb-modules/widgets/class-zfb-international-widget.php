@@ -267,6 +267,15 @@ class ZFB_International_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'zfb_res_reference',
+			[
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => '<div style="font-size:11px;line-height:1.5;background:#f4f7f5;border-left:3px solid #006937;padding:8px 10px;border-radius:4px;color:#1f2937;"><strong>Medidas por defecto (referencia):</strong><br>• <b>Título:</b> Móvil <code>1.75rem</code> (28px) · Tablet <code>2.125rem</code> · Desktop <code>2.5rem</code> · ≥1920px <code>2.625–4rem</code><br>• <b>Descripción:</b> Móvil <code>1rem</code> (16px) · Desktop <code>1.0625rem</code> · ≥1920px <code>1.125–1.6rem</code><br>• <b>Alto del mapa:</b> Móvil <code>26rem</code> · Desktop <code>36rem</code> · ≥1920px <code>42–62rem</code></div>',
+				'content_classes' => 'zfb-res-ref',
+			]
+		);
+
+		$this->add_control(
 			'content_margin_mode',
 			[
 				'label'                => esc_html__( 'Margen lateral del bloque', 'zfb-modules' ),
@@ -394,6 +403,131 @@ class ZFB_International_Widget extends Widget_Base {
 				'name'     => 'desc_typography',
 				'label'    => esc_html__( 'Tipografía de descripción', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-intl-desc',
+			]
+		);
+		$this->add_responsive_control(
+			'desc_color',
+			[
+				'label'     => esc_html__( 'Color de descripción', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-intl-desc' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'section_bg',
+			[
+				'label'     => esc_html__( 'Color de fondo de la sección', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-intl' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'map_height',
+			[
+				'label'      => esc_html__( 'Altura del mapa', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px', 'vh' ],
+				'range'      => [
+					'rem' => [ 'min' => 18, 'max' => 65 ],
+					'px'  => [ 'min' => 280, 'max' => 1000, 'step' => 10 ],
+					'vh'  => [ 'min' => 30, 'max' => 95 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-intl-stage' => 'height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'card_bg',
+			[
+				'label'     => esc_html__( 'Fondo de tarjeta país (Glass)', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-intl-card-glass' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'card_title_typography',
+				'label'    => esc_html__( 'Tipografía título de país', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-intl-card-title',
+			]
+		);
+
+		$this->add_control(
+			'card_title_color',
+			[
+				'label'     => esc_html__( 'Color título de país', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-intl-card-title' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'card_desc_typography',
+				'label'    => esc_html__( 'Tipografía descripción de país', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-intl-card-desc',
+			]
+		);
+
+		$this->add_control(
+			'card_desc_color',
+			[
+				'label'     => esc_html__( 'Color descripción de país', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-intl-card-desc' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'back_btn_color',
+			[
+				'label'     => esc_html__( 'Color texto botón Volver', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-intl button.zfb-intl-back' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'back_btn_icon_bg',
+			[
+				'label'     => esc_html__( 'Fondo círculo botón Volver', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-intl-back-icon' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'back_btn_icon_color',
+			[
+				'label'     => esc_html__( 'Color flecha botón Volver', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-intl-back-icon' => 'color: {{VALUE}};',
+				],
 			]
 		);
 

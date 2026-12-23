@@ -364,6 +364,15 @@ final class Footer_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'zfb_res_reference',
+			[
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => '<div style="font-size:11px;line-height:1.5;background:#f4f7f5;border-left:3px solid #006937;padding:8px 10px;border-radius:4px;color:#1f2937;"><strong>Medidas por defecto (referencia):</strong><br>• <b>Logo:</b> Móvil <code>2.75rem</code> · Desktop <code>3.5rem</code> · ≥1920px <code>4.75–6.5rem</code><br>• <b>Títulos col.:</b> <code>0.9375rem</code> (15px) · ≥1920px <code>1.125–1.6rem</code><br>• <b>Enlaces:</b> <code>0.9375rem</code> (15px) · ≥1920px <code>1.1875–1.65rem</code></div>',
+				'content_classes' => 'zfb-res-ref',
+			]
+		);
+
+		$this->add_control(
 			'footer_bg',
 			[
 				'label'     => esc_html__( 'Color de fondo', 'zfb-modules' ),

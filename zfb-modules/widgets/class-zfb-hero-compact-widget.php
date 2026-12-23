@@ -366,6 +366,15 @@ final class ZFB_Hero_Compact_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'zfb_res_reference',
+			[
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => '<div style="font-size:11px;line-height:1.5;background:#f4f7f5;border-left:3px solid #006937;padding:8px 10px;border-radius:4px;color:#1f2937;"><strong>Medidas por defecto (referencia):</strong><br>• <b>Altura:</b> Móvil <code>68svh</code> · Desktop <code>52svh</code> (Mini: <code>46svh</code> / <code>32svh</code>)<br>• <b>Título (400):</b> Móvil <code>2.25rem</code> (36px) · Tablet <code>2.75rem</code> · Desktop <code>3.375rem</code> · ≥1920px <code>3.5–5.5rem</code><br>• <b>Descripción (400, #FFF):</b> Móvil <code>1rem</code> (16px) · Desktop <code>1.0625rem</code> · ≥1920px <code>1.125–1.625rem</code></div>',
+				'content_classes' => 'zfb-res-ref',
+			]
+		);
+
 		$this->add_responsive_control(
 			'hero_min_height',
 			[

@@ -167,6 +167,15 @@ final class CTA_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'zfb_res_reference',
+			[
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => '<div style="font-size:11px;line-height:1.5;background:#f4f7f5;border-left:3px solid #006937;padding:8px 10px;border-radius:4px;color:#1f2937;"><strong>Medidas por defecto (referencia):</strong><br>• <b>Altura tarjeta:</b> Desktop <code>26rem</code> · ≥1920px <code>32–48rem</code><br>• <b>Título:</b> Móvil <code>1.75rem</code> (28px) · Tablet <code>2.125rem</code> · Desktop <code>2.5rem</code> · ≥1920px <code>2.625–4rem</code><br>• <b>Botón:</b> <code>0.9375rem</code> (15px) · ≥1920px <code>1–1.45rem</code></div>',
+				'content_classes' => 'zfb-res-ref',
+			]
+		);
+
+		$this->add_control(
 			'content_margin_mode',
 			[
 				'label'                => esc_html__( 'Margen lateral del bloque', 'zfb-modules' ),

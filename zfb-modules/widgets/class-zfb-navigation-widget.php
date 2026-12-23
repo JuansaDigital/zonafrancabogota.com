@@ -303,6 +303,15 @@ final class Navigation_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'zfb_res_reference',
+			[
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => '<div style="font-size:11px;line-height:1.5;background:#f4f7f5;border-left:3px solid #006937;padding:8px 10px;border-radius:4px;color:#1f2937;"><strong>Medidas por defecto (referencia):</strong><br>• <b>Navbar:</b> Móvil <code>4rem</code> · Desktop <code>4.75rem</code> · ≥1920px <code>5.5–7.5rem</code><br>• <b>Logo:</b> Móvil <code>2.25rem</code> · Desktop <code>2.75rem</code> · ≥1920px <code>3.25–4.5rem</code><br>• <b>Links:</b> Desktop <code>1rem</code> (16px) · ≥1920px <code>1.125–1.625rem</code></div>',
+				'content_classes' => 'zfb-res-ref',
+			]
+		);
+
+		$this->add_control(
 			'navbar_bg',
 			[
 				'label'     => esc_html__( 'Color de fondo', 'zfb-modules' ),

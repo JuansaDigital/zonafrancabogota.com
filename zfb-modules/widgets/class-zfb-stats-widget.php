@@ -328,6 +328,15 @@ class ZFB_Stats_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'zfb_res_reference',
+			[
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => '<div style="font-size:11px;line-height:1.5;background:#f4f7f5;border-left:3px solid #006937;padding:8px 10px;border-radius:4px;color:#1f2937;"><strong>Medidas por defecto (referencia):</strong><br>• <b>Grid Bento:</b> Desktop <code>30rem</code> · ≥1920px <code>38–54rem</code><br>• <b>Cifra grande:</b> Móvil <code>5rem</code> (80px) · Desktop <code>6.75rem</code> (108px) · ≥1920px <code>7–10.5rem</code><br>• <b>Cifra media:</b> Móvil <code>3.25rem</code> (52px) · Desktop <code>4.5rem</code> (72px) · ≥1920px <code>4.75–7rem</code></div>',
+				'content_classes' => 'zfb-res-ref',
+			]
+		);
+
+		$this->add_control(
 			'content_margin_mode',
 			[
 				'label'                => esc_html__( 'Margen lateral del bloque', 'zfb-modules' ),
