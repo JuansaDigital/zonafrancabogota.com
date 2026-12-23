@@ -6,7 +6,7 @@
 
 .zfb-hero {
 	width: 100%;
-	padding-top: clamp(0.5rem, 0.9vw, 1.25rem);
+	padding-top: clamp(1rem, 1.8vw, 2.5rem);
 	padding-bottom: var(--zfb-margin-x-wide);
 }
 
