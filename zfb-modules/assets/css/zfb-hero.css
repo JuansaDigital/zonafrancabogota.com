@@ -12,7 +12,7 @@
 
 @media (min-width: 768px) {
 	.zfb-hero {
-		--zfb-hero-pad-y: 2rem;
+		--zfb-hero-pad-y: 2.125rem;
 	}
 }
 
@@ -290,8 +290,8 @@
    ============================================================================= */
 @media (min-width: 768px) {
 	.zfb-hero-card {
-		min-height: max(25rem, calc(100vh - 11.5rem - (var(--zfb-hero-pad-y) * 2)));
-		min-height: max(25rem, calc(100svh - 11.5rem - (var(--zfb-hero-pad-y) * 2)));
+		min-height: max(28rem, calc(100vh - 6.75rem - (var(--zfb-hero-pad-y) * 2)));
+		min-height: max(28rem, calc(100svh - 6.75rem - (var(--zfb-hero-pad-y) * 2)));
 		padding: 2.75rem 2.75rem 2.75rem;
 		justify-content: flex-end;
 	}
