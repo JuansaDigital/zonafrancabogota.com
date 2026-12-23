@@ -245,8 +245,15 @@
 
 .zfb-cta-card.is-btn-glass a.zfb-cta-btn:hover,
 .zfb-cta-card.is-btn-glass a.zfb-cta-btn:focus-visible {
-	background-color: rgba(255, 255, 255, 0.24);
+	background-color: rgba(255, 255, 255, 0.16);
 	color: var(--zfb-btn-hover-color, var(--zfb-white));
+}
+
+@media (hover: hover) and (min-width: 768px) {
+	.zfb-cta-card.is-btn-glass a.zfb-cta-btn:hover,
+	.zfb-cta-card.is-btn-glass a.zfb-cta-btn:focus-visible {
+		background-color: rgba(255, 255, 255, 0.24);
+	}
 }
 
 .zfb-cta-card.is-btn-glass .zfb-cta-btn-roll::after {
