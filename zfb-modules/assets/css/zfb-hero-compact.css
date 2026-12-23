@@ -6,7 +6,7 @@
 
 .zfb-hc {
 	width: 100%;
-	padding: clamp(0.75rem, 1.25vw, 1.75rem) var(--zfb-margin-x-wide);
+	padding: clamp(1rem, 1.5vw, 2rem) var(--zfb-margin-x-wide);
 }
 
 .zfb-hc-card {
