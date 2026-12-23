@@ -23,7 +23,7 @@
 
 @media (min-width: 1920px) {
 	.zfb-hero {
-		padding-block: clamp(2.25rem, 2.6vw, 4.5rem);
+		padding-block: clamp(1.5rem, 1.8vw, 3rem);
 	}
 }
 
@@ -401,6 +401,8 @@
    ============================================================================= */
 @media (min-width: 1920px) {
 	.zfb-hero-card {
+		min-height: 74vh;
+		min-height: 74svh;
 		padding: clamp(3.25rem, 3.2vw, 5rem) clamp(3.25rem, 3.2vw, 5rem);
 	}
 
