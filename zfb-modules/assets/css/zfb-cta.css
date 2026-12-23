@@ -337,7 +337,11 @@
 		width: 28%;
 		height: 21%;
 		background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 100%);
-		transform: rotate(-45deg) translate3d(55%, 0, 0);
+		transform: rotate(-45deg) translate3d(85%, 0, 0);
+	}
+
+	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-card.is-visible .zfb-cta-shape-2 {
+		transform: rotate(-45deg) translate3d(0, 0, 0);
 	}
 
 	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-shape-3 {
@@ -347,7 +351,7 @@
 		width: 28%;
 		height: 21%;
 		background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.01) 100%);
-		transform: rotate(45deg) translate3d(55%, 0, 0);
+		transform: rotate(45deg) translate3d(85%, 0, 0);
 	}
 
 	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-card.is-visible .zfb-cta-shape-3 {
@@ -361,7 +365,11 @@
 		width: 22%;
 		height: 21%;
 		background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.01) 100%);
-		transform: translate3d(45%, 0, 0);
+		transform: translate3d(85%, 0, 0);
+	}
+
+	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-card.is-visible .zfb-cta-shape-4 {
+		transform: translate3d(0, 0, 0);
 	}
 }
 
