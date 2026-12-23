@@ -506,9 +506,9 @@ final class Navigation_Widget extends Widget_Base {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
-					'ms' => [ 'min' => 100, 'max' => 800, 'step' => 25 ],
+					'ms' => [ 'min' => 100, 'max' => 1200, 'step' => 25 ],
 				],
-				'default'    => [ 'unit' => 'ms', 'size' => 300 ],
+				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
 				'condition'  => [ 'enable_text_roll' => 'yes' ],
 				'selectors'  => [
 					'{{WRAPPER}} .zfb-nav' => '--zfb-nav-roll-duration: {{SIZE}}ms;',
@@ -618,9 +618,9 @@ final class Navigation_Widget extends Widget_Base {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
-					'ms' => [ 'min' => 100, 'max' => 800, 'step' => 25 ],
+					'ms' => [ 'min' => 100, 'max' => 1200, 'step' => 25 ],
 				],
-				'default'    => [ 'unit' => 'ms', 'size' => 300 ],
+				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
 				'selectors'  => [
 					'{{WRAPPER}} .zfb-nav .zfb-nav-cta' => '--zfb-cta-roll-duration: {{SIZE}}ms;',
 				],
@@ -810,9 +810,9 @@ final class Navigation_Widget extends Widget_Base {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
-					'ms' => [ 'min' => 150, 'max' => 800, 'step' => 20 ],
+					'ms' => [ 'min' => 150, 'max' => 1200, 'step' => 25 ],
 				],
-				'default'    => [ 'unit' => 'ms', 'size' => 320 ],
+				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
 				'selectors'  => [
 					'{{WRAPPER}} .zfb-nav' => '--zfb-drawer-duration: {{SIZE}}ms;',
 				],

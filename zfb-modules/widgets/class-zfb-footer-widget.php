@@ -598,9 +598,9 @@ final class Footer_Widget extends Widget_Base {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'ms' ],
 				'range'      => [
-					'ms' => [ 'min' => 150, 'max' => 700, 'step' => 25 ],
+					'ms' => [ 'min' => 150, 'max' => 1200, 'step' => 25 ],
 				],
-				'default'    => [ 'unit' => 'ms', 'size' => 280 ],
+				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
 				'selectors'  => [
 					'{{WRAPPER}} .zfb-footer' => '--zfb-footer-acc-duration: {{SIZE}}ms;',
 				],
