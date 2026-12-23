@@ -5,8 +5,9 @@
  */
 
 .zfb-hero {
+	--zfb-hero-pad-y: clamp(1rem, 1.75vw, 2.5rem);
 	width: 100%;
-	padding-block: var(--zfb-margin-x-wide);
+	padding-block: var(--zfb-hero-pad-y);
 }
 
 .zfb-hero-wrap {
@@ -277,8 +278,8 @@
    ============================================================================= */
 @media (min-width: 768px) {
 	.zfb-hero-card {
-		min-height: max(30rem, calc(100vh - 7.5rem - (var(--zfb-margin-x-wide) * 2)));
-		min-height: max(30rem, calc(100svh - 7.5rem - (var(--zfb-margin-x-wide) * 2)));
+		min-height: max(28rem, calc(100vh - 8.25rem - (var(--zfb-hero-pad-y) * 2)));
+		min-height: max(28rem, calc(100svh - 8.25rem - (var(--zfb-hero-pad-y) * 2)));
 		padding: 2.75rem 2.75rem 2.75rem;
 		justify-content: flex-end;
 	}
@@ -383,8 +384,8 @@
    ============================================================================= */
 @media (min-width: 1920px) {
 	.zfb-hero-card {
-		min-height: max(34rem, calc(100vh - 8.5rem - (var(--zfb-margin-x-wide) * 2)));
-		min-height: max(34rem, calc(100svh - 8.5rem - (var(--zfb-margin-x-wide) * 2)));
+		min-height: max(32rem, calc(100vh - 9.75rem - (var(--zfb-hero-pad-y) * 2)));
+		min-height: max(32rem, calc(100svh - 9.75rem - (var(--zfb-hero-pad-y) * 2)));
 		padding: clamp(3.25rem, 3.2vw, 5rem) clamp(3.25rem, 3.2vw, 5rem);
 	}
 
