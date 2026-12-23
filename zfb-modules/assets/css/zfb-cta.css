@@ -375,6 +375,10 @@
 		max-width: 60rem;
 	}
 
+	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-content {
+		max-width: 40rem;
+	}
+
 	.zfb-cta-subtitle {
 		margin-bottom: 2.5rem;
 	}
@@ -391,6 +395,10 @@
 
 	.zfb-cta-content {
 		max-width: clamp(60rem, 60vw, 86rem);
+	}
+
+	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-content {
+		max-width: clamp(42rem, 42vw, 62rem);
 	}
 
 	.zfb-cta a.zfb-cta-btn {
