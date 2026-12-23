@@ -324,6 +324,45 @@
 		transform: translate3d(45%, 0, 0);
 		transition-delay: 200ms;
 	}
+
+	/* Cápsulas específicas de Consultoría en Desktop: 3 píldoras a la derecha en abanico (-45°, +45°, 0°) */
+	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-shape-1 {
+		display: none;
+	}
+
+	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-shape-2 {
+		top: 10%;
+		left: auto;
+		right: 1%;
+		width: 28%;
+		height: 21%;
+		background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 100%);
+		transform: rotate(-45deg) translate3d(55%, 0, 0);
+	}
+
+	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-shape-3 {
+		top: 66%;
+		left: auto;
+		right: 11%;
+		width: 28%;
+		height: 21%;
+		background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.01) 100%);
+		transform: rotate(45deg) translate3d(55%, 0, 0);
+	}
+
+	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-card.is-visible .zfb-cta-shape-3 {
+		transform: rotate(45deg) translate3d(0, 0, 0);
+	}
+
+	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-shape-4 {
+		top: 48%;
+		bottom: auto;
+		right: -4%;
+		width: 22%;
+		height: 21%;
+		background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.01) 100%);
+		transform: translate3d(45%, 0, 0);
+	}
 }
 
 @media (min-width: 1025px) {
