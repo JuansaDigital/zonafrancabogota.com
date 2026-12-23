@@ -6,7 +6,8 @@
 
 .zfb-hero {
 	width: 100%;
-	padding-block: clamp(1rem, 1.8vw, 2.4rem);
+	padding-top: clamp(0.75rem, 1.25vw, 1.75rem);
+	padding-bottom: var(--zfb-margin-x-wide);
 }
 
 .zfb-hero-wrap {
@@ -20,7 +21,7 @@
 	min-height: 64vh;
 	min-height: 64svh;
 	border-radius: var(--zfb-radius-l);
-	padding: 2rem 1.25rem 1.75rem;
+	padding: 1.5rem 1.25rem 1.5rem;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
@@ -279,7 +280,7 @@
 	.zfb-hero-card {
 		min-height: 78vh;
 		min-height: 78svh;
-		padding: 4rem 3.5rem 3.5rem;
+		padding: 2.75rem 2.75rem 2.75rem;
 		justify-content: flex-end;
 	}
 
@@ -383,7 +384,7 @@
    ============================================================================= */
 @media (min-width: 1920px) {
 	.zfb-hero-card {
-		padding: clamp(4.5rem, 4.5vw, 7rem) clamp(4rem, 4.2vw, 7rem);
+		padding: clamp(3.25rem, 3.2vw, 5rem) clamp(3.25rem, 3.2vw, 5rem);
 	}
 
 	.zfb-hero-content {
