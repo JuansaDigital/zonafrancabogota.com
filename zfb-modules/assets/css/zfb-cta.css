@@ -120,17 +120,26 @@
 	display: block;
 }
 
+.zfb-cta-card.is-title-inline .zfb-cta-title-main,
+.zfb-cta-card.is-title-inline .zfb-cta-title-accent {
+	display: inline;
+}
+
 .zfb-cta-title-accent {
 	color: var(--zfb-unit-accent, var(--e-global-color-accent, var(--zfb-yellow-500)));
+}
+
+.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-title-accent {
+	color: var(--zfb-navy-900, #010B18);
 }
 
 .zfb-cta-subtitle {
 	margin: 0 0 2rem;
 	font-size: var(--zfb-text-body-m);
-	font-weight: 300;
+	font-weight: 400;
 	line-height: 1.5;
-	color: rgba(255, 255, 255, 0.92);
-	max-width: 48ch;
+	color: var(--zfb-white);
+	max-width: 44ch;
 }
 
 /* =============================================================================
@@ -223,6 +232,30 @@
 	width: 1.05em;
 	height: 1.05em;
 	display: block;
+}
+
+/* Variante Botón Glassmorphism traslúcido (Consultoría y seleccionable en cualquier unidad) */
+.zfb-cta-card.is-btn-glass a.zfb-cta-btn {
+	background-color: rgba(255, 255, 255, 0.16);
+	border: 1px solid rgba(255, 255, 255, 0.45);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	color: var(--zfb-white);
+}
+
+.zfb-cta-card.is-btn-glass a.zfb-cta-btn:hover,
+.zfb-cta-card.is-btn-glass a.zfb-cta-btn:focus-visible {
+	background-color: rgba(255, 255, 255, 0.24);
+	color: var(--zfb-btn-hover-color, var(--zfb-white));
+}
+
+.zfb-cta-card.is-btn-glass .zfb-cta-btn-roll::after {
+	color: var(--zfb-btn-hover-color, var(--zfb-white));
+}
+
+.zfb-cta-card.is-btn-glass .zfb-cta-btn-icon {
+	background-color: var(--zfb-white);
+	color: var(--e-global-color-primary, var(--zfb-green-500));
 }
 
 @media (max-width: 767px) {

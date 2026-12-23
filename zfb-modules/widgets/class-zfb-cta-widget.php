@@ -95,6 +95,44 @@ final class CTA_Widget extends Widget_Base {
 				'default' => esc_html__( 'de su empresa', 'zfb-modules' ),
 			]
 		);
+		$this->add_control(
+			'title_line_3',
+			[
+				'label'       => esc_html__( 'Título — Parte final (blanco, opcional)', 'zfb-modules' ),
+				'type'        => Controls_Manager::TEXT,
+				'dynamic'     => [ 'active' => true ],
+				'default'     => '',
+				'description' => esc_html__( 'Para títulos en 3 partes: blanco + destacado + blanco (ej. Consultoría).', 'zfb-modules' ),
+			]
+		);
+
+		$this->add_control(
+			'title_inline',
+			[
+				'label'   => esc_html__( 'Disposición del título', 'zfb-modules' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'auto',
+				'options' => [
+					'auto'   => esc_html__( 'Automático (en línea si hay 3 partes)', 'zfb-modules' ),
+					'inline' => esc_html__( 'En la misma línea (corrido)', 'zfb-modules' ),
+					'block'  => esc_html__( 'En líneas separadas', 'zfb-modules' ),
+				],
+			]
+		);
+
+		$this->add_control(
+			'btn_style',
+			[
+				'label'   => esc_html__( 'Estilo del botón', 'zfb-modules' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'auto',
+				'options' => [
+					'auto'  => esc_html__( 'Automático (Glass en Consultoría, Sólido en General)', 'zfb-modules' ),
+					'glass' => esc_html__( 'Glassmorphism traslúcido (PC y Móvil)', 'zfb-modules' ),
+					'solid' => esc_html__( 'Sólido blanco', 'zfb-modules' ),
+				],
+			]
+		);
 
 		$this->add_control(
 			'title_tag',
@@ -546,6 +584,9 @@ final class CTA_Widget extends Widget_Base {
 		$unit          = (string) ( $settings['business_unit'] ?? 'general' );
 		$title_1       = (string) ( $settings['title_line_1'] ?? '' );
 		$title_2       = (string) ( $settings['title_line_2'] ?? '' );
+		$title_3       = (string) ( $settings['title_line_3'] ?? '' );
+		$title_inline  = (string) ( $settings['title_inline'] ?? 'auto' );
+		$btn_style     = (string) ( $settings['btn_style'] ?? 'auto' );
 		$title_tag     = in_array( (string) ( $settings['title_tag'] ?? 'h2' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['title_tag'] : 'h2';
 		$subtitle      = (string) ( $settings['subtitle'] ?? '' );
 		$btn_label     = (string) ( $settings['btn_label'] ?? '' );
@@ -565,6 +606,14 @@ final class CTA_Widget extends Widget_Base {
 		if ( ! $enable_roll_mobile ) {
 			$card_classes .= ' is-no-roll-mobile';
 		}
+		$use_inline = 'inline' === $title_inline || ( 'auto' === $title_inline && '' !== trim( $title_3 ) );
+		if ( $use_inline ) {
+			$card_classes .= ' is-title-inline';
+		}
+		$use_glass = 'glass' === $btn_style || ( 'auto' === $btn_style && 'consultoria' === $unit );
+		if ( $use_glass ) {
+			$card_classes .= ' is-btn-glass';
+		}
 		?>
 		<section class="zfb-module zfb-cta" data-zfb-unit="<?php echo esc_attr( $unit ); ?>">
 			<div class="zfb-cta-wrap">
@@ -579,13 +628,18 @@ final class CTA_Widget extends Widget_Base {
 					<?php endif; ?>
 
 					<div class="zfb-cta-content">
-						<?php if ( '' !== $title_1 || '' !== $title_2 ) : ?>
+						<?php if ( '' !== $title_1 || '' !== $title_2 || '' !== $title_3 ) : ?>
 							<<?php echo esc_html( $title_tag ); ?> class="zfb-cta-title">
 								<?php if ( '' !== $title_1 ) : ?>
 									<span class="zfb-cta-title-main"><?php echo esc_html( $title_1 ); ?></span>
 								<?php endif; ?>
 								<?php if ( '' !== $title_2 ) : ?>
+									<?php if ( $use_inline && '' !== $title_1 ) : echo ' '; endif; ?>
 									<span class="zfb-cta-title-accent"><?php echo esc_html( $title_2 ); ?></span>
+								<?php endif; ?>
+								<?php if ( '' !== $title_3 ) : ?>
+									<?php if ( $use_inline && ( '' !== $title_1 || '' !== $title_2 ) ) : echo ' '; endif; ?>
+									<span class="zfb-cta-title-main"><?php echo esc_html( $title_3 ); ?></span>
 								<?php endif; ?>
 							</<?php echo esc_html( $title_tag ); ?>>
 						<?php endif; ?>
