@@ -198,3 +198,12 @@ zfb-modules/
   1. Copiarse a `zfb-modules/assets/img/` en formato optimizado (`WebP`/`SVG`).
   2. Importarse automáticamente a la **Biblioteca de Medios** de WordPress (`zfb_modules_media_ids`) al desplegar.
   3. Preseleccionarse en el control `Controls_Manager::MEDIA` del widget usando `\ZFB_Modules\Plugin::get_default_media( 'archivo.webp' )` para que aparezca lista con su miniatura en Elementor y organizada en Medios.
+
+## Estándar de Resoluciones *Above the Fold* (Laptop, Mac, 1920, 2K y 4K)
+- **Altura de Heroes en pantallas Desktop/Laptop (`768px – 1919px`, incluyendo laptops 1366×768 y MacBook Retina 2560×1664):**
+  - Usar `--zfb-hero-pad-y: 2.125rem` (`34px`) arriba y abajo con altura calculada `min-height: max(22rem, calc(100svh - 7.5rem - (var(--zfb-hero-pad-y) * 2)))` (piso bajo `22rem` para que en laptops con viewport de ~`640px` de alto las esquinas inferiores y el marco blanco siempre entren completos *above the fold*).
+- **Altura de Heroes en pantallas Grandes (`≥ 1920px`: Windows 1920×1080 16:9, 2K 2560×1440 y 4K):**
+  - Usar `--zfb-hero-pad-y: clamp(2rem, 1.9vw, 3rem)` y descontar la altura real fluida del header: `min-height: max(32rem, calc(100svh - clamp(8.375rem, 7vw, 10.5rem) - (var(--zfb-hero-pad-y) * 2)))`, garantizando el mismo aire arriba y abajo en todas las proporciones (`16:9` y `16:10`).
+- **Móvil (`≤ 767px`):** usar siempre `svh` (nunca `dvh`) para evitar saltos al ocultarse la barra del navegador, y ocultar `<br>` manuales dentro de títulos/descripciones en `≤ 767px`.
+- **Tarjeta de referencia en Elementor:** incluir al inicio de `TAB_STYLE` en cada widget un cuadro `RAW_HTML` (`zfb_res_reference`) mostrando las medidas por defecto en `rem`/`px` para Móvil, Tablet, Desktop y Widescreen (`≥ 1920px`).
+- **Purga de CloudPanel Varnish Cache:** en cada despliegue a `zona.dijumedia.net`, ejecutar siempre `wp elementor flush-css && wp cache flush && curl -s -X PURGE https://zona.dijumedia.net/` para evitar HTML en caché en navegadores sin sesión de admin.
