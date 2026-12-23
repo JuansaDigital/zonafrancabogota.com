@@ -290,8 +290,8 @@
    ============================================================================= */
 @media (min-width: 768px) {
 	.zfb-hero-card {
-		min-height: 75vh;
-		min-height: 75svh;
+		min-height: max(30rem, calc(100vh - 7.25rem - (var(--zfb-hero-pad-y) * 2)));
+		min-height: max(30rem, calc(100svh - 7.25rem - (var(--zfb-hero-pad-y) * 2)));
 		padding: 2.75rem 2.75rem 2.75rem;
 		justify-content: flex-end;
 	}
