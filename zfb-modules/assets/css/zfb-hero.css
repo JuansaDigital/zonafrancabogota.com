@@ -6,7 +6,25 @@
 
 .zfb-hero {
 	width: 100%;
-	padding-block: clamp(1rem, 1.5vw, 2rem);
+	padding-block: 0.75rem;
+}
+
+@media (min-width: 768px) {
+	.zfb-hero {
+		padding-block: 1.25rem;
+	}
+}
+
+@media (min-width: 1025px) {
+	.zfb-hero {
+		padding-block: 1.5rem;
+	}
+}
+
+@media (min-width: 1920px) {
+	.zfb-hero {
+		padding-block: clamp(2.25rem, 2.6vw, 4.5rem);
+	}
 }
 
 .zfb-hero-wrap {
