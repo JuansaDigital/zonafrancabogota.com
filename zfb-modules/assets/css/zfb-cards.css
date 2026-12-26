@@ -1,0 +1,306 @@
+/**
+ * ZFB Cards — Tarjetas fotográficas con revelado glass/blur en hover (700ms) en PC
+ * y banda informativa siempre visible en móvil/tablet.
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ */
+
+.zfb-cards {
+	--zfb-cards-accent: var(--e-global-color-primary, var(--zfb-green-500));
+	--zfb-cards-duration: 700ms;
+	--zfb-cards-cols-desktop: 4;
+	width: 100%;
+	padding-block: 2.5rem 3.5rem;
+}
+
+.zfb-cards-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+/* =============================================================================
+   1. ENCABEZADO
+   ============================================================================= */
+.zfb-cards-header {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+	margin-bottom: 2rem;
+}
+
+.zfb-cards-heading {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-headline-l);
+	font-weight: 400;
+	line-height: 1.18;
+	letter-spacing: -0.02em;
+	color: var(--zfb-cards-accent);
+	text-wrap: balance;
+}
+
+.zfb-cards-heading strong,
+.zfb-cards-heading b {
+	font-weight: 700;
+}
+
+.zfb-cards-intro {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-m);
+	font-weight: 400;
+	line-height: 1.55;
+	color: var(--zfb-gray-600);
+	max-width: 44ch;
+}
+
+/* =============================================================================
+   2. GRID Y TARJETAS (MÓVIL BASE: SIEMPRE VISIBLE TÍTULO + DESCRIPCIÓN)
+   ============================================================================= */
+.zfb-cards-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+}
+
+.zfb-cards-item {
+	position: relative;
+	width: 100%;
+	min-height: 24rem;
+	aspect-ratio: 4 / 4.6;
+	border-radius: var(--zfb-radius-l);
+	overflow: hidden;
+	background-color: #1f2937;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	isolation: isolate;
+}
+
+.zfb-cards-link {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	text-decoration: none;
+	color: inherit;
+}
+
+.zfb-cards-item > img.zfb-cards-img,
+.zfb-cards-link > img.zfb-cards-img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: center;
+	z-index: 0;
+	pointer-events: none;
+	user-select: none;
+}
+
+/* Degradado suave base (para legibilidad en reposo en PC) */
+.zfb-cards-scrim {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(
+		180deg,
+		rgba(1, 11, 24, 0) 42%,
+		rgba(1, 11, 24, 0.45) 75%,
+		rgba(1, 11, 24, 0.72) 100%
+	);
+	pointer-events: none;
+}
+
+/* Panel glassmorphism inferior (siempre visible en móvil/tablet) */
+.zfb-cards-panel {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	padding: 1.375rem 1.375rem 1.5rem;
+	background: linear-gradient(
+		180deg,
+		rgba(36, 40, 44, 0.56) 0%,
+		rgba(24, 28, 32, 0.82) 100%
+	);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	color: var(--zfb-white);
+	transition:
+		background var(--zfb-cards-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+		padding var(--zfb-cards-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+		backdrop-filter var(--zfb-cards-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-cards-title {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: 1.375rem;
+	font-weight: 400;
+	line-height: 1.24;
+	letter-spacing: -0.015em;
+	color: var(--zfb-white);
+}
+
+.zfb-cards-desc-wrap {
+	display: grid;
+	grid-template-rows: 1fr;
+	margin-top: 0.625rem;
+}
+
+.zfb-cards-desc-inner {
+	overflow: hidden;
+}
+
+.zfb-cards-desc {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-s);
+	font-weight: 400;
+	line-height: 1.5;
+	color: rgba(255, 255, 255, 0.94);
+}
+
+/* =============================================================================
+   3. TABLET (768px - 1024px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	.zfb-cards {
+		padding-block: 3rem 4rem;
+	}
+
+	.zfb-cards-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+}
+
+/* =============================================================================
+   4. DESKTOP (1025px - 1919px) — 4 COLUMNAS + HOVER REVEAL SUAVE (700ms)
+   ============================================================================= */
+@media (min-width: 1025px) {
+	.zfb-cards {
+		padding-block: 3.5rem 4.5rem;
+	}
+
+	.zfb-cards-header {
+		grid-template-columns: 1.15fr 0.85fr;
+		gap: 3rem;
+		align-items: end;
+		margin-bottom: 2.75rem;
+	}
+
+	.zfb-cards-intro {
+		justify-self: end;
+	}
+
+	.zfb-cards-grid {
+		grid-template-columns: repeat(var(--zfb-cards-cols-desktop, 4), minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+
+	.zfb-cards-item {
+		min-height: 29rem;
+		aspect-ratio: 3 / 4.65;
+	}
+
+	/* En reposo PC: panel más sutil solo detrás del título, descripción colapsada */
+	.zfb-cards-panel {
+		padding: 1.75rem 1.375rem 1.5rem;
+		background: linear-gradient(
+			180deg,
+			rgba(30, 34, 38, 0) 0%,
+			rgba(24, 28, 32, 0.52) 45%,
+			rgba(18, 22, 26, 0.72) 100%
+		);
+		-webkit-backdrop-filter: blur(6px);
+		backdrop-filter: blur(6px);
+	}
+
+	.zfb-cards-title {
+		font-size: 1.3125rem;
+	}
+
+	.zfb-cards-desc-wrap {
+		grid-template-rows: 0fr;
+		margin-top: 0;
+		opacity: 0;
+		transition:
+			grid-template-rows var(--zfb-cards-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+			margin-top var(--zfb-cards-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+			opacity var(--zfb-cards-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	/* En hover / focus PC: sube el panel con blur + despliega descripción */
+	.zfb-cards-item:hover .zfb-cards-panel,
+	.zfb-cards-item:focus-within .zfb-cards-panel {
+		padding: 1.75rem 1.375rem 1.75rem;
+		background: linear-gradient(
+			180deg,
+			rgba(36, 40, 44, 0.56) 0%,
+			rgba(22, 26, 30, 0.84) 100%
+		);
+		-webkit-backdrop-filter: blur(14px);
+		backdrop-filter: blur(14px);
+	}
+
+	.zfb-cards-item:hover .zfb-cards-desc-wrap,
+	.zfb-cards-item:focus-within .zfb-cards-desc-wrap {
+		grid-template-rows: 1fr;
+		margin-top: 0.75rem;
+		opacity: 1;
+	}
+}
+
+/* =============================================================================
+   5. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-cards {
+		padding-block: clamp(4rem, 4.2vw, 6.5rem) clamp(5rem, 5vw, 7.5rem);
+	}
+
+	.zfb-cards-header {
+		gap: clamp(3.5rem, 4vw, 6.5rem);
+		margin-bottom: clamp(3rem, 3.2vw, 4.75rem);
+	}
+
+	.zfb-cards-intro {
+		font-size: clamp(1.125rem, 1.05vw, 1.55rem);
+	}
+
+	.zfb-cards-grid {
+		gap: clamp(1.75rem, 1.8vw, 2.75rem);
+	}
+
+	.zfb-cards-item {
+		min-height: clamp(33rem, 32vw, 48rem);
+	}
+
+	.zfb-cards-panel {
+		padding: clamp(1.75rem, 1.8vw, 2.75rem) clamp(1.5rem, 1.6vw, 2.5rem);
+	}
+
+	.zfb-cards-item:hover .zfb-cards-panel,
+	.zfb-cards-item:focus-within .zfb-cards-panel {
+		padding: clamp(2rem, 2vw, 3rem) clamp(1.5rem, 1.6vw, 2.5rem);
+	}
+
+	.zfb-cards-title {
+		font-size: clamp(1.45rem, 1.35vw, 2.1rem);
+	}
+
+	.zfb-cards-desc {
+		font-size: clamp(1rem, 0.94vw, 1.4rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-cards-panel,
+	.zfb-cards-desc-wrap {
+		transition: none;
+	}
+}

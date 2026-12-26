@@ -133,6 +133,12 @@ final class Admin_Panel {
 				'description' => __( 'Módulo destacado de plataforma tecnológica con tarjeta unificada oscura en móvil, 2 paneles lado a lado en PC, cifras animadas y botón Glassmorphism.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'cards' => [
+				'title'       => __( 'ZFB Cards', 'zfb-modules' ),
+				'category'    => __( 'Operación', 'zfb-modules' ),
+				'description' => __( 'Grid de tarjetas fotográficas verticales con revelado Glassmorphism/blur al hover (700ms) en PC y banda descriptiva siempre visible en móvil.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 

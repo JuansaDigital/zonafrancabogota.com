@@ -319,6 +319,16 @@ final class Plugin
 			['zfb-tokens'],
 			$piciz_css_ver
 		);
+
+		$cards_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-cards.css';
+		$cards_css_ver  = file_exists($cards_css_path) ? (string) filemtime($cards_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-cards',
+			ZFB_MODULES_URL . 'assets/css/zfb-cards.css',
+			['zfb-tokens'],
+			$cards_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -549,6 +559,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('piciz')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-piciz-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Piciz_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('cards')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-cards-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Cards_Widget());
 		}
 	}
 
