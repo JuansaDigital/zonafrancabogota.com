@@ -1,0 +1,447 @@
+/**
+ * ZFB Pasos — Sección interactiva de pasos con scroll sticky + clic y animación slide-up de fotos.
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ */
+
+.zfb-steps {
+	--zfb-steps-title-color: var(--e-global-color-primary, var(--zfb-green-500));
+	--zfb-steps-accent: var(--zfb-orange-500, #F16805);
+	--zfb-steps-mobile-accent: #E7B35F;
+	--zfb-steps-mobile-num: #C84B24;
+	--zfb-steps-duration: 700ms;
+	--zfb-steps-count: 5;
+	width: 100%;
+	padding-block: 2.5rem 3rem;
+}
+
+.zfb-steps-sticky {
+	width: 100%;
+}
+
+.zfb-steps-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+/* =============================================================================
+   1. ENCABEZADO
+   ============================================================================= */
+.zfb-steps-header {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+	margin-bottom: 1.75rem;
+}
+
+.zfb-steps-heading {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-headline-l);
+	font-weight: 400;
+	line-height: 1.18;
+	letter-spacing: -0.02em;
+	color: var(--zfb-steps-title-color);
+	text-wrap: balance;
+}
+
+.zfb-steps-heading strong,
+.zfb-steps-heading b {
+	font-weight: 700;
+}
+
+.zfb-steps-intro {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-m);
+	font-weight: 400;
+	line-height: 1.55;
+	color: var(--zfb-gray-600);
+	max-width: 44ch;
+}
+
+/* =============================================================================
+   2. CUERPO MÓVIL (TEXTO ACTIVO -> FOTO -> STEPPER HORIZONTAL)
+   ============================================================================= */
+.zfb-steps-body {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+}
+
+.zfb-steps-mobile-copy {
+	display: block;
+}
+
+.zfb-steps-mobile-item {
+	display: none;
+}
+
+.zfb-steps-mobile-item.is-active {
+	display: block;
+	animation: zfbStepsFade var(--zfb-steps-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes zfbStepsFade {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.zfb-steps-mobile-title {
+	margin: 0 0 0.5rem;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-headline-m);
+	font-weight: 400;
+	line-height: 1.22;
+	color: var(--zfb-steps-title-color);
+}
+
+.zfb-steps-mobile-desc {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-m);
+	font-weight: 400;
+	line-height: 1.55;
+	color: var(--zfb-gray-600);
+}
+
+/* Lista desktop oculta en móvil/tablet */
+.zfb-steps-list-wrap {
+	display: none;
+}
+
+/* =============================================================================
+   3. VISOR DE FOTOGRAFÍAS (SLIDE-UP CONTINUO DE ABAJO HACIA ARRIBA)
+   ============================================================================= */
+.zfb-steps-media {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	border-radius: var(--zfb-radius-l);
+	overflow: hidden;
+	background-color: var(--zfb-gray-200);
+}
+
+.zfb-steps-slide {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	transform: translate3d(0, 100%, 0);
+	transition: transform var(--zfb-steps-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	will-change: transform;
+	z-index: 1;
+}
+
+.zfb-steps-slide.is-past {
+	transform: translate3d(0, 0, 0);
+	z-index: 1;
+}
+
+.zfb-steps-slide.is-active {
+	transform: translate3d(0, 0, 0);
+	z-index: 2;
+}
+
+.zfb-steps-slide.is-future {
+	transform: translate3d(0, 100%, 0);
+	z-index: 3;
+}
+
+.zfb-steps-slide > img.zfb-steps-img {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	display: block;
+	object-fit: cover;
+	object-position: center;
+}
+
+/* =============================================================================
+   4. STEPPER HORIZONTAL MÓVIL (1 - 2 - 3 - 4 - 5)
+   ============================================================================= */
+.zfb-steps-mobile-nav {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 0.5rem;
+	padding-inline: 0.125rem;
+}
+
+.zfb-steps-mobile-track {
+	position: absolute;
+	left: 1.5rem;
+	right: 1.5rem;
+	top: 50%;
+	height: 3px;
+	background-color: #dcdedf;
+	transform: translateY(-50%);
+	z-index: 0;
+	border-radius: 9999px;
+	overflow: hidden;
+}
+
+.zfb-steps-mobile-fill {
+	width: 0%;
+	height: 100%;
+	background-color: var(--zfb-steps-mobile-accent);
+	transition: width var(--zfb-steps-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-steps button.zfb-steps-mobile-dot {
+	position: relative;
+	z-index: 1;
+	width: 3rem;
+	height: 3rem;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 !important;
+	border-radius: 50% !important;
+	background: var(--zfb-white) !important;
+	border: 1.5px solid var(--zfb-steps-mobile-accent) !important;
+	box-shadow: none !important;
+	font-family: var(--zfb-font-family);
+	font-size: 1.125rem;
+	font-weight: 500;
+	color: var(--zfb-steps-mobile-num);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.zfb-steps button.zfb-steps-mobile-dot.is-active,
+.zfb-steps button.zfb-steps-mobile-dot.is-done {
+	background: var(--zfb-steps-mobile-accent) !important;
+	border-color: var(--zfb-steps-mobile-accent) !important;
+	color: var(--zfb-white);
+}
+
+/* =============================================================================
+   5. DESKTOP (>= 1025px) — STEPPER VERTICAL + SCROLL STICKY
+   ============================================================================= */
+@media (min-width: 1025px) {
+	.zfb-steps {
+		padding-block: 3.5rem 4rem;
+	}
+
+	/* Modo Scroll Sticky en PC (solo frontend, no dentro del editor) */
+	.zfb-steps.has-scroll-pin {
+		padding-block: 0;
+		height: calc(var(--zfb-steps-count, 5) * 68vh);
+		position: relative;
+	}
+
+	.zfb-steps.has-scroll-pin .zfb-steps-sticky {
+		position: sticky;
+		top: 0;
+		min-height: 100vh;
+		min-height: 100svh;
+		display: flex;
+		align-items: center;
+		padding-block: 6.5rem 2.5rem;
+	}
+
+	.zfb-steps-header {
+		grid-template-columns: 1.15fr 0.85fr;
+		gap: 3rem;
+		align-items: end;
+		margin-bottom: 2.5rem;
+	}
+
+	.zfb-steps-intro {
+		justify-self: end;
+	}
+
+	.zfb-steps-mobile-copy,
+	.zfb-steps-mobile-nav {
+		display: none;
+	}
+
+	.zfb-steps-body {
+		grid-template-columns: 0.92fr 1.08fr;
+		gap: 4rem;
+		align-items: center;
+	}
+
+	.zfb-steps-list-wrap {
+		display: block;
+		position: relative;
+	}
+
+	.zfb-steps-track {
+		position: absolute;
+		left: 1.375rem;
+		top: 1.75rem;
+		bottom: 2.5rem;
+		width: 2px;
+		background-color: #d5dbe1;
+		z-index: 0;
+		transform: translateX(-50%);
+		overflow: hidden;
+	}
+
+	.zfb-steps-track-fill {
+		width: 100%;
+		height: 0%;
+		background-color: var(--zfb-steps-accent);
+		transition: height var(--zfb-steps-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.zfb-steps-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.zfb-steps-row {
+		position: relative;
+		z-index: 1;
+	}
+
+	.zfb-steps button.zfb-steps-item {
+		width: 100%;
+		display: flex;
+		align-items: flex-start;
+		gap: 1.25rem;
+		padding: 1.125rem 0 !important;
+		background: transparent !important;
+		border: 0 !important;
+		box-shadow: none !important;
+		border-radius: 0 !important;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.zfb-steps-row + .zfb-steps-row .zfb-steps-item-copy {
+		border-top: 1px solid #e2e6ea;
+		padding-top: 1.125rem;
+	}
+
+	.zfb-steps-row + .zfb-steps-row button.zfb-steps-item {
+		padding-top: 0 !important;
+	}
+
+	.zfb-steps-row + .zfb-steps-row .zfb-steps-num {
+		margin-top: 1.125rem;
+	}
+
+	.zfb-steps-num {
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 50%;
+		background-color: var(--zfb-white);
+		border: 1.25px solid #454547;
+		color: #454547;
+		font-family: var(--zfb-font-family);
+		font-size: 1rem;
+		font-weight: 500;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+	}
+
+	.zfb-steps-row.is-active .zfb-steps-num,
+	.zfb-steps-row.is-done .zfb-steps-num {
+		background-color: var(--zfb-steps-accent);
+		border-color: var(--zfb-steps-accent);
+		color: var(--zfb-white);
+	}
+
+	.zfb-steps-item-copy {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.zfb-steps-item-title {
+		display: block;
+		margin: 0 0 0.35rem;
+		font-family: var(--zfb-font-family);
+		font-size: 1.25rem;
+		font-weight: 400;
+		line-height: 1.25;
+		color: var(--zfb-steps-title-color);
+		transition: font-weight 0.2s ease, opacity 0.3s ease;
+	}
+
+	.zfb-steps-row.is-active .zfb-steps-item-title {
+		font-weight: 700;
+	}
+
+	.zfb-steps-item-desc {
+		display: block;
+		margin: 0;
+		font-family: var(--zfb-font-family);
+		font-size: var(--zfb-text-body-s);
+		font-weight: 400;
+		line-height: 1.5;
+		color: var(--zfb-gray-600);
+		max-width: 46ch;
+	}
+
+	.zfb-steps-media {
+		aspect-ratio: 4 / 3.35;
+	}
+}
+
+/* =============================================================================
+   6. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-steps-header {
+		gap: clamp(3.5rem, 4vw, 6.5rem);
+		margin-bottom: clamp(2.75rem, 3vw, 4.5rem);
+	}
+
+	.zfb-steps-intro {
+		font-size: clamp(1.125rem, 1.05vw, 1.55rem);
+	}
+
+	.zfb-steps-body {
+		gap: clamp(4.5rem, 5vw, 8rem);
+	}
+
+	.zfb-steps-num {
+		width: clamp(3.125rem, 2.9vw, 4.5rem);
+		height: clamp(3.125rem, 2.9vw, 4.5rem);
+		font-size: clamp(1.125rem, 1.05vw, 1.6rem);
+	}
+
+	.zfb-steps-track {
+		left: clamp(1.5625rem, 1.45vw, 2.25rem);
+	}
+
+	.zfb-steps button.zfb-steps-item {
+		gap: clamp(1.5rem, 1.5vw, 2.25rem);
+	}
+
+	.zfb-steps-item-title {
+		font-size: clamp(1.375rem, 1.3vw, 2rem);
+	}
+
+	.zfb-steps-item-desc {
+		font-size: clamp(1rem, 0.94vw, 1.4rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-steps-slide,
+	.zfb-steps-track-fill,
+	.zfb-steps-mobile-fill,
+	.zfb-steps-mobile-item.is-active {
+		transition: none;
+		animation: none;
+	}
+}

@@ -299,6 +299,16 @@ final class Plugin
 			['zfb-tokens'],
 			$cf_css_ver
 		);
+
+		$steps_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-steps.css';
+		$steps_css_ver  = file_exists($steps_css_path) ? (string) filemtime($steps_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-steps',
+			ZFB_MODULES_URL . 'assets/css/zfb-steps.css',
+			['zfb-tokens'],
+			$steps_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -420,6 +430,17 @@ final class Plugin
 			$cf_js_ver,
 			true
 		);
+
+		$steps_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-steps.js';
+		$steps_js_ver  = file_exists($steps_js_path) ? (string) filemtime($steps_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-steps',
+			ZFB_MODULES_URL . 'assets/js/zfb-steps.js',
+			[],
+			$steps_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -497,6 +518,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('contact_form')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-contact-form-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Contact_Form_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('steps')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-steps-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Steps_Widget());
 		}
 	}
 
