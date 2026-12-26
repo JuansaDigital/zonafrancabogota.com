@@ -101,21 +101,21 @@
 	user-select: none;
 }
 
-/* Degradado suave base (para legibilidad en reposo en PC) */
+/* Degradado suave base (ligero para mantener el efecto frosted glass luminoso) */
 .zfb-cards-scrim {
 	position: absolute;
 	inset: 0;
 	z-index: 1;
 	background: linear-gradient(
 		180deg,
-		rgba(1, 11, 24, 0) 42%,
-		rgba(1, 11, 24, 0.45) 75%,
-		rgba(1, 11, 24, 0.72) 100%
+		rgba(1, 11, 24, 0) 52%,
+		rgba(1, 11, 24, 0.18) 80%,
+		rgba(1, 11, 24, 0.42) 100%
 	);
 	pointer-events: none;
 }
 
-/* Panel glassmorphism inferior (siempre visible en móvil/tablet) */
+/* Panel glassmorphism inferior (siempre visible en móvil/tablet — tono frosted claro) */
 .zfb-cards-panel {
 	position: relative;
 	z-index: 2;
@@ -123,11 +123,11 @@
 	padding: 1.375rem 1.375rem 1.5rem;
 	background: linear-gradient(
 		180deg,
-		rgba(36, 40, 44, 0.56) 0%,
-		rgba(24, 28, 32, 0.82) 100%
+		rgba(145, 148, 152, 0.36) 0%,
+		rgba(72, 75, 80, 0.54) 100%
 	);
-	-webkit-backdrop-filter: blur(12px);
-	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
 	color: var(--zfb-white);
 	transition:
 		background var(--zfb-cards-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
@@ -207,17 +207,17 @@
 		aspect-ratio: 3 / 4.65;
 	}
 
-	/* En reposo PC: panel más sutil solo detrás del título, descripción colapsada */
+	/* En reposo PC: frosted glass muy sutil y luminoso sin corte duro */
 	.zfb-cards-panel {
 		padding: 1.75rem 1.375rem 1.5rem;
 		background: linear-gradient(
 			180deg,
-			rgba(30, 34, 38, 0) 0%,
-			rgba(24, 28, 32, 0.52) 45%,
-			rgba(18, 22, 26, 0.72) 100%
+			rgba(255, 255, 255, 0) 0%,
+			rgba(120, 124, 128, 0.22) 55%,
+			rgba(72, 75, 80, 0.38) 100%
 		);
-		-webkit-backdrop-filter: blur(6px);
-		backdrop-filter: blur(6px);
+		-webkit-backdrop-filter: blur(8px);
+		backdrop-filter: blur(8px);
 	}
 
 	.zfb-cards-title {
@@ -234,14 +234,14 @@
 			opacity var(--zfb-cards-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
-	/* En hover / focus PC: sube el panel con blur + despliega descripción */
+	/* En hover / focus PC: sube el panel frosted glass claro + despliega descripción */
 	.zfb-cards-item:hover .zfb-cards-panel,
 	.zfb-cards-item:focus-within .zfb-cards-panel {
 		padding: 1.75rem 1.375rem 1.75rem;
 		background: linear-gradient(
 			180deg,
-			rgba(36, 40, 44, 0.56) 0%,
-			rgba(22, 26, 30, 0.84) 100%
+			rgba(145, 148, 152, 0.38) 0%,
+			rgba(72, 75, 80, 0.56) 100%
 		);
 		-webkit-backdrop-filter: blur(14px);
 		backdrop-filter: blur(14px);
