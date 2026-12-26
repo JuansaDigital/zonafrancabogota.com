@@ -166,6 +166,17 @@ class ZFB_Certifications_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'enable_marquee',
+			[
+				'label'        => esc_html__( 'Activar carrusel infinito', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'description'  => esc_html__( 'Si se desactiva, los logos se muestran centrados de forma estática sin duplicarse.', 'zfb-modules' ),
+			]
+		);
+
+		$this->add_control(
 			'speed',
 			[
 				'label'      => esc_html__( 'Duración del ciclo (segundos)', 'zfb-modules' ),
@@ -173,6 +184,7 @@ class ZFB_Certifications_Widget extends Widget_Base {
 				'size_units' => [ 's' ],
 				'range'      => [ 's' => [ 'min' => 10, 'max' => 80, 'step' => 2 ] ],
 				'default'    => [ 'unit' => 's', 'size' => 34 ],
+				'condition'  => [ 'enable_marquee' => 'yes' ],
 				'selectors'  => [
 					'{{WRAPPER}} .zfb-certs-track' => '--zfb-certs-speed: {{SIZE}}s;',
 				],
@@ -182,10 +194,11 @@ class ZFB_Certifications_Widget extends Widget_Base {
 		$this->add_control(
 			'direction',
 			[
-				'label'   => esc_html__( 'Dirección', 'zfb-modules' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'rtl',
-				'options' => [
+				'label'     => esc_html__( 'Dirección', 'zfb-modules' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'rtl',
+				'condition' => [ 'enable_marquee' => 'yes' ],
+				'options'   => [
 					'rtl' => esc_html__( 'Derecha a izquierda', 'zfb-modules' ),
 					'ltr' => esc_html__( 'Izquierda a derecha', 'zfb-modules' ),
 				],
@@ -199,6 +212,7 @@ class ZFB_Certifications_Widget extends Widget_Base {
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
+				'condition'    => [ 'enable_marquee' => 'yes' ],
 			]
 		);
 
@@ -402,14 +416,23 @@ class ZFB_Certifications_Widget extends Widget_Base {
 	protected function render(): void {
 		$settings    = $this->get_settings_for_display();
 		$items       = is_array( $settings['items'] ?? null ) ? $settings['items'] : [];
-		if ( empty( $items ) ) {
+		$valid_items = [];
+
+		foreach ( $items as $item ) {
+			if ( ! empty( $item['logo']['url'] ) ) {
+				$valid_items[] = $item;
+			}
+		}
+
+		if ( empty( $valid_items ) ) {
 			return;
 		}
 
-		$heading     = (string) ( $settings['heading'] ?? '' );
-		$heading_tag = in_array( (string) ( $settings['heading_tag'] ?? 'h2' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['heading_tag'] : 'h2';
-		$direction   = 'ltr' === (string) ( $settings['direction'] ?? 'rtl' ) ? 'ltr' : 'rtl';
-		$pause_hover = 'yes' === ( $settings['pause_on_hover'] ?? 'yes' );
+		$heading        = (string) ( $settings['heading'] ?? '' );
+		$heading_tag    = in_array( (string) ( $settings['heading_tag'] ?? 'h2' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['heading_tag'] : 'h2';
+		$enable_marquee = 'yes' === ( $settings['enable_marquee'] ?? 'yes' );
+		$direction      = 'ltr' === (string) ( $settings['direction'] ?? 'rtl' ) ? 'ltr' : 'rtl';
+		$pause_hover    = 'yes' === ( $settings['pause_on_hover'] ?? 'yes' );
 
 		$allowed_html = [
 			'strong' => [],
@@ -417,6 +440,31 @@ class ZFB_Certifications_Widget extends Widget_Base {
 			'br'     => [],
 			'span'   => [ 'class' => [] ],
 		];
+
+		$render_card = static function ( array $item ): void {
+			$img_url = (string) $item['logo']['url'];
+			$alt     = (string) ( $item['title'] ?? 'Certificación' );
+			$url     = ! empty( $item['link']['url'] ) ? (string) $item['link']['url'] : '';
+			$target  = ! empty( $item['link']['is_external'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+
+			if ( '' !== $url ) {
+				?>
+				<a class="zfb-certs-card" href="<?php echo esc_url( $url ); ?>"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" decoding="async" />
+				</a>
+				<?php
+			} else {
+				?>
+				<div class="zfb-certs-card">
+					<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" decoding="async" />
+				</div>
+				<?php
+			}
+		};
+
+		// Garantizar al menos 12 tarjetas por mitad para cubrir hasta pantallas 2K/4K sin huecos vacíos.
+		$count   = count( $valid_items );
+		$repeats = $count > 0 ? max( 1, (int) ceil( 12 / $count ) ) : 1;
 
 		$marquee_classes = 'zfb-certs-marquee zfb-certs--' . $direction;
 		if ( $pause_hover ) {
@@ -432,34 +480,29 @@ class ZFB_Certifications_Widget extends Widget_Base {
 				</header>
 			<?php endif; ?>
 
-			<div class="<?php echo esc_attr( $marquee_classes ); ?>">
-				<div class="zfb-certs-track">
-					<?php for ( $loop = 0; $loop < 2; $loop++ ) : ?>
-						<div class="zfb-certs-group"<?php echo 1 === $loop ? ' aria-hidden="true"' : ''; ?>>
-							<?php foreach ( $items as $item ) : ?>
-								<?php
-								$img_url = ! empty( $item['logo']['url'] ) ? (string) $item['logo']['url'] : '';
-								if ( '' === $img_url ) {
-									continue;
-								}
-								$alt    = (string) ( $item['title'] ?? 'Certificación' );
-								$url    = ! empty( $item['link']['url'] ) ? (string) $item['link']['url'] : '';
-								$target = ! empty( $item['link']['is_external'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
-								?>
-								<?php if ( '' !== $url ) : ?>
-									<a class="zfb-certs-card" href="<?php echo esc_url( $url ); ?>"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-										<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" decoding="async" />
-									</a>
-								<?php else : ?>
-									<div class="zfb-certs-card">
-										<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" decoding="async" />
-									</div>
-								<?php endif; ?>
-							<?php endforeach; ?>
-						</div>
-					<?php endfor; ?>
+			<?php if ( $enable_marquee ) : ?>
+				<div class="<?php echo esc_attr( $marquee_classes ); ?>">
+					<div class="zfb-certs-track">
+						<?php for ( $loop = 0; $loop < 2; $loop++ ) : ?>
+							<div class="zfb-certs-group"<?php echo 1 === $loop ? ' aria-hidden="true"' : ''; ?>>
+								<?php for ( $r = 0; $r < $repeats; $r++ ) : ?>
+									<?php foreach ( $valid_items as $item ) : ?>
+										<?php $render_card( $item ); ?>
+									<?php endforeach; ?>
+								<?php endfor; ?>
+							</div>
+						<?php endfor; ?>
+					</div>
 				</div>
-			</div>
+			<?php else : ?>
+				<div class="zfb-certs-marquee zfb-certs-marquee--static">
+					<div class="zfb-certs-group zfb-certs-group--static">
+						<?php foreach ( $valid_items as $item ) : ?>
+							<?php $render_card( $item ); ?>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			<?php endif; ?>
 		</section>
 		<?php
 	}

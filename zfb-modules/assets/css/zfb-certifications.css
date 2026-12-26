@@ -56,9 +56,20 @@
 
 .zfb-certs-group {
 	display: flex;
+	flex-shrink: 0;
 	align-items: stretch;
 	gap: 1rem;
 	padding-right: 1rem;
+}
+
+.zfb-certs-marquee--static {
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+.zfb-certs-group--static {
+	flex-wrap: wrap;
+	justify-content: center;
+	padding-right: 0 !important;
 }
 
 .zfb-certs-card {
