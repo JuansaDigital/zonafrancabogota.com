@@ -339,6 +339,16 @@ final class Plugin
 			['zfb-tokens'],
 			$tech_css_ver
 		);
+
+		$frank_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-frank.css';
+		$frank_css_ver  = file_exists($frank_css_path) ? (string) filemtime($frank_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-frank',
+			ZFB_MODULES_URL . 'assets/css/zfb-frank.css',
+			['zfb-tokens'],
+			$frank_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -590,6 +600,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('technology')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-technology-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Technology_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('frank')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-frank-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Frank_Widget());
 		}
 	}
 

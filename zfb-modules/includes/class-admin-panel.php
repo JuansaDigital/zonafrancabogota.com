@@ -145,6 +145,12 @@ final class Admin_Panel {
 				'description' => __( 'Encabezado con 2 tarjetas estadísticas con contador animado (99,9%, 24/7), 4 tarjetas fotográficas con Glassmorphism (700ms) y pie de sección.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'frank' => [
+				'title'       => __( 'ZFB Frank', 'zfb-modules' ),
+				'category'    => __( 'Tecnología', 'zfb-modules' ),
+				'description' => __( 'Módulo destacado de FRANK (asistente IA) con tarjeta oscura unificada en móvil y 2 paneles lado a lado en PC con botón CTA opcional.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 
