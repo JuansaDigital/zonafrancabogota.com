@@ -112,7 +112,9 @@
 				if (scrollable <= 0) {
 					return;
 				}
-				var progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+				var raw = -rect.top / scrollable;
+				// Pequeño margen inicial/final (8%) para que la sección quede centrada antes de pasar del paso 1 al 2.
+				var progress = Math.max(0, Math.min(1, (raw - 0.08) / 0.84));
 				var idx = Math.round(progress * (total - 1));
 				setActive(idx);
 			}

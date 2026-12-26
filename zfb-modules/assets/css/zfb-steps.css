@@ -236,25 +236,26 @@
 	/* Modo Scroll Sticky en PC (solo frontend, no dentro del editor) */
 	.zfb-steps.has-scroll-pin {
 		padding-block: 0;
-		height: calc(var(--zfb-steps-count, 5) * 68vh);
+		height: calc(var(--zfb-steps-count, 5) * 72vh);
 		position: relative;
 	}
 
 	.zfb-steps.has-scroll-pin .zfb-steps-sticky {
 		position: sticky;
 		top: 0;
-		min-height: 100vh;
-		min-height: 100svh;
+		height: 100vh;
+		height: 100svh;
 		display: flex;
 		align-items: center;
-		padding-block: 6.5rem 2.5rem;
+		padding-block: 2.5rem 2rem;
+		overflow: hidden;
 	}
 
 	.zfb-steps-header {
 		grid-template-columns: 1.15fr 0.85fr;
 		gap: 3rem;
 		align-items: end;
-		margin-bottom: 2.5rem;
+		margin-bottom: 1.75rem;
 	}
 
 	.zfb-steps-intro {
@@ -267,14 +268,15 @@
 	}
 
 	.zfb-steps-body {
-		grid-template-columns: 0.92fr 1.08fr;
-		gap: 4rem;
+		grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+		gap: 3.5rem;
 		align-items: center;
 	}
 
 	.zfb-steps-list-wrap {
 		display: block;
 		position: relative;
+		min-width: 0;
 	}
 
 	.zfb-steps-track {
@@ -307,6 +309,7 @@
 	.zfb-steps-row {
 		position: relative;
 		z-index: 1;
+		min-width: 0;
 	}
 
 	.zfb-steps button.zfb-steps-item {
@@ -314,12 +317,14 @@
 		display: flex;
 		align-items: flex-start;
 		gap: 1.25rem;
-		padding: 1.125rem 0 !important;
+		padding: 0.95rem 0 !important;
 		background: transparent !important;
 		border: 0 !important;
 		box-shadow: none !important;
 		border-radius: 0 !important;
 		text-align: left;
+		white-space: normal !important;
+		overflow-wrap: break-word;
 		cursor: pointer;
 	}
 
@@ -392,7 +397,9 @@
 	}
 
 	.zfb-steps-media {
-		aspect-ratio: 4 / 3.35;
+		aspect-ratio: 4 / 3;
+		max-height: min(64svh, 42rem);
+		width: 100%;
 	}
 }
 
