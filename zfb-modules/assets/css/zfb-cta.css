@@ -137,12 +137,6 @@
 	color: var(--zfb-orange-300, #F6A03B);
 }
 
-/* En Operador (fondo azul pizarra #233145), las píldoras en móvil también son oscuras (#010B18) */
-.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-2,
-.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-3 {
-	background: linear-gradient(90deg, rgba(1, 11, 24, 0.55) 0%, rgba(1, 11, 24, 0.02) 100%);
-}
-
 .zfb-cta-subtitle {
 	margin: 0 0 2rem;
 	font-size: var(--zfb-text-body-m);
