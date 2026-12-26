@@ -76,7 +76,7 @@ class ZFB_Offer_Widget extends Widget_Base {
 				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
 				'rows'        => 3,
-				'default'     => '<strong>Encuentre</strong> el espacio que su operación necesita',
+				'default'     => "<strong>Encuentre</strong> el espacio\nque su operación\nnecesita",
 				'label_block' => true,
 			]
 		);
@@ -458,6 +458,7 @@ class ZFB_Offer_Widget extends Widget_Base {
 					'px'  => [ 'min' => 12, 'max' => 80 ],
 				],
 				'selectors'  => [
+					'{{WRAPPER}} .zfb-offer' => '--zfb-offer-col-gap: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .zfb-offer-grid' => 'column-gap: {{SIZE}}{{UNIT}};',
 				],
 			]
@@ -474,7 +475,9 @@ class ZFB_Offer_Widget extends Widget_Base {
 					'px'  => [ 'min' => 16, 'max' => 96 ],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .zfb-offer-grid' => 'row-gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .zfb-offer' => '--zfb-offer-row-gap: {{SIZE}}{{UNIT}};',
+					'(tablet){{WRAPPER}} .zfb-offer-grid' => 'row-gap: {{SIZE}}{{UNIT}};',
+					'(mobile){{WRAPPER}} .zfb-offer-grid' => 'row-gap: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
