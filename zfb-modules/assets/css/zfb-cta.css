@@ -133,6 +133,10 @@
 	color: var(--zfb-navy-900, #010B18);
 }
 
+.zfb-cta[data-zfb-unit="operador"] .zfb-cta-title-accent {
+	color: var(--zfb-orange-300, #F6A03B);
+}
+
 .zfb-cta-subtitle {
 	margin: 0 0 2rem;
 	font-size: var(--zfb-text-body-m);
@@ -385,6 +389,13 @@
 	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-card.is-visible .zfb-cta-shape-4 {
 		transform: translate3d(0, 0, 0);
 	}
+
+	/* En Operador (fondo azul pizarra #233145), las 3 píldoras en abanico son oscuras (#010B18) */
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-2,
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-3,
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-4 {
+		background: linear-gradient(90deg, rgba(1, 11, 24, 0.72) 0%, rgba(1, 11, 24, 0.02) 100%);
+	}
 }
 
 @media (min-width: 1025px) {
@@ -397,7 +408,8 @@
 		max-width: 60rem;
 	}
 
-	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-content {
+	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-content,
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-content {
 		max-width: 40rem;
 	}
 
@@ -419,7 +431,8 @@
 		max-width: clamp(60rem, 60vw, 86rem);
 	}
 
-	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-content {
+	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-content,
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-content {
 		max-width: clamp(42rem, 42vw, 62rem);
 	}
 
