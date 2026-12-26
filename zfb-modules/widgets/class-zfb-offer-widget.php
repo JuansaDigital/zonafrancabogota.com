@@ -253,6 +253,43 @@ class ZFB_Offer_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'enable_text_roll',
+			[
+				'label'        => esc_html__( 'Animación text-roll en enlaces', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'separator'    => 'before',
+			]
+		);
+
+		$this->add_control(
+			'enable_text_roll_mobile',
+			[
+				'label'        => esc_html__( 'Mantener text-roll en móvil', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'no',
+				'condition'    => [ 'enable_text_roll' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'btn_roll_speed',
+			[
+				'label'      => esc_html__( 'Velocidad text-roll (ms)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'ms' ],
+				'range'      => [ 'ms' => [ 'min' => 200, 'max' => 1400, 'step' => 50 ] ],
+				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
+				'condition'  => [ 'enable_text_roll' => 'yes' ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-offer' => '--zfb-btn-roll-duration: {{SIZE}}ms;',
+				],
+			]
+		);
+
 		$this->end_controls_section();
 
 		/* =====================================================================
@@ -515,8 +552,7 @@ class ZFB_Offer_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Color del enlace y círculo', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .zfb-offer-cta, {{WRAPPER}} .zfb-offer-cta:hover' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .zfb-offer-cta-circle' => 'border-color: {{VALUE}}; color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-offer' => '--zfb-offer-cta-color: {{VALUE}};',
 				],
 			]
 		);
@@ -533,6 +569,16 @@ class ZFB_Offer_Widget extends Widget_Base {
 		$description       = trim( (string) ( $settings['description'] ?? '' ) );
 		$default_cta_label = trim( (string) ( $settings['default_cta_label'] ?? 'Conozca más aquí' ) );
 		$cards             = is_array( $settings['cards'] ?? null ) ? $settings['cards'] : [];
+		$enable_roll       = 'yes' === ( $settings['enable_text_roll'] ?? 'yes' );
+		$enable_roll_mob   = 'yes' === ( $settings['enable_text_roll_mobile'] ?? 'no' );
+
+		$classes = [ 'zfb-module', 'zfb-offer' ];
+		if ( ! $enable_roll ) {
+			$classes[] = 'is-no-roll';
+		}
+		if ( ! $enable_roll_mob ) {
+			$classes[] = 'is-no-roll-mobile';
+		}
 
 		$allowed_html = [
 			'strong' => [],
@@ -543,7 +589,7 @@ class ZFB_Offer_Widget extends Widget_Base {
 
 		$arrow_svg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10"/><path d="M9 4l4 4-4 4"/></svg>';
 		?>
-		<section class="zfb-module zfb-offer">
+		<section class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>">
 			<div class="zfb-offer-wrap">
 				<div class="zfb-offer-grid">
 					<header class="zfb-offer-intro">
@@ -601,7 +647,9 @@ class ZFB_Offer_Widget extends Widget_Base {
 							<?php if ( '' !== $cta_label && '' !== $url ) : ?>
 								<a class="zfb-offer-cta" href="<?php echo esc_url( $url ); ?>"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 									<span class="zfb-offer-cta-circle" aria-hidden="true"><?php echo $arrow_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-									<span><?php echo esc_html( $cta_label ); ?></span>
+									<span class="zfb-offer-cta-roll" data-text="<?php echo esc_attr( $cta_label ); ?>">
+										<span class="zfb-offer-cta-roll-inner"><?php echo esc_html( $cta_label ); ?></span>
+									</span>
 								</a>
 							<?php endif; ?>
 						</article>
