@@ -208,9 +208,10 @@ final class ZFB_Contact_Form_Widget extends Widget_Base {
 		$this->add_control(
 			'card_title',
 			[
-				'label'       => esc_html__( 'Título de la tarjeta', 'zfb-modules' ),
-				'type'        => Controls_Manager::TEXT,
+				'label'       => esc_html__( 'Título de la tarjeta (soporta Enter, <br> y <strong>)', 'zfb-modules' ),
+				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
+				'rows'        => 2,
 				'default'     => 'Solicite más información',
 				'label_block' => true,
 			]
@@ -219,9 +220,10 @@ final class ZFB_Contact_Form_Widget extends Widget_Base {
 		$this->add_control(
 			'card_subtitle',
 			[
-				'label'       => esc_html__( 'Subtítulo de la tarjeta', 'zfb-modules' ),
-				'type'        => Controls_Manager::TEXT,
+				'label'       => esc_html__( 'Subtítulo de la tarjeta (soporta Enter y <br>)', 'zfb-modules' ),
+				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic'     => [ 'active' => true ],
+				'rows'        => 2,
 				'default'     => 'Un asesor se pondrá en contacto para conocer su solicitud.',
 				'label_block' => true,
 			]
@@ -897,11 +899,11 @@ final class ZFB_Contact_Form_Widget extends Widget_Base {
 
 						<div class="zfb-cf-card">
 							<?php if ( '' !== trim( $card_title ) ) : ?>
-								<h3 class="zfb-cf-card-title"><?php echo esc_html( $card_title ); ?></h3>
+								<h3 class="zfb-cf-card-title"><?php echo wp_kses( nl2br( $card_title ), $allowed_html ); ?></h3>
 							<?php endif; ?>
 
 							<?php if ( '' !== trim( $card_subtitle ) ) : ?>
-								<p class="zfb-cf-card-subtitle"><?php echo esc_html( $card_subtitle ); ?></p>
+								<p class="zfb-cf-card-subtitle"><?php echo wp_kses( nl2br( $card_subtitle ), $allowed_html ); ?></p>
 							<?php endif; ?>
 
 							<form class="zfb-cf-form" method="post" novalidate>
