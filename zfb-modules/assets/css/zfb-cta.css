@@ -143,10 +143,14 @@
 	background: linear-gradient(90deg, rgba(1, 11, 24, 0.55) 0%, rgba(1, 11, 24, 0.02) 100%);
 }
 
-/* En Gestor Inmobiliario (fondo verde petróleo #013224), las píldoras son verde esmeralda/petróleo luminoso */
+/* En Gestor Inmobiliario: fondo --zfb-green-deep (#002E23) y píldoras --zfb-green-emerald (#016C58) */
+.zfb-cta[data-zfb-unit="inmobiliario"] {
+	--zfb-unit-bg: var(--zfb-green-deep, #002E23);
+}
+
 .zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-2,
 .zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-3 {
-	background: linear-gradient(90deg, rgba(14, 134, 102, 0.55) 0%, rgba(14, 134, 102, 0.02) 100%);
+	background: linear-gradient(90deg, rgba(1, 108, 88, 0.65) 0%, rgba(1, 108, 88, 0.02) 100%);
 }
 
 .zfb-cta-subtitle {
@@ -409,11 +413,11 @@
 		background: linear-gradient(90deg, rgba(1, 11, 24, 0.72) 0%, rgba(1, 11, 24, 0.02) 100%);
 	}
 
-	/* En Gestor Inmobiliario (fondo #013224), las 3 píldoras en abanico son verde petróleo luminoso */
+	/* En Gestor Inmobiliario (fondo #002E23), las 3 píldoras en abanico usan --zfb-green-emerald (#016C58) */
 	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-2,
 	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-3,
 	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-4 {
-		background: linear-gradient(90deg, rgba(14, 134, 102, 0.65) 0%, rgba(14, 134, 102, 0.03) 100%);
+		background: linear-gradient(90deg, rgba(1, 108, 88, 0.72) 0%, rgba(1, 108, 88, 0.02) 100%);
 	}
 }
 
