@@ -109,6 +109,12 @@ final class Admin_Panel {
 				'description' => __( 'Bloque editorial de 2 columnas (título, descripción y fotografía redondeada) con inversión izquierda/derecha, eyebrow y botón CTA opcionales.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'practice_areas' => [
+				'title'       => __( 'ZFB Áreas de práctica', 'zfb-modules' ),
+				'category'    => __( 'Consultoría', 'zfb-modules' ),
+				'description' => __( 'Grid de 3 columnas con celda introductoria y tarjetas editables de áreas de práctica con espacio de foto y enlace opcional.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 

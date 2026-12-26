@@ -277,6 +277,16 @@ final class Plugin
 			['zfb-tokens'],
 			$acc_css_ver
 		);
+
+		$pa_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-practice-areas.css';
+		$pa_css_ver  = file_exists($pa_css_path) ? (string) filemtime($pa_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-practice-areas',
+			ZFB_MODULES_URL . 'assets/css/zfb-practice-areas.css',
+			['zfb-tokens'],
+			$pa_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -454,6 +464,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('accompaniment')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-accompaniment-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Accompaniment_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('practice_areas')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-practice-areas-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Practice_Areas_Widget());
 		}
 	}
 
