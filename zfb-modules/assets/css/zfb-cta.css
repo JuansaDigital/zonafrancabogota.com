@@ -143,6 +143,12 @@
 	background: linear-gradient(90deg, rgba(1, 11, 24, 0.55) 0%, rgba(1, 11, 24, 0.02) 100%);
 }
 
+/* En Gestor Inmobiliario (fondo verde petróleo #013224), las píldoras son verde esmeralda/petróleo luminoso */
+.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-2,
+.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-3 {
+	background: linear-gradient(90deg, rgba(14, 134, 102, 0.55) 0%, rgba(14, 134, 102, 0.02) 100%);
+}
+
 .zfb-cta-subtitle {
 	margin: 0 0 2rem;
 	font-size: var(--zfb-text-body-m);
@@ -335,14 +341,16 @@
 		transition-delay: 200ms;
 	}
 
-	/* Cápsulas específicas de Consultoría y Operador en Desktop: 3 píldoras a la derecha en abanico (-45°, +45°, 0°) */
+	/* Cápsulas específicas de Consultoría, Operador e Inmobiliario en Desktop: 3 píldoras a la derecha en abanico (-45°, +45°, 0°) */
 	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-shape-1,
-	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-1 {
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-1,
+	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-1 {
 		display: none;
 	}
 
 	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-shape-2,
-	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-2 {
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-2,
+	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-2 {
 		top: 10%;
 		left: auto;
 		right: 1%;
@@ -353,12 +361,14 @@
 	}
 
 	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-card.is-visible .zfb-cta-shape-2,
-	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-card.is-visible .zfb-cta-shape-2 {
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-card.is-visible .zfb-cta-shape-2,
+	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-card.is-visible .zfb-cta-shape-2 {
 		transform: rotate(-45deg) translate3d(0, 0, 0);
 	}
 
 	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-shape-3,
-	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-3 {
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-3,
+	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-3 {
 		top: 66%;
 		left: auto;
 		right: 11%;
@@ -369,12 +379,14 @@
 	}
 
 	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-card.is-visible .zfb-cta-shape-3,
-	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-card.is-visible .zfb-cta-shape-3 {
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-card.is-visible .zfb-cta-shape-3,
+	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-card.is-visible .zfb-cta-shape-3 {
 		transform: rotate(45deg) translate3d(0, 0, 0);
 	}
 
 	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-shape-4,
-	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-4 {
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-4,
+	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-4 {
 		top: 48%;
 		bottom: auto;
 		right: -4%;
@@ -385,7 +397,8 @@
 	}
 
 	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-card.is-visible .zfb-cta-shape-4,
-	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-card.is-visible .zfb-cta-shape-4 {
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-card.is-visible .zfb-cta-shape-4,
+	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-card.is-visible .zfb-cta-shape-4 {
 		transform: translate3d(0, 0, 0);
 	}
 
@@ -394,6 +407,13 @@
 	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-3,
 	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-shape-4 {
 		background: linear-gradient(90deg, rgba(1, 11, 24, 0.72) 0%, rgba(1, 11, 24, 0.02) 100%);
+	}
+
+	/* En Gestor Inmobiliario (fondo #013224), las 3 píldoras en abanico son verde petróleo luminoso */
+	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-2,
+	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-3,
+	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-shape-4 {
+		background: linear-gradient(90deg, rgba(14, 134, 102, 0.65) 0%, rgba(14, 134, 102, 0.03) 100%);
 	}
 }
 
@@ -413,6 +433,10 @@
 
 	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-content {
 		max-width: 35rem;
+	}
+
+	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-content {
+		max-width: 38rem;
 	}
 
 	.zfb-cta-subtitle {
@@ -439,6 +463,10 @@
 
 	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-content {
 		max-width: clamp(36rem, 36vw, 54rem);
+	}
+
+	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-content {
+		max-width: clamp(38rem, 38vw, 58rem);
 	}
 
 	.zfb-cta a.zfb-cta-btn {

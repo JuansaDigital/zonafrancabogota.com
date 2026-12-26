@@ -610,7 +610,7 @@ final class CTA_Widget extends Widget_Base {
 		if ( $use_inline ) {
 			$card_classes .= ' is-title-inline';
 		}
-		$use_glass = 'glass' === $btn_style || ( 'auto' === $btn_style && in_array( $unit, [ 'consultoria', 'operador' ], true ) );
+		$use_glass = 'glass' === $btn_style || ( 'auto' === $btn_style && in_array( $unit, [ 'consultoria', 'operador', 'inmobiliario' ], true ) );
 		if ( $use_glass ) {
 			$card_classes .= ' is-btn-glass';
 		}
