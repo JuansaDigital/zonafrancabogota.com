@@ -408,9 +408,12 @@
 		max-width: 60rem;
 	}
 
-	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-content,
-	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-content {
+	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-content {
 		max-width: 40rem;
+	}
+
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-content {
+		max-width: 35rem;
 	}
 
 	.zfb-cta-subtitle {
@@ -431,9 +434,12 @@
 		max-width: clamp(60rem, 60vw, 86rem);
 	}
 
-	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-content,
-	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-content {
+	.zfb-cta[data-zfb-unit="consultoria"] .zfb-cta-content {
 		max-width: clamp(42rem, 42vw, 62rem);
+	}
+
+	.zfb-cta[data-zfb-unit="operador"] .zfb-cta-content {
+		max-width: clamp(36rem, 36vw, 54rem);
 	}
 
 	.zfb-cta a.zfb-cta-btn {
