@@ -1,0 +1,447 @@
+/**
+ * ZFB Tecnología — Encabezado + 2 tarjetas estadísticas con contador animado
+ * + grilla de 4 tarjetas fotográficas con glassmorfismo (700ms hover PC / visible móvil) + pie.
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ */
+
+.zfb-tech {
+	--zfb-tech-accent: var(--e-global-color-primary, var(--zfb-green-500));
+	--zfb-tech-dot: #F6A03B;
+	--zfb-tech-duration: 700ms;
+	--zfb-tech-cols-desktop: 4;
+	width: 100%;
+	padding-block: 2.5rem 3.5rem;
+}
+
+.zfb-tech-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+/* =============================================================================
+   1. FILA SUPERIOR: INTRO + 2 TARJETAS ESTADÍSTICAS
+   ============================================================================= */
+.zfb-tech-top {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+	margin-bottom: 1.75rem;
+}
+
+.zfb-tech-intro {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	gap: 0.875rem;
+}
+
+.zfb-tech-eyebrow {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 0.5rem;
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.35;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--zfb-gray-600);
+	max-width: 28ch;
+}
+
+.zfb-tech-eyebrow-dot {
+	flex: 0 0 auto;
+	width: 0.4375rem;
+	height: 0.4375rem;
+	border-radius: 50%;
+	background-color: var(--zfb-tech-dot);
+	margin-top: 0.25rem;
+}
+
+.zfb-tech-heading {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-headline-l);
+	font-weight: 400;
+	line-height: 1.16;
+	letter-spacing: -0.02em;
+	color: var(--zfb-tech-accent);
+	text-wrap: balance;
+}
+
+.zfb-tech-heading strong,
+.zfb-tech-heading b {
+	font-weight: 700;
+}
+
+.zfb-tech-desc {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-m);
+	font-weight: 400;
+	line-height: 1.55;
+	color: var(--zfb-gray-600);
+	max-width: 36ch;
+}
+
+/* Tarjetas de estadísticas */
+.zfb-tech-stats {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.25rem;
+}
+
+.zfb-tech-stat-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	min-height: 12.5rem;
+	padding: 1.75rem;
+	border-radius: var(--zfb-radius-l);
+	color: var(--zfb-white);
+	overflow: hidden;
+}
+
+.zfb-tech-stat-card--1 {
+	background-color: #233145;
+}
+
+.zfb-tech-stat-card--2 {
+	background-color: #EE6C00;
+}
+
+.zfb-tech-stat-value {
+	display: block;
+	font-family: var(--zfb-font-family);
+	font-size: 3rem;
+	font-weight: 300;
+	line-height: 1.05;
+	letter-spacing: -0.025em;
+	color: var(--zfb-white);
+	font-variant-numeric: tabular-nums;
+	margin: 0 0 0.5rem;
+}
+
+.zfb-tech-stat-label {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-s);
+	font-weight: 400;
+	line-height: 1.45;
+	color: rgba(255, 255, 255, 0.92);
+	max-width: 26ch;
+}
+
+/* =============================================================================
+   2. GRILLA DE TARJETAS FOTOGRÁFICAS (MÓVIL BASE: SIEMPRE VISIBLE)
+   ============================================================================= */
+.zfb-tech-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+}
+
+.zfb-tech-card {
+	position: relative;
+	width: 100%;
+	min-height: 24rem;
+	aspect-ratio: 4 / 4.6;
+	border-radius: var(--zfb-radius-l);
+	overflow: hidden;
+	transform: translateZ(0);
+	-webkit-mask-image: -webkit-radial-gradient(white, black);
+	background-color: #0b1628;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	isolation: isolate;
+}
+
+.zfb-tech-card-link {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	text-decoration: none;
+	color: inherit;
+}
+
+.zfb-tech-card > img.zfb-tech-card-img,
+.zfb-tech-card-link > img.zfb-tech-card-img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: center;
+	z-index: 0;
+	pointer-events: none;
+	user-select: none;
+}
+
+.zfb-tech-card-scrim {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(
+		180deg,
+		rgba(1, 11, 24, 0) 52%,
+		rgba(1, 11, 24, 0.18) 80%,
+		rgba(1, 11, 24, 0.42) 100%
+	);
+	pointer-events: none;
+}
+
+.zfb-tech-card-panel {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	padding: 1.375rem 1.375rem 1.5rem;
+	border-bottom-left-radius: inherit;
+	border-bottom-right-radius: inherit;
+	background: linear-gradient(
+		180deg,
+		rgba(145, 148, 152, 0.36) 0%,
+		rgba(72, 75, 80, 0.54) 100%
+	);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	color: var(--zfb-white);
+	transition:
+		background var(--zfb-tech-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+		padding var(--zfb-tech-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+		backdrop-filter var(--zfb-tech-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-tech-card-title {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: 1.375rem;
+	font-weight: 400;
+	line-height: 1.24;
+	letter-spacing: -0.015em;
+	color: var(--zfb-white);
+}
+
+.zfb-tech-card-desc-wrap {
+	display: grid;
+	grid-template-rows: 1fr;
+	margin-top: 0.625rem;
+}
+
+.zfb-tech-card-desc-inner {
+	overflow: hidden;
+}
+
+.zfb-tech-card-desc {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-s);
+	font-weight: 400;
+	line-height: 1.5;
+	color: rgba(255, 255, 255, 0.94);
+}
+
+/* =============================================================================
+   3. PIE DE SECCIÓN CENTRADO
+   ============================================================================= */
+.zfb-tech-footnote {
+	margin: 2rem auto 0;
+	text-align: center;
+	font-family: var(--zfb-font-family);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--zfb-gray-600);
+	max-width: 68ch;
+}
+
+/* =============================================================================
+   4. TABLET (768px - 1024px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	.zfb-tech {
+		padding-block: 3rem 4rem;
+	}
+
+	.zfb-tech-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+
+	.zfb-tech-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+}
+
+/* =============================================================================
+   5. DESKTOP (1025px - 1919px)
+   ============================================================================= */
+@media (min-width: 1025px) {
+	.zfb-tech {
+		padding-block: 3.5rem 4.5rem;
+	}
+
+	.zfb-tech-top {
+		grid-template-columns: 1.05fr 1.95fr;
+		gap: 2.25rem;
+		align-items: stretch;
+		margin-bottom: 2.25rem;
+	}
+
+	.zfb-tech-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+
+	.zfb-tech-stat-card {
+		min-height: 17.5rem;
+		padding: 2rem 2.125rem;
+	}
+
+	.zfb-tech-stat-value {
+		font-size: 3.5rem;
+	}
+
+	.zfb-tech-grid {
+		grid-template-columns: repeat(var(--zfb-tech-cols-desktop, 4), minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+
+	.zfb-tech-card {
+		min-height: 29rem;
+		aspect-ratio: 3 / 4.65;
+	}
+
+	.zfb-tech-card-panel {
+		padding: 1.75rem 1.375rem 1.5rem;
+		background: linear-gradient(
+			180deg,
+			rgba(255, 255, 255, 0) 0%,
+			rgba(120, 124, 128, 0.22) 55%,
+			rgba(72, 75, 80, 0.38) 100%
+		);
+		-webkit-backdrop-filter: blur(8px);
+		backdrop-filter: blur(8px);
+	}
+
+	.zfb-tech-card-title {
+		font-size: 1.3125rem;
+	}
+
+	.zfb-tech-card-desc-wrap {
+		grid-template-rows: 0fr;
+		margin-top: 0;
+		opacity: 0;
+		transition:
+			grid-template-rows var(--zfb-tech-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+			margin-top var(--zfb-tech-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+			opacity var(--zfb-tech-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.zfb-tech-card:hover .zfb-tech-card-panel,
+	.zfb-tech-card:focus-within .zfb-tech-card-panel {
+		padding: 1.75rem 1.375rem 1.75rem;
+		background: linear-gradient(
+			180deg,
+			rgba(145, 148, 152, 0.38) 0%,
+			rgba(72, 75, 80, 0.56) 100%
+		);
+		-webkit-backdrop-filter: blur(14px);
+		backdrop-filter: blur(14px);
+	}
+
+	.zfb-tech-card:hover .zfb-tech-card-desc-wrap,
+	.zfb-tech-card:focus-within .zfb-tech-card-desc-wrap {
+		grid-template-rows: 1fr;
+		margin-top: 0.75rem;
+		opacity: 1;
+	}
+
+	.zfb-tech-footnote {
+		margin-top: 2.25rem;
+		font-size: 0.9375rem;
+	}
+}
+
+/* =============================================================================
+   6. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-tech {
+		padding-block: clamp(4rem, 4.2vw, 6.5rem) clamp(5rem, 5vw, 7.5rem);
+	}
+
+	.zfb-tech-top {
+		gap: clamp(2.5rem, 2.8vw, 4.5rem);
+		margin-bottom: clamp(2.5rem, 2.6vw, 4rem);
+	}
+
+	.zfb-tech-eyebrow {
+		font-size: clamp(0.8125rem, 0.78vw, 1.15rem);
+	}
+
+	.zfb-tech-desc {
+		font-size: clamp(1.125rem, 1.05vw, 1.55rem);
+	}
+
+	.zfb-tech-stats {
+		gap: clamp(1.75rem, 1.8vw, 2.75rem);
+	}
+
+	.zfb-tech-stat-card {
+		min-height: clamp(20rem, 20vw, 30rem);
+		padding: clamp(2.25rem, 2.4vw, 3.5rem);
+	}
+
+	.zfb-tech-stat-value {
+		font-size: clamp(4rem, 4.2vw, 6.25rem);
+	}
+
+	.zfb-tech-stat-label {
+		font-size: clamp(1.0625rem, 1vw, 1.45rem);
+	}
+
+	.zfb-tech-grid {
+		gap: clamp(1.75rem, 1.8vw, 2.75rem);
+	}
+
+	.zfb-tech-card {
+		min-height: clamp(33rem, 32vw, 48rem);
+	}
+
+	.zfb-tech-card-panel {
+		padding: clamp(1.75rem, 1.8vw, 2.75rem) clamp(1.5rem, 1.6vw, 2.5rem);
+	}
+
+	.zfb-tech-card:hover .zfb-tech-card-panel,
+	.zfb-tech-card:focus-within .zfb-tech-card-panel {
+		padding: clamp(2rem, 2vw, 3rem) clamp(1.5rem, 1.6vw, 2.5rem);
+	}
+
+	.zfb-tech-card-title {
+		font-size: clamp(1.45rem, 1.35vw, 2.1rem);
+	}
+
+	.zfb-tech-card-desc {
+		font-size: clamp(1rem, 0.94vw, 1.4rem);
+	}
+
+	.zfb-tech-footnote {
+		margin-top: clamp(2.5rem, 2.6vw, 4rem);
+		font-size: clamp(1rem, 0.95vw, 1.4rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-tech-card-panel,
+	.zfb-tech-card-desc-wrap {
+		transition: none;
+	}
+}

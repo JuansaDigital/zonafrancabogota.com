@@ -329,6 +329,16 @@ final class Plugin
 			['zfb-tokens'],
 			$cards_css_ver
 		);
+
+		$tech_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-technology.css';
+		$tech_css_ver  = file_exists($tech_css_path) ? (string) filemtime($tech_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-technology',
+			ZFB_MODULES_URL . 'assets/css/zfb-technology.css',
+			['zfb-tokens'],
+			$tech_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -472,6 +482,17 @@ final class Plugin
 			$piciz_js_ver,
 			true
 		);
+
+		$tech_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-technology.js';
+		$tech_js_ver  = file_exists($tech_js_path) ? (string) filemtime($tech_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-technology',
+			ZFB_MODULES_URL . 'assets/js/zfb-technology.js',
+			[],
+			$tech_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -564,6 +585,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('cards')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-cards-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Cards_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('technology')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-technology-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Technology_Widget());
 		}
 	}
 

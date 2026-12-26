@@ -139,6 +139,12 @@ final class Admin_Panel {
 				'description' => __( 'Grid de tarjetas fotográficas verticales con revelado Glassmorphism/blur al hover (700ms) en PC y banda descriptiva siempre visible en móvil.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'technology' => [
+				'title'       => __( 'ZFB Tecnología', 'zfb-modules' ),
+				'category'    => __( 'Tecnología', 'zfb-modules' ),
+				'description' => __( 'Encabezado con 2 tarjetas estadísticas con contador animado (99,9%, 24/7), 4 tarjetas fotográficas con Glassmorphism (700ms) y pie de sección.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 
