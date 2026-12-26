@@ -309,6 +309,16 @@ final class Plugin
 			['zfb-tokens'],
 			$steps_css_ver
 		);
+
+		$piciz_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-piciz.css';
+		$piciz_css_ver  = file_exists($piciz_css_path) ? (string) filemtime($piciz_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-piciz',
+			ZFB_MODULES_URL . 'assets/css/zfb-piciz.css',
+			['zfb-tokens'],
+			$piciz_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -441,6 +451,17 @@ final class Plugin
 			$steps_js_ver,
 			true
 		);
+
+		$piciz_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-piciz.js';
+		$piciz_js_ver  = file_exists($piciz_js_path) ? (string) filemtime($piciz_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-piciz',
+			ZFB_MODULES_URL . 'assets/js/zfb-piciz.js',
+			[],
+			$piciz_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -523,6 +544,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('steps')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-steps-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Steps_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('piciz')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-piciz-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Piciz_Widget());
 		}
 	}
 

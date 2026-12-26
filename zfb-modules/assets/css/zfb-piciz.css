@@ -1,0 +1,374 @@
+/**
+ * ZFB PICIZ — Tarjeta unificada oscura en móvil/tablet y 2 paneles lado a lado en PC/Widescreen.
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ */
+
+.zfb-piciz {
+	--zfb-piciz-panel-bg: var(--zfb-slate-700, #233145);
+	--zfb-piciz-stat-bg: var(--zfb-white, #FFFFFF);
+	--zfb-piciz-arrow-color: var(--e-global-color-primary, var(--zfb-green-500));
+	width: 100%;
+	padding-block: 2rem 3rem;
+}
+
+.zfb-piciz-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+/* En móvil y tablet: 1 sola tarjeta oscura unificada */
+.zfb-piciz-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+	background-color: var(--zfb-piciz-panel-bg);
+	border-radius: var(--zfb-radius-l);
+	padding: 1.125rem 1.125rem 1.75rem;
+	color: var(--zfb-white);
+}
+
+/* =============================================================================
+   1. FOTOGRAFÍA
+   ============================================================================= */
+.zfb-piciz-media {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	border-radius: var(--zfb-radius-m);
+	overflow: hidden;
+	background-color: #1a2433;
+}
+
+.zfb-piciz-media > img.zfb-piciz-img {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	display: block;
+	object-fit: cover;
+	object-position: center;
+}
+
+/* =============================================================================
+   2. PANEL DE CONTENIDO
+   ============================================================================= */
+.zfb-piciz-panel {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding-inline: 0.375rem;
+}
+
+.zfb-piciz-heading {
+	margin: 0 0 1rem;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-headline-l);
+	font-weight: 400;
+	line-height: 1.18;
+	letter-spacing: -0.02em;
+	color: var(--zfb-white);
+	text-wrap: balance;
+}
+
+.zfb-piciz-heading strong,
+.zfb-piciz-heading b {
+	font-weight: 700;
+}
+
+.zfb-piciz-body {
+	margin-bottom: 1.75rem;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-m);
+	font-weight: 400;
+	line-height: 1.55;
+	color: var(--zfb-white);
+	max-width: 52ch;
+}
+
+.zfb-piciz-body p {
+	margin: 0 0 0.875rem;
+}
+
+.zfb-piciz-body p:last-child {
+	margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+	.zfb-piciz-heading br {
+		display: none;
+	}
+}
+
+/* =============================================================================
+   3. TARJETAS BLANCAS DE ESTADÍSTICAS
+   ============================================================================= */
+.zfb-piciz-stats {
+	width: 100%;
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+	margin-bottom: 1.75rem;
+}
+
+.zfb-piciz-stat {
+	background-color: var(--zfb-piciz-stat-bg);
+	border-radius: var(--zfb-radius-m);
+	padding: 1.375rem 1.5rem;
+	color: var(--zfb-slate-700, #233145);
+}
+
+.zfb-piciz-stat-value {
+	display: block;
+	margin: 0 0 0.35rem;
+	font-family: var(--zfb-font-family);
+	font-size: 2.25rem;
+	font-weight: 400;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	color: var(--zfb-slate-700, #233145);
+}
+
+.zfb-piciz-stat-label {
+	display: block;
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-s);
+	font-weight: 400;
+	line-height: 1.4;
+	color: var(--zfb-gray-700, #454547);
+}
+
+/* =============================================================================
+   4. BOTÓN GLASSMORPHISM (ESTÁNDAR UNIVERSAL ZFB + TEXT-ROLL 700ms)
+   ============================================================================= */
+.zfb-piciz a.zfb-piciz-btn {
+	position: relative;
+	overflow: hidden;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	min-height: 52px;
+	padding: 0.45rem 0.55rem 0.45rem 1.5rem;
+	background-color: rgba(255, 255, 255, 0.14);
+	border: 1px solid rgba(255, 255, 255, 0.45);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	color: var(--zfb-white);
+	border-radius: 9999px;
+	text-decoration: none;
+	font-family: var(--zfb-font-family);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.3;
+	transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@media (hover: hover) and (min-width: 768px) {
+	.zfb-piciz a.zfb-piciz-btn:hover,
+	.zfb-piciz a.zfb-piciz-btn:focus-visible {
+		background-color: rgba(255, 255, 255, 0.22);
+		color: var(--zfb-white);
+	}
+}
+
+.zfb-piciz .zfb-piciz-btn-roll {
+	position: relative;
+	display: inline-block;
+	height: 1.3em;
+	line-height: 1.3em;
+	overflow: visible;
+}
+
+.zfb-piciz .zfb-piciz-btn-roll-inner {
+	display: block;
+	height: 1.3em;
+	line-height: 1.3em;
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-piciz .zfb-piciz-btn-roll::after {
+	content: attr(data-text);
+	position: absolute;
+	left: 0;
+	top: 190%;
+	width: 100%;
+	height: 1.3em;
+	line-height: 1.3em;
+	color: inherit;
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	pointer-events: none;
+}
+
+.zfb-piciz a.zfb-piciz-btn:hover .zfb-piciz-btn-roll-inner,
+.zfb-piciz a.zfb-piciz-btn:focus-visible .zfb-piciz-btn-roll-inner,
+.zfb-piciz a.zfb-piciz-btn:hover .zfb-piciz-btn-roll::after,
+.zfb-piciz a.zfb-piciz-btn:focus-visible .zfb-piciz-btn-roll::after {
+	transform: translateY(-190%);
+}
+
+.zfb-piciz.is-no-roll .zfb-piciz-btn-roll::after {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.zfb-piciz.is-no-roll-mobile .zfb-piciz-btn-roll::after {
+		display: none;
+	}
+	.zfb-piciz.is-no-roll-mobile a.zfb-piciz-btn:hover .zfb-piciz-btn-roll-inner {
+		transform: none;
+	}
+}
+
+.zfb-piciz .zfb-piciz-btn-icon {
+	width: 2.4em;
+	height: 2.4em;
+	border-radius: 50%;
+	background-color: var(--zfb-white);
+	color: var(--zfb-piciz-arrow-color);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.zfb-piciz .zfb-piciz-btn-icon svg {
+	width: 1.05em;
+	height: 1.05em;
+	display: block;
+}
+
+/* =============================================================================
+   5. TABLET (768px - 1024px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	.zfb-piciz-grid {
+		padding: 1.75rem 1.75rem 2.25rem;
+		gap: 2rem;
+	}
+
+	.zfb-piciz-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+}
+
+/* =============================================================================
+   6. DESKTOP (1025px - 1919px) — 2 PANELES SEPARADOS LADO A LADO
+   ============================================================================= */
+@media (min-width: 1025px) {
+	.zfb-piciz {
+		padding-block: 3rem 4rem;
+	}
+
+	.zfb-piciz.is-bleed .zfb-piciz-wrap {
+		padding-inline: 0;
+	}
+
+	.zfb-piciz-grid {
+		grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+		gap: 2rem;
+		background-color: transparent;
+		border-radius: 0;
+		padding: 0;
+		align-items: stretch;
+	}
+
+	.zfb-piciz-media {
+		aspect-ratio: auto;
+		min-height: 36rem;
+		height: 100%;
+		border-radius: var(--zfb-radius-l);
+	}
+
+	.zfb-piciz.is-bleed .zfb-piciz-media {
+		border-radius: 0 var(--zfb-radius-l) var(--zfb-radius-l) 0;
+	}
+
+	.zfb-piciz-panel {
+		background-color: var(--zfb-piciz-panel-bg);
+		border-radius: var(--zfb-radius-l);
+		padding: 3.25rem 3.25rem;
+		justify-content: center;
+	}
+
+	.zfb-piciz.is-bleed .zfb-piciz-panel {
+		border-radius: var(--zfb-radius-l) 0 0 var(--zfb-radius-l);
+	}
+
+	.zfb-piciz-heading {
+		margin-bottom: 1.25rem;
+	}
+
+	.zfb-piciz-body {
+		margin-bottom: 2.25rem;
+	}
+
+	.zfb-piciz-stats {
+		max-width: 34rem;
+		gap: 1.25rem;
+		margin-bottom: 2.25rem;
+	}
+
+	.zfb-piciz-stat {
+		padding: 1.375rem 1.5rem;
+	}
+
+	.zfb-piciz-stat-value {
+		font-size: 2.125rem;
+	}
+}
+
+/* =============================================================================
+   7. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-piciz {
+		padding-block: clamp(3.5rem, 3.8vw, 6rem);
+	}
+
+	.zfb-piciz-grid {
+		gap: clamp(2.25rem, 2.4vw, 3.75rem);
+	}
+
+	.zfb-piciz-media {
+		min-height: clamp(42rem, 40vw, 60rem);
+	}
+
+	.zfb-piciz-panel {
+		padding: clamp(3.75rem, 3.8vw, 6rem);
+	}
+
+	.zfb-piciz-stats {
+		max-width: clamp(36rem, 36vw, 52rem);
+		gap: clamp(1.25rem, 1.3vw, 2rem);
+		margin-bottom: clamp(2.25rem, 2.4vw, 3.5rem);
+	}
+
+	.zfb-piciz-stat {
+		padding: clamp(1.5rem, 1.5vw, 2.25rem) clamp(1.75rem, 1.7vw, 2.5rem);
+	}
+
+	.zfb-piciz-stat-value {
+		font-size: clamp(2.375rem, 2.2vw, 3.5rem);
+	}
+
+	.zfb-piciz-stat-label {
+		font-size: clamp(1rem, 0.94vw, 1.4rem);
+	}
+
+	.zfb-piciz a.zfb-piciz-btn {
+		font-size: clamp(1rem, 0.92vw, 1.45rem);
+		padding: 0.45em 0.55em 0.45em 1.5em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-piciz .zfb-piciz-btn-roll-inner,
+	.zfb-piciz .zfb-piciz-btn-roll::after {
+		transition: none;
+	}
+	.zfb-piciz .zfb-piciz-btn-roll::after {
+		display: none;
+	}
+}

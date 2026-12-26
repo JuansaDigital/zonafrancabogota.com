@@ -127,6 +127,12 @@ final class Admin_Panel {
 				'description' => __( 'Sección interactiva de pasos con scroll sticky + clic en PC, stepper horizontal en móvil y animación vertical slide-up de fotografías.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'piciz' => [
+				'title'       => __( 'ZFB PICIZ', 'zfb-modules' ),
+				'category'    => __( 'Tecnología', 'zfb-modules' ),
+				'description' => __( 'Módulo destacado de plataforma tecnológica con tarjeta unificada oscura en móvil, 2 paneles lado a lado en PC, cifras animadas y botón Glassmorphism.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 
