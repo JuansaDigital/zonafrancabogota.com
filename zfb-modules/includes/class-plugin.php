@@ -61,10 +61,12 @@ final class Plugin
 	{
 		require_once ZFB_MODULES_PATH . 'includes/class-admin-panel.php';
 		require_once ZFB_MODULES_PATH . 'includes/class-content-types.php';
+		require_once ZFB_MODULES_PATH . 'includes/class-form-handler.php';
 		if (is_admin()) {
 			new Admin_Panel();
 		}
 		new Content_Types();
+		new Form_Handler();
 
 		if (!$this->is_compatible()) {
 			return;
@@ -287,6 +289,16 @@ final class Plugin
 			['zfb-tokens'],
 			$pa_css_ver
 		);
+
+		$cf_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-contact-form.css';
+		$cf_css_ver  = file_exists($cf_css_path) ? (string) filemtime($cf_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-contact-form',
+			ZFB_MODULES_URL . 'assets/css/zfb-contact-form.css',
+			['zfb-tokens'],
+			$cf_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -397,6 +409,17 @@ final class Plugin
 			$gov_js_ver,
 			true
 		);
+
+		$cf_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-contact-form.js';
+		$cf_js_ver  = file_exists($cf_js_path) ? (string) filemtime($cf_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-contact-form',
+			ZFB_MODULES_URL . 'assets/js/zfb-contact-form.js',
+			[],
+			$cf_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -469,6 +492,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('practice_areas')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-practice-areas-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Practice_Areas_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('contact_form')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-contact-form-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Contact_Form_Widget());
 		}
 	}
 

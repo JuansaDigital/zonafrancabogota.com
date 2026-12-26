@@ -115,6 +115,12 @@ final class Admin_Panel {
 				'description' => __( 'Grid de 3 columnas con celda introductoria y tarjetas editables de áreas de práctica con espacio de foto y enlace opcional.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'contact_form' => [
+				'title'       => __( 'ZFB Sección Formulario', 'zfb-modules' ),
+				'category'    => __( 'Conversión', 'zfb-modules' ),
+				'description' => __( 'Tarjeta flotante de contacto sobre fotografía con selector de país de teléfono (+57), selector editable, envío AJAX, respaldo en WordPress y Webhook.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 
