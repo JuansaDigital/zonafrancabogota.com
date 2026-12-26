@@ -151,6 +151,12 @@ final class Admin_Panel {
 				'description' => __( 'Módulo destacado de FRANK (asistente IA) con tarjeta oscura unificada en móvil y 2 paneles lado a lado en PC con botón CTA opcional.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'offer' => [
+				'title'       => __( 'ZFB Oferta', 'zfb-modules' ),
+				'category'    => __( 'Inmobiliario', 'zfb-modules' ),
+				'description' => __( 'Grilla de 3 columnas con intro en la primera celda y 5 tarjetas fotográficas editables de soluciones inmobiliarias con enlace Conozca más aquí.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 
