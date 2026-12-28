@@ -134,10 +134,13 @@ final class Content_Types {
 				? array_values( $cpt['supports'] )
 				: [ 'title', 'editor', 'thumbnail', 'excerpt' ];
 
+			$is_public   = array_key_exists( 'is_public', $cpt ) ? ! empty( $cpt['is_public'] ) : true;
+			$has_archive = $is_public && ! empty( $cpt['has_archive'] );
+
 			register_post_type(
 				$slug,
 				[
-					'labels'       => [
+					'labels'             => [
 						'name'          => $plural,
 						'singular_name' => $singular,
 						'add_new'       => __( 'Añadir nuevo', 'zfb-modules' ),
@@ -147,12 +150,15 @@ final class Content_Types {
 						'view_item'     => sprintf( __( 'Ver %s', 'zfb-modules' ), $singular ),
 						'search_items'  => sprintf( __( 'Buscar %s', 'zfb-modules' ), $plural ),
 					],
-					'public'       => true,
-					'show_in_rest' => true,
-					'has_archive'  => ! empty( $cpt['has_archive'] ),
-					'menu_icon'    => $icon,
-					'supports'     => $supports,
-					'rewrite'      => [ 'slug' => $slug, 'with_front' => false ],
+					'public'             => $is_public,
+					'publicly_queryable' => $is_public,
+					'show_ui'            => true,
+					'show_in_menu'       => true,
+					'show_in_rest'       => true,
+					'has_archive'        => $has_archive,
+					'menu_icon'          => $icon,
+					'supports'           => $supports,
+					'rewrite'            => $is_public ? [ 'slug' => $slug, 'with_front' => false ] : false,
 				]
 			);
 
@@ -655,7 +661,8 @@ final class Content_Types {
 				'singular'       => '' !== $singular ? $singular : $label,
 				'icon'           => '' !== $icon ? $icon : 'dashicons-admin-post',
 				'supports'       => $supports,
-				'has_archive'    => ! empty( $_POST['cpt_has_archive'] ),
+				'is_public'      => ! empty( $_POST['cpt_is_public'] ),
+				'has_archive'    => ! empty( $_POST['cpt_is_public'] ) && ! empty( $_POST['cpt_has_archive'] ),
 				'taxonomy_label' => $tax_lbl,
 				'taxonomy_slug'  => $tax_slug,
 			];
@@ -925,6 +932,9 @@ final class Content_Types {
 									<label style="margin-right:12px;"><input type="checkbox" name="cpt_supports[]" value="editor" <?php checked( in_array( 'editor', $cur_sup, true ) ); ?> /> Editor</label>
 									<label style="margin-right:12px;"><input type="checkbox" name="cpt_supports[]" value="thumbnail" <?php checked( in_array( 'thumbnail', $cur_sup, true ) ); ?> /> Imagen destacada</label>
 									<label style="margin-right:12px;"><input type="checkbox" name="cpt_supports[]" value="excerpt" <?php checked( in_array( 'excerpt', $cur_sup, true ) ); ?> /> Extracto</label>
+									<br style="margin-bottom:6px;" />
+									<?php $cur_public = $edit_cpt ? ( array_key_exists( 'is_public', $edit_cpt ) ? ! empty( $edit_cpt['is_public'] ) : true ) : true; ?>
+									<label style="margin-right:12px;"><input type="checkbox" name="cpt_is_public" value="1" <?php checked( $cur_public ); ?> /> Página interna (URL pública)</label>
 									<label><input type="checkbox" name="cpt_has_archive" value="1" <?php checked( ! $edit_cpt || ! empty( $edit_cpt['has_archive'] ) ); ?> /> Archivo (/slug/)</label>
 								</td>
 							</tr>
