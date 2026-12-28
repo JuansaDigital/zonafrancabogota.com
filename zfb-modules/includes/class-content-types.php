@@ -180,10 +180,13 @@ final class Content_Types {
 	}
 
 	/**
-	 * Desactiva Gutenberg en los CPTs creados desde ZFB Modules para mostrar una vista clásica limpia
-	 * enfocada en título, imagen destacada, taxonomías y metaboxes de campos personalizados.
+	 * Desactiva Gutenberg en las Entradas (`post`) y en los CPTs creados desde ZFB Modules
+	 * para mostrar una vista clásica limpia enfocada en contenido, imagen destacada y metaboxes.
 	 */
 	public function disable_gutenberg_for_cpts( bool $use_block_editor, string $post_type ): bool {
+		if ( 'post' === $post_type ) {
+			return false;
+		}
 		$cpts = self::get_cpts();
 		if ( isset( $cpts[ $post_type ] ) ) {
 			return false;
