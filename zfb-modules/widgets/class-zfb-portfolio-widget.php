@@ -514,6 +514,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 		<section
 			class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"
 			data-coords="<?php echo esc_attr( wp_json_encode( $coords_map ) ?: '{}' ); ?>"
+			data-geojson="<?php echo esc_url( ZFB_MODULES_URL . 'assets/data/americas.geojson' ); ?>"
 		>
 			<div class="zfb-port-wrap">
 				<?php if ( '' !== $heading || '' !== $intro ) : ?>

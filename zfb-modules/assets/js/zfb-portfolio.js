@@ -128,18 +128,37 @@
 		if (mapEl && typeof window.L !== 'undefined') {
 			var isMobile = window.innerWidth < 768;
 			map = window.L.map(mapEl, {
-				center: [6.2, -74.3],
+				center: [5.6, -74.3],
 				zoom: isMobile ? 5 : 6,
 				minZoom: 4,
-				maxZoom: 12,
+				maxZoom: 9,
 				zoomControl: false,
-				scrollWheelZoom: false
+				scrollWheelZoom: false,
+				attributionControl: false
 			});
 
-			window.L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
-				subdomains: 'abcd',
-				maxZoom: 19
-			}).addTo(map);
+			var geoUrl = root.getAttribute('data-geojson') || '';
+			if (geoUrl) {
+				fetch(geoUrl)
+					.then(function (r) { return r.json(); })
+					.then(function (geojson) {
+						window.L.geoJSON(geojson, {
+							interactive: false,
+							style: function (feature) {
+								var p = (feature && feature.properties) || {};
+								var iso = p.ISO_A3 || p['ISO3166-1-Alpha-3'] || '';
+								var isCol = iso === 'COL';
+								return {
+									fillColor: isCol ? '#FFFFFF' : '#E8ECEE',
+									fillOpacity: 1,
+									color: isCol ? '#9EB0B6' : '#C5D0D4',
+									weight: isCol ? 1.35 : 0.9
+								};
+							}
+						}).addTo(map);
+					})
+					.catch(function () {});
+			}
 
 			markersLayer = window.L.layerGroup().addTo(map);
 			renderMarkers('', '');
