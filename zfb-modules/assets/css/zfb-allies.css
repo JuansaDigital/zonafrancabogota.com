@@ -310,10 +310,11 @@
 		display: none;
 	}
 
-	/* Dejar que la 4ta tarjeta asome hasta el borde derecho */
+	/* Dejar que las tarjetas lleguen hasta el borde derecho de la pantalla */
 	.zfb-allies-viewport {
+		width: auto;
 		margin-right: calc(-1 * var(--zfb-margin-x-wide));
-		padding-right: var(--zfb-margin-x-wide);
+		padding-right: 0;
 	}
 
 	.zfb-allies-track {
