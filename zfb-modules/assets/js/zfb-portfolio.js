@@ -454,6 +454,7 @@
 
 			if (mPrev) {
 				mPrev.addEventListener('click', function () {
+					this.blur();
 					if (curGallery.length < 2) return;
 					curSlide = (curSlide - 1 + curGallery.length) % curGallery.length;
 					renderModalSlide();
@@ -462,10 +463,37 @@
 
 			if (mNext) {
 				mNext.addEventListener('click', function () {
+					this.blur();
 					if (curGallery.length < 2) return;
 					curSlide = (curSlide + 1) % curGallery.length;
 					renderModalSlide();
 				});
+			}
+
+			// Swipe táctil con los dedos sobre la fotografía del modal
+			var mMedia = modal.querySelector('.zfb-port-modal-media');
+			if (mMedia) {
+				var touchStartX = 0;
+				var touchStartY = 0;
+				mMedia.addEventListener('touchstart', function (e) {
+					if (!e.touches || !e.touches.length) return;
+					touchStartX = e.touches[0].clientX;
+					touchStartY = e.touches[0].clientY;
+				}, { passive: true });
+
+				mMedia.addEventListener('touchend', function (e) {
+					if (curGallery.length < 2 || !e.changedTouches || !e.changedTouches.length) return;
+					var dx = e.changedTouches[0].clientX - touchStartX;
+					var dy = e.changedTouches[0].clientY - touchStartY;
+					if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+						if (dx < 0) {
+							curSlide = (curSlide + 1) % curGallery.length;
+						} else {
+							curSlide = (curSlide - 1 + curGallery.length) % curGallery.length;
+						}
+						renderModalSlide();
+					}
+				}, { passive: true });
 			}
 
 			modal.querySelectorAll('[data-modal-close]').forEach(function (el) {

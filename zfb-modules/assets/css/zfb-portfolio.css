@@ -792,11 +792,14 @@
 	position: relative;
 	z-index: 1;
 	width: 100%;
-	max-height: 92svh;
+	height: 100svh;
+	max-height: 100svh;
 	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
 	background-color: var(--zfb-white);
-	border-radius: 1.5rem 1.5rem 0 0;
-	padding: 1.5rem 1.375rem 2rem;
+	border-radius: 0;
+	padding: 1rem 1.25rem 1.25rem;
 	box-shadow: 0 -12px 40px rgba(1, 11, 24, 0.18);
 	transform: translate3d(0, 100%, 0);
 	transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -810,8 +813,8 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 1rem;
-	margin-bottom: 1rem;
+	gap: 0.75rem;
+	margin-bottom: 0.625rem;
 }
 
 .zfb-port button.zfb-port-modal-close {
@@ -840,22 +843,28 @@
 .zfb-port-modal-head {
 	display: flex;
 	flex-direction: column;
-	gap: 1.25rem;
-	margin-bottom: 1.25rem;
+	gap: 0.75rem;
+	margin-bottom: 0.875rem;
 }
 
 .zfb-port-modal-title {
-	margin: 0 0 0.75rem;
+	margin: 0 0 0.5rem;
 	font-family: var(--zfb-font-family);
-	font-size: 1.75rem;
+	font-size: 1.5rem;
 	font-weight: 400;
-	line-height: 1.2;
+	line-height: 1.18;
 	letter-spacing: -0.02em;
 	color: var(--zfb-port-accent);
 }
 
 .zfb-port-modal-features {
 	margin-bottom: 0;
+	gap: 0.2rem;
+}
+
+.zfb-port-modal-features li {
+	font-size: 0.8125rem;
+	line-height: 1.38;
 }
 
 .zfb-port-modal-nav {
@@ -885,10 +894,16 @@
 	transition: background-color 300ms ease, color 300ms ease;
 }
 
-.zfb-port button.zfb-port-modal-arrow:hover,
+@media (hover: hover) and (pointer: fine) {
+	.zfb-port button.zfb-port-modal-arrow:hover {
+		background-color: var(--zfb-port-accent) !important;
+		color: var(--zfb-white) !important;
+	}
+}
+
 .zfb-port button.zfb-port-modal-arrow:focus-visible {
-	background-color: var(--zfb-port-accent) !important;
-	color: var(--zfb-white) !important;
+	background-color: transparent !important;
+	color: var(--zfb-port-accent) !important;
 	outline: none !important;
 }
 
@@ -899,15 +914,16 @@
 }
 
 .zfb-port-modal-gallery {
-	margin-bottom: 1.5rem;
+	margin-bottom: 1rem;
 }
 
 .zfb-port-modal-media {
 	width: 100%;
-	aspect-ratio: 16 / 10;
+	height: clamp(11rem, 28svh, 16rem);
 	border-radius: var(--zfb-radius-xs);
 	overflow: hidden;
 	background-color: var(--zfb-gray-100);
+	touch-action: pan-y;
 }
 
 .zfb-port .zfb-port-modal-media img.zfb-port-modal-img {
@@ -962,12 +978,13 @@
 .zfb-port-modal-specs {
 	display: grid;
 	grid-template-columns: 1fr;
-	gap: 0.75rem;
-	margin-bottom: 1.75rem;
+	gap: 0.45rem;
+	margin-bottom: 1rem;
 }
 
 .zfb-port-modal-actions {
 	display: flex;
+	margin-top: auto;
 }
 
 .zfb-port a.zfb-port-modal-btn {
