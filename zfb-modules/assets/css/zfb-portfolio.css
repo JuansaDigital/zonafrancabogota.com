@@ -1,0 +1,683 @@
+/**
+ * ZFB Portafolio — Catálogo dinámico de Bodegas con mapa interactivo de Colombia (Leaflet),
+ * filtros sincronizados (Ciudad y Tipo de operación) y grilla de 3 columnas.
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ */
+
+.zfb-port {
+	--zfb-port-accent: var(--e-global-color-primary, var(--zfb-green-500));
+	--zfb-port-card-bg: var(--zfb-white, #FFFFFF);
+	--zfb-port-cols-desktop: 3;
+	width: 100%;
+	padding-block: 2.5rem 3.5rem;
+}
+
+.zfb-port-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+/* =============================================================================
+   1. ENCABEZADO
+   ============================================================================= */
+.zfb-port-header {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.75rem;
+	margin-bottom: 1.75rem;
+}
+
+.zfb-port-heading {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-headline-l);
+	font-weight: 400;
+	line-height: 1.18;
+	letter-spacing: -0.02em;
+	color: var(--zfb-port-accent);
+}
+
+.zfb-port-heading strong,
+.zfb-port-heading b {
+	font-weight: 700;
+}
+
+.zfb-port-intro {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-m);
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--zfb-gray-600);
+	max-width: 38ch;
+}
+
+/* =============================================================================
+   2. MAPA INTERACTIVO DE COLOMBIA (LEAFLET)
+   ============================================================================= */
+.zfb-port-map-box {
+	position: relative;
+	width: 100%;
+	height: 22rem;
+	border-radius: var(--zfb-radius-l);
+	overflow: hidden;
+	background-color: #dce4e8;
+	margin-bottom: 2rem;
+	isolation: isolate;
+}
+
+.zfb-port-map {
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+	background-color: #dce4e8;
+	font-family: var(--zfb-font-family);
+}
+
+/* Ocultar atribución por defecto de Leaflet y usar la nota limpia del diseño */
+.zfb-port-map .leaflet-control-attribution {
+	display: none;
+}
+
+.zfb-port-map-zoom {
+	position: absolute;
+	top: 1rem;
+	right: 1rem;
+	z-index: 500;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--zfb-white);
+	border-radius: 0.625rem;
+	box-shadow: 0 6px 20px rgba(1, 11, 24, 0.12);
+	overflow: hidden;
+}
+
+.zfb-port-map-zoom button {
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	color: var(--zfb-gray-700);
+	font-size: 1.25rem;
+	font-weight: 400;
+	line-height: 1;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.zfb-port-map-zoom button:first-child {
+	border-bottom: 1px solid rgba(1, 11, 24, 0.08);
+}
+
+.zfb-port-map-zoom button:hover,
+.zfb-port-map-zoom button:focus-visible {
+	background-color: rgba(0, 105, 55, 0.08);
+	color: var(--zfb-port-accent);
+}
+
+.zfb-port-map-caption {
+	position: absolute;
+	right: 1rem;
+	bottom: 0.75rem;
+	z-index: 500;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.25rem;
+	pointer-events: none;
+}
+
+.zfb-port-map-scale {
+	font-size: 0.6875rem;
+	color: var(--zfb-gray-700);
+	border-bottom: 2px solid var(--zfb-gray-600);
+	padding-inline: 0.25rem 2.75rem;
+	line-height: 1.2;
+}
+
+.zfb-port-map-note {
+	font-size: 0.625rem;
+	color: var(--zfb-gray-500);
+}
+
+/* Pines dinámicos circulares verdes */
+.zfb-port-pin-wrap {
+	background: transparent;
+	border: 0;
+}
+
+.zfb-port-pin {
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 50%;
+	background-color: var(--zfb-port-accent);
+	color: var(--zfb-white);
+	font-family: var(--zfb-font-family);
+	font-size: 1.0625rem;
+	font-weight: 500;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 6px 16px rgba(0, 105, 55, 0.34);
+	border: 2px solid rgba(255, 255, 255, 0.9);
+	cursor: pointer;
+	transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.zfb-port-pin:hover,
+.zfb-port-pin.is-active {
+	transform: scale(1.12);
+	box-shadow: 0 8px 22px rgba(0, 105, 55, 0.48);
+}
+
+.zfb-port-pin svg {
+	width: 1.15rem;
+	height: 1.15rem;
+	display: block;
+}
+
+/* =============================================================================
+   3. BARRA DE FILTROS (ACORDEÓN EN MÓVIL / EN LÍNEA EN DESKTOP)
+   ============================================================================= */
+.zfb-port-filters {
+	margin-bottom: 2rem;
+}
+
+.zfb-port-filter-toggle {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 0 0.75rem;
+	border: 0;
+	border-bottom: 1px solid var(--zfb-gray-200);
+	background: transparent;
+	font-family: var(--zfb-font-family);
+	font-size: 1.375rem;
+	font-weight: 400;
+	color: var(--zfb-port-accent);
+	cursor: pointer;
+	text-align: left;
+}
+
+.zfb-port-filter-toggle:hover,
+.zfb-port-filter-toggle:focus-visible {
+	background: transparent;
+	color: var(--zfb-port-accent);
+}
+
+.zfb-port-filter-caret {
+	width: 0.75rem;
+	height: 0.75rem;
+	color: var(--zfb-gray-600);
+	transition: transform 300ms ease;
+}
+
+.zfb-port-filters.is-open .zfb-port-filter-caret {
+	transform: rotate(180deg);
+}
+
+.zfb-port-filter-controls {
+	display: none;
+	grid-template-columns: 1fr;
+	gap: 1.25rem;
+	padding-top: 1.25rem;
+}
+
+.zfb-port-filters.is-open .zfb-port-filter-controls {
+	display: grid;
+}
+
+.zfb-port-field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.zfb-port-field label {
+	font-family: var(--zfb-font-family);
+	font-size: 0.75rem;
+	font-weight: 500;
+	color: var(--zfb-gray-500);
+}
+
+.zfb-port-select {
+	width: 100%;
+	min-height: 44px;
+	padding: 0.5rem 1.75rem 0.5rem 0;
+	border: 0;
+	border-bottom: 1px solid var(--zfb-gray-200);
+	border-radius: 0;
+	background-color: transparent;
+	font-family: var(--zfb-font-family);
+	font-size: 0.9375rem;
+	font-weight: 400;
+	color: var(--zfb-gray-700);
+	cursor: pointer;
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%2367686A' d='M0 0.5L5 5.5L10 0.5H0Z'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 0.25rem center;
+}
+
+.zfb-port-select:focus {
+	outline: none;
+	border-bottom-color: var(--zfb-port-accent);
+}
+
+/* =============================================================================
+   4. GRILLA DE TARJETAS DE BODEGAS
+   ============================================================================= */
+.zfb-port-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.75rem;
+}
+
+.zfb-port-card {
+	display: flex;
+	flex-direction: column;
+	background-color: var(--zfb-port-card-bg);
+	border-radius: var(--zfb-radius-m);
+	padding: 1.25rem;
+	box-shadow: 0 8px 28px rgba(1, 11, 24, 0.05);
+}
+
+.zfb-port-card.is-hidden {
+	display: none;
+}
+
+.zfb-port-media {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	border-radius: var(--zfb-radius-xs);
+	overflow: hidden;
+	background-color: var(--zfb-gray-100);
+	margin-bottom: 1rem;
+}
+
+.zfb-port-media a {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.zfb-port .zfb-port-media img.zfb-port-img {
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none;
+	display: block;
+	object-fit: cover !important;
+	object-position: center;
+}
+
+.zfb-port-meta-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin-bottom: 0.875rem;
+	flex-wrap: wrap;
+}
+
+.zfb-port-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.35rem 0.875rem;
+	border-radius: 9999px;
+	background-color: var(--zfb-gray-100);
+	font-family: var(--zfb-font-family);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--zfb-gray-700);
+	line-height: 1.2;
+}
+
+.zfb-port-status-dot {
+	width: 0.45rem;
+	height: 0.45rem;
+	border-radius: 50%;
+	background-color: var(--zfb-port-accent);
+	flex-shrink: 0;
+}
+
+.zfb-port-status--reservado .zfb-port-status-dot {
+	background-color: #F6A03B;
+}
+
+.zfb-port-status--no-disponible .zfb-port-status-dot {
+	background-color: #DC2626;
+}
+
+.zfb-port-modality {
+	font-family: var(--zfb-font-family);
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--zfb-gray-600);
+}
+
+.zfb-port-card-title {
+	margin: 0 0 0.625rem;
+	font-family: var(--zfb-font-family);
+	font-size: 1.375rem;
+	font-weight: 400;
+	line-height: 1.24;
+	letter-spacing: -0.015em;
+	color: var(--zfb-port-accent);
+}
+
+.zfb-port-card-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.zfb-port-features {
+	margin: 0 0 1.25rem;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+}
+
+.zfb-port-features li {
+	position: relative;
+	padding-left: 0.85rem;
+	font-family: var(--zfb-font-family);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1.45;
+	color: var(--zfb-gray-600);
+}
+
+.zfb-port-features li::before {
+	content: '·';
+	position: absolute;
+	left: 0.15rem;
+	top: 0;
+	font-weight: 700;
+	color: var(--zfb-gray-500);
+}
+
+.zfb-port-specs {
+	margin-top: auto;
+	padding-block: 0.875rem;
+	border-top: 1px solid var(--zfb-gray-200);
+	border-bottom: 1px solid var(--zfb-gray-200);
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.zfb-port-spec {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	font-family: var(--zfb-font-family);
+	font-size: 0.875rem;
+	font-weight: 400;
+	color: var(--zfb-gray-600);
+}
+
+.zfb-port-spec svg {
+	width: 1.125rem;
+	height: 1.125rem;
+	flex-shrink: 0;
+	color: var(--zfb-port-accent);
+}
+
+/* Botón Consultar este inmueble (mismo estándar que ZFB Oferta: círculo verde relleno al hover + text-roll 700ms) */
+.zfb-port-cta {
+	margin-top: 1rem;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	width: fit-content;
+	min-height: 44px;
+	text-decoration: none;
+	font-family: var(--zfb-font-family);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--zfb-port-accent);
+}
+
+.zfb-port-cta:hover,
+.zfb-port-cta:focus-visible {
+	color: var(--zfb-port-accent);
+}
+
+.zfb-port-cta-circle {
+	flex: 0 0 auto;
+	width: 2.35rem;
+	height: 2.35rem;
+	border-radius: 50%;
+	border: 1px solid var(--zfb-port-accent);
+	background-color: transparent;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--zfb-port-accent);
+	transition: background-color 300ms ease, color 300ms ease;
+}
+
+.zfb-port-cta:hover .zfb-port-cta-circle,
+.zfb-port-cta:focus-visible .zfb-port-cta-circle {
+	background-color: var(--zfb-port-accent);
+	color: var(--zfb-white);
+}
+
+.zfb-port-cta-circle svg {
+	width: 1rem;
+	height: 1rem;
+	display: block;
+}
+
+.zfb-port-cta-roll {
+	position: relative;
+	display: inline-block;
+	height: 1.3em;
+	line-height: 1.3em;
+	overflow: hidden;
+}
+
+.zfb-port-cta-roll-inner {
+	display: block;
+	height: 1.3em;
+	line-height: 1.3em;
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-port-cta-roll::after {
+	content: attr(data-text);
+	position: absolute;
+	left: 0;
+	top: 100%;
+	width: 100%;
+	height: 1.3em;
+	line-height: 1.3em;
+	color: inherit;
+	transform: translateY(0);
+	transition: transform var(--zfb-btn-roll-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	pointer-events: none;
+}
+
+.zfb-port-cta:hover .zfb-port-cta-roll-inner,
+.zfb-port-cta:focus-visible .zfb-port-cta-roll-inner,
+.zfb-port-cta:hover .zfb-port-cta-roll::after,
+.zfb-port-cta:focus-visible .zfb-port-cta-roll::after {
+	transform: translateY(-100%);
+}
+
+.zfb-port.is-no-roll .zfb-port-cta-roll::after {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.zfb-port.is-no-roll-mobile .zfb-port-cta-roll::after {
+		display: none;
+	}
+	.zfb-port.is-no-roll-mobile .zfb-port-cta:hover .zfb-port-cta-roll-inner {
+		transform: none;
+	}
+}
+
+.zfb-port-empty {
+	display: none;
+	text-align: center;
+	padding: 3rem 1.5rem;
+	background-color: var(--zfb-white);
+	border-radius: var(--zfb-radius-m);
+	color: var(--zfb-gray-600);
+	font-size: 1rem;
+}
+
+.zfb-port-empty.is-visible {
+	display: block;
+}
+
+/* =============================================================================
+   5. TABLET (768px - 1024px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	.zfb-port {
+		padding-block: 3rem 4rem;
+	}
+
+	.zfb-port-map-box {
+		height: 26rem;
+	}
+
+	.zfb-port-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.75rem;
+	}
+}
+
+/* =============================================================================
+   6. DESKTOP (1025px - 1919px)
+   ============================================================================= */
+@media (min-width: 1025px) {
+	.zfb-port {
+		padding-block: 3.5rem 4.5rem;
+	}
+
+	.zfb-port-header {
+		grid-template-columns: 1.2fr 0.8fr;
+		align-items: end;
+		gap: 2rem;
+		margin-bottom: 2rem;
+	}
+
+	.zfb-port-intro {
+		justify-self: end;
+	}
+
+	.zfb-port-map-box {
+		height: 28rem;
+		margin-bottom: 2.5rem;
+	}
+
+	.zfb-port-filters {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 2rem;
+		margin-bottom: 2.25rem;
+	}
+
+	.zfb-port-filter-toggle {
+		width: auto;
+		border-bottom: 0;
+		padding: 0 0 0.5rem;
+		cursor: default;
+		pointer-events: none;
+	}
+
+	.zfb-port-filter-caret {
+		display: none;
+	}
+
+	.zfb-port-filter-controls {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(15rem, 19rem));
+		gap: 1.75rem;
+		padding-top: 0;
+	}
+
+	.zfb-port-grid {
+		grid-template-columns: repeat(var(--zfb-port-cols-desktop, 3), minmax(0, 1fr));
+		gap: 2rem;
+	}
+
+	.zfb-port-card {
+		padding: 1.375rem;
+	}
+}
+
+/* =============================================================================
+   7. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-port {
+		padding-block: clamp(4rem, 4.2vw, 6.5rem) clamp(5rem, 5vw, 7.5rem);
+	}
+
+	.zfb-port-intro {
+		font-size: clamp(1.125rem, 1.05vw, 1.55rem);
+	}
+
+	.zfb-port-map-box {
+		height: clamp(32rem, 30vw, 44rem);
+		margin-bottom: clamp(2.75rem, 2.8vw, 4rem);
+	}
+
+	.zfb-port-filter-toggle {
+		font-size: clamp(1.5rem, 1.4vw, 2.1rem);
+	}
+
+	.zfb-port-filter-controls {
+		grid-template-columns: repeat(2, clamp(17rem, 17vw, 25rem));
+		gap: clamp(2rem, 2vw, 3rem);
+	}
+
+	.zfb-port-grid {
+		gap: clamp(2.25rem, 2.3vw, 3.5rem);
+	}
+
+	.zfb-port-card {
+		padding: clamp(1.5rem, 1.5vw, 2.25rem);
+	}
+
+	.zfb-port-card-title {
+		font-size: clamp(1.5rem, 1.4vw, 2.1rem);
+	}
+
+	.zfb-port-features li,
+	.zfb-port-spec {
+		font-size: clamp(0.9375rem, 0.9vw, 1.3rem);
+	}
+
+	.zfb-port-cta {
+		font-size: clamp(1rem, 0.92vw, 1.4rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-port-pin,
+	.zfb-port-filter-caret,
+	.zfb-port-cta-circle,
+	.zfb-port-cta-roll-inner,
+	.zfb-port-cta-roll::after {
+		transition: none;
+	}
+	.zfb-port-cta-roll::after {
+		display: none;
+	}
+}

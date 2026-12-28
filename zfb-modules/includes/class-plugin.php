@@ -359,6 +359,16 @@ final class Plugin
 			['zfb-tokens'],
 			$offer_css_ver
 		);
+
+		$port_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-portfolio.css';
+		$port_css_ver  = file_exists($port_css_path) ? (string) filemtime($port_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-portfolio',
+			ZFB_MODULES_URL . 'assets/css/zfb-portfolio.css',
+			['zfb-tokens', 'zfb-leaflet'],
+			$port_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -513,6 +523,17 @@ final class Plugin
 			$tech_js_ver,
 			true
 		);
+
+		$port_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-portfolio.js';
+		$port_js_ver  = file_exists($port_js_path) ? (string) filemtime($port_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-portfolio',
+			ZFB_MODULES_URL . 'assets/js/zfb-portfolio.js',
+			['zfb-leaflet'],
+			$port_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -620,6 +641,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('offer')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-offer-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Offer_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('portfolio')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-portfolio-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Portfolio_Widget());
 		}
 	}
 

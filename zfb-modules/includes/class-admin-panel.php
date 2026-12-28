@@ -157,6 +157,12 @@ final class Admin_Panel {
 				'description' => __( 'Grilla de 3 columnas con intro en la primera celda y 5 tarjetas fotográficas editables de soluciones inmobiliarias con enlace Conozca más aquí.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'portfolio' => [
+				'title'       => __( 'ZFB Portafolio', 'zfb-modules' ),
+				'category'    => __( 'Inmobiliario', 'zfb-modules' ),
+				'description' => __( 'Catálogo dinámico conectado al CPT Bodegas con mapa interactivo de Colombia (Leaflet), filtros por Ciudad y Tipo de operación, y tarjetas de inmuebles.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 
