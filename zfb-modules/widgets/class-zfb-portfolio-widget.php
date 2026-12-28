@@ -466,6 +466,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 				$modalidad = trim( (string) get_post_meta( $pid, 'bodega_modalidad', true ) );
 				$caract    = trim( (string) get_post_meta( $pid, 'bodega_caracteristicas', true ) );
 				$area      = trim( (string) get_post_meta( $pid, 'bodega_area', true ) );
+				$coords    = trim( (string) get_post_meta( $pid, 'bodega_coordenadas', true ) );
 				$terms     = get_the_terms( $pid, 'ubicacion_bodega' );
 				$ubicacion = ( is_array( $terms ) && ! empty( $terms ) ) ? (string) $terms[0]->name : '';
 				$thumb_url = (string) get_the_post_thumbnail_url( $pid, 'large' );
@@ -492,6 +493,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 					'modalidad' => $modalidad,
 					'features'  => $features,
 					'area'      => $area,
+					'coords'    => $coords,
 					'ubicacion' => $ubicacion,
 				];
 			}
@@ -515,6 +517,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 			class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"
 			data-coords="<?php echo esc_attr( wp_json_encode( $coords_map ) ?: '{}' ); ?>"
 			data-geojson="<?php echo esc_url( ZFB_MODULES_URL . 'assets/data/americas.geojson' ); ?>"
+			data-geojson-col="<?php echo esc_url( ZFB_MODULES_URL . 'assets/data/colombia-departamentos.geojson' ); ?>"
 		>
 			<div class="zfb-port-wrap">
 				<?php if ( '' !== $heading || '' !== $intro ) : ?>
@@ -534,6 +537,9 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 				<?php if ( $show_map ) : ?>
 					<div class="zfb-port-map-box">
 						<div class="zfb-port-map" aria-label="<?php esc_attr_e( 'Mapa de ubicaciones de bodegas en Colombia', 'zfb-modules' ); ?>"></div>
+						<button type="button" class="zfb-port-map-reset" data-map-reset aria-label="<?php esc_attr_e( 'Ver todo Colombia', 'zfb-modules' ); ?>">
+							← <?php esc_html_e( 'Ver todo Colombia', 'zfb-modules' ); ?>
+						</button>
 						<div class="zfb-port-map-zoom">
 							<button type="button" data-zoom="in" aria-label="<?php esc_attr_e( 'Acercar mapa', 'zfb-modules' ); ?>">+</button>
 							<button type="button" data-zoom="out" aria-label="<?php esc_attr_e( 'Alejar mapa', 'zfb-modules' ); ?>">−</button>
@@ -588,6 +594,9 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 								class="zfb-port-card"
 								data-city="<?php echo esc_attr( $item['ubicacion'] ); ?>"
 								data-modality="<?php echo esc_attr( $item['modalidad'] ); ?>"
+								data-title="<?php echo esc_attr( $item['title'] ); ?>"
+								data-url="<?php echo esc_url( $item['permalink'] ); ?>"
+								data-latlng="<?php echo esc_attr( $item['coords'] ); ?>"
 							>
 								<div class="zfb-port-media">
 									<a href="<?php echo esc_url( $item['permalink'] ); ?>" aria-label="<?php echo esc_attr( $item['title'] ); ?>">

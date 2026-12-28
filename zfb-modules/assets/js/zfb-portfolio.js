@@ -1,10 +1,21 @@
 /**
- * ZFB Portafolio — Mapa interactivo de Colombia (Leaflet) + filtros sincronizados (Ciudad y Tipo de operación).
+ * ZFB Portafolio — Mapa interactivo de Colombia (GeoJSON departamentos + clusters -> pines individuales)
+ * y filtros sincronizados (Ciudad y Tipo de operación).
  */
 (function () {
 	'use strict';
 
 	var PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+	function parseLatLng(str) {
+		if (!str) return null;
+		var parts = str.split(',');
+		if (parts.length !== 2) return null;
+		var lat = parseFloat(parts[0].trim());
+		var lng = parseFloat(parts[1].trim());
+		if (isNaN(lat) || isNaN(lng)) return null;
+		return { lat: lat, lng: lng };
+	}
 
 	function initPortfolio(root) {
 		if (!root || root.dataset.zfbPortInit === '1') {
@@ -16,6 +27,7 @@
 		var filterToggle = root.querySelector('.zfb-port-filter-toggle');
 		var citySelect = root.querySelector('[data-filter="city"]');
 		var modSelect = root.querySelector('[data-filter="modality"]');
+		var resetBtn = root.querySelector('[data-map-reset]');
 		var cards = Array.prototype.slice.call(root.querySelectorAll('.zfb-port-card'));
 		var emptyEl = root.querySelector('.zfb-port-empty');
 
@@ -44,6 +56,63 @@
 			}
 			markersLayer.clearLayers();
 
+			if (resetBtn) {
+				resetBtn.classList.toggle('is-visible', Boolean(activeCity));
+			}
+
+			// Si hay una ciudad seleccionada: mostrar pines individuales de cada bodega visible en esa ciudad
+			if (activeCity && coordsMap[activeCity]) {
+				var base = coordsMap[activeCity];
+				var cityCards = cards.filter(function (card) {
+					var cCity = card.getAttribute('data-city') || '';
+					var cMod = card.getAttribute('data-modality') || '';
+					return cCity === activeCity && (!activeMod || cMod === activeMod);
+				});
+
+				var total = cityCards.length;
+				cityCards.forEach(function (card, idx) {
+					var custom = parseLatLng(card.getAttribute('data-latlng') || '');
+					var lat = base.lat;
+					var lng = base.lng;
+
+					if (custom) {
+						lat = custom.lat;
+						lng = custom.lng;
+					} else if (total > 1) {
+						var angle = (idx / total) * Math.PI * 2 - Math.PI / 4;
+						var radius = 0.085;
+						lat = base.lat + Math.sin(angle) * radius;
+						lng = base.lng + Math.cos(angle) * radius * 1.15;
+					}
+
+					var title = card.getAttribute('data-title') || activeCity;
+					var url = card.getAttribute('data-url') || '';
+					var html = '<div class="zfb-port-pin is-active" title="' + title.replace(/"/g, '&quot;') + '">' + PIN_SVG + '</div>';
+
+					var icon = window.L.divIcon({
+						className: 'zfb-port-pin-wrap',
+						html: html,
+						iconSize: [40, 40],
+						iconAnchor: [20, 20]
+					});
+
+					var marker = window.L.marker([lat, lng], { icon: icon });
+					marker.bindTooltip(title, {
+						direction: 'top',
+						offset: [0, -18],
+						className: 'zfb-port-tooltip'
+					});
+					if (url) {
+						marker.on('click', function () {
+							window.location.href = url;
+						});
+					}
+					marker.addTo(markersLayer);
+				});
+				return;
+			}
+
+			// Vista general (Colombia completa): agrupar por sede con número o pin si es 1
 			var counts = {};
 			cards.forEach(function (card) {
 				var cCity = card.getAttribute('data-city') || '';
@@ -63,9 +132,8 @@
 					return;
 				}
 				var count = counts[cityName];
-				var isActive = activeCity === cityName;
 				var inner = count > 1 ? String(count) : PIN_SVG;
-				var html = '<div class="zfb-port-pin' + (isActive ? ' is-active' : '') + '" title="' + cityName.replace(/"/g, '&quot;') + '">' + inner + '</div>';
+				var html = '<div class="zfb-port-pin" title="' + cityName.replace(/"/g, '&quot;') + '">' + inner + '</div>';
 
 				var icon = window.L.divIcon({
 					className: 'zfb-port-pin-wrap',
@@ -75,9 +143,14 @@
 				});
 
 				var marker = window.L.marker([coord.lat, coord.lng], { icon: icon });
+				marker.bindTooltip(cityName + ' (' + count + ')', {
+					direction: 'top',
+					offset: [0, -18],
+					className: 'zfb-port-tooltip'
+				});
 				marker.on('click', function () {
 					if (!citySelect) return;
-					citySelect.value = (citySelect.value === cityName) ? '' : cityName;
+					citySelect.value = cityName;
 					applyFilters();
 				});
 				marker.addTo(markersLayer);
@@ -111,10 +184,10 @@
 
 			if (map && selectedCity && coordsMap[selectedCity]) {
 				var target = coordsMap[selectedCity];
-				map.flyTo([target.lat, target.lng], 7, { duration: 0.7 });
+				map.flyTo([target.lat, target.lng], 8, { duration: 0.7 });
 			} else if (map && !selectedCity) {
 				var isMobile = window.innerWidth < 768;
-				map.flyTo([6.2, -74.3], isMobile ? 5 : 6, { duration: 0.7 });
+				map.flyTo([5.6, -74.3], isMobile ? 5 : 6, { duration: 0.7 });
 			}
 		}
 
@@ -124,6 +197,14 @@
 		if (modSelect) {
 			modSelect.addEventListener('change', applyFilters);
 		}
+		if (resetBtn) {
+			resetBtn.addEventListener('click', function () {
+				if (citySelect) {
+					citySelect.value = '';
+				}
+				applyFilters();
+			});
+		}
 
 		if (mapEl && typeof window.L !== 'undefined') {
 			var isMobile = window.innerWidth < 768;
@@ -131,13 +212,15 @@
 				center: [5.6, -74.3],
 				zoom: isMobile ? 5 : 6,
 				minZoom: 4,
-				maxZoom: 9,
+				maxZoom: 10,
 				zoomControl: false,
 				scrollWheelZoom: false,
 				attributionControl: false
 			});
 
 			var geoUrl = root.getAttribute('data-geojson') || '';
+			var geoColUrl = root.getAttribute('data-geojson-col') || '';
+
 			if (geoUrl) {
 				fetch(geoUrl)
 					.then(function (r) { return r.json(); })
@@ -151,9 +234,26 @@
 								return {
 									fillColor: isCol ? '#FFFFFF' : '#E8ECEE',
 									fillOpacity: 1,
-									color: isCol ? '#9EB0B6' : '#C5D0D4',
-									weight: isCol ? 1.35 : 0.9
+									color: isCol ? '#8E9FA6' : '#C5D0D4',
+									weight: isCol ? 1.5 : 0.9
 								};
+							}
+						}).addTo(map);
+					})
+					.catch(function () {});
+			}
+
+			if (geoColUrl) {
+				fetch(geoColUrl)
+					.then(function (r) { return r.json(); })
+					.then(function (colGeo) {
+						window.L.geoJSON(colGeo, {
+							interactive: false,
+							style: {
+								fillColor: '#FFFFFF',
+								fillOpacity: 0.96,
+								color: '#D4DCE0',
+								weight: 0.95
 							}
 						}).addTo(map);
 					})

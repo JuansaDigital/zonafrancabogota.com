@@ -92,6 +92,49 @@
 	overflow: hidden;
 }
 
+.zfb-port button.zfb-port-map-reset {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	z-index: 500;
+	display: none;
+	align-items: center;
+	gap: 0.375rem;
+	padding: 0.5rem 0.95rem !important;
+	border: 0 !important;
+	border-radius: 9999px !important;
+	background-color: var(--zfb-white) !important;
+	color: var(--zfb-port-accent) !important;
+	font-family: var(--zfb-font-family);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	box-shadow: 0 6px 18px rgba(1, 11, 24, 0.12) !important;
+	cursor: pointer;
+}
+
+.zfb-port button.zfb-port-map-reset.is-visible {
+	display: inline-flex;
+}
+
+.zfb-port button.zfb-port-map-reset:hover,
+.zfb-port button.zfb-port-map-reset:focus-visible {
+	background-color: var(--zfb-white) !important;
+	color: var(--zfb-port-accent) !important;
+	outline: none !important;
+}
+
+.zfb-port-tooltip {
+	font-family: var(--zfb-font-family);
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--zfb-gray-800);
+	background-color: var(--zfb-white);
+	border: 0;
+	border-radius: 0.5rem;
+	box-shadow: 0 4px 14px rgba(1, 11, 24, 0.14);
+	padding: 0.35rem 0.65rem;
+}
+
 .zfb-port .zfb-port-map-zoom button {
 	width: 2.5rem;
 	height: 2.5rem;
