@@ -169,6 +169,12 @@ final class Admin_Panel {
 				'description' => __( 'Bloque de 3 columnas con intro + botón CTA verde a la izquierda y opciones Arriendo / Venta con fotografías y lista de beneficios con puntos verdes.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'allies' => [
+				'title'       => __( 'ZFB Aliados', 'zfb-modules' ),
+				'category'    => __( 'Consultoría', 'zfb-modules' ),
+				'description' => __( 'Carrusel dinámico conectado al CPT Aliados con tarjetas fotográficas, caja blanca flotante y despliegue de descripción en 700ms.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 

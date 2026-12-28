@@ -1,0 +1,383 @@
+/**
+ * ZFB Aliados — Carrusel dinámico conectado al CPT `aliados`.
+ * Tarjeta blanca flotante inferior que despliega la biografía en hover (PC) o tap (móvil) en 700ms.
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ */
+
+.zfb-allies {
+	--zfb-allies-accent: var(--e-global-color-primary, var(--zfb-green-500));
+	--zfb-allies-duration: 700ms;
+	width: 100%;
+	padding-block: 2.5rem 3.5rem;
+	overflow: hidden;
+}
+
+.zfb-allies-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+/* =============================================================================
+   1. ENCABEZADO (CENTRADO EN MÓVIL / IZQUIERDA + FLECHAS EN DESKTOP)
+   ============================================================================= */
+.zfb-allies-header {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 1rem;
+	margin-bottom: 2rem;
+}
+
+.zfb-allies-header-text {
+	max-width: 38rem;
+}
+
+.zfb-allies-heading {
+	margin: 0 0 0.875rem;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-headline-l);
+	font-weight: 400;
+	line-height: 1.18;
+	letter-spacing: -0.02em;
+	color: var(--zfb-allies-accent);
+}
+
+.zfb-allies-heading strong,
+.zfb-allies-heading b {
+	font-weight: 700;
+}
+
+.zfb-allies-intro {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-m);
+	font-weight: 400;
+	line-height: 1.55;
+	color: var(--zfb-gray-600);
+}
+
+.zfb-allies-nav-desktop {
+	display: none;
+	align-items: center;
+	gap: 0.625rem;
+	flex-shrink: 0;
+}
+
+/* Botones circulares ← → (neutralizando estilos globales de button de Hello Elementor) */
+.zfb-allies button.zfb-allies-arrow {
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0 !important;
+	margin: 0 !important;
+	border-radius: 50% !important;
+	border: 1px solid var(--zfb-allies-accent) !important;
+	background-color: transparent !important;
+	color: var(--zfb-allies-accent) !important;
+	box-shadow: none !important;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background-color 300ms ease, color 300ms ease, opacity 250ms ease;
+}
+
+.zfb-allies button.zfb-allies-arrow:hover,
+.zfb-allies button.zfb-allies-arrow:focus-visible {
+	background-color: var(--zfb-allies-accent) !important;
+	color: var(--zfb-white) !important;
+	outline: none !important;
+}
+
+.zfb-allies button.zfb-allies-arrow:disabled {
+	opacity: 0.35;
+	cursor: default;
+	pointer-events: none;
+}
+
+.zfb-allies button.zfb-allies-arrow svg {
+	width: 1.05rem;
+	height: 1.05rem;
+	display: block;
+}
+
+/* =============================================================================
+   2. CARRUSEL HORIZONTAL
+   ============================================================================= */
+.zfb-allies-viewport {
+	width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+}
+
+.zfb-allies-viewport::-webkit-scrollbar {
+	display: none;
+}
+
+.zfb-allies-track {
+	display: flex;
+	gap: 1.25rem;
+}
+
+.zfb-allies-card {
+	position: relative;
+	flex: 0 0 100%;
+	width: 100%;
+	aspect-ratio: 3 / 3.75;
+	border-radius: var(--zfb-radius-l);
+	overflow: hidden;
+	scroll-snap-align: start;
+	background-color: #dce4e8;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 0.875rem;
+	cursor: pointer;
+	isolation: isolate;
+}
+
+.zfb-allies .zfb-allies-card > img.zfb-allies-img {
+	position: absolute;
+	inset: 0;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none;
+	display: block;
+	object-fit: cover !important;
+	object-position: top center;
+	z-index: 0;
+	pointer-events: none;
+}
+
+.zfb-allies-placeholder {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(145deg, #e3ece7 0%, #c8dbd1 100%);
+	color: var(--zfb-allies-accent);
+	font-family: var(--zfb-font-family);
+	font-size: 4rem;
+	font-weight: 300;
+	letter-spacing: 0.04em;
+}
+
+/* Caja blanca flotante inferior */
+.zfb-allies-box {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	background-color: var(--zfb-white);
+	border-radius: var(--zfb-radius-s);
+	padding: 1.125rem 1.375rem;
+	box-shadow: 0 8px 24px rgba(1, 11, 24, 0.08);
+	transition: padding var(--zfb-allies-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-allies-name {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: 1.25rem;
+	font-weight: 400;
+	line-height: 1.25;
+	letter-spacing: -0.015em;
+	color: var(--zfb-allies-accent);
+}
+
+.zfb-allies-desc-wrap {
+	display: grid;
+	grid-template-rows: 0fr;
+	margin-top: 0;
+	opacity: 0;
+	transition:
+		grid-template-rows var(--zfb-allies-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+		margin-top var(--zfb-allies-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+		opacity var(--zfb-allies-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-allies-desc-inner {
+	overflow: hidden;
+}
+
+.zfb-allies-desc {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--zfb-gray-600);
+	max-height: 12rem;
+	overflow-y: auto;
+}
+
+/* Despliegue en tap (móvil/tablet) o hover/focus (PC) */
+.zfb-allies-card.is-open .zfb-allies-desc-wrap {
+	grid-template-rows: 1fr;
+	margin-top: 0.625rem;
+	opacity: 1;
+}
+
+/* =============================================================================
+   3. CONTROLES MÓVIL (BARRA SEGMENTADA + 01 / 06 + FLECHAS)
+   ============================================================================= */
+.zfb-allies-mobile-controls {
+	margin-top: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.zfb-allies-segments {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	gap: 0.5rem;
+}
+
+.zfb-allies-seg {
+	height: 3px;
+	border-radius: 9999px;
+	background-color: var(--zfb-gray-200);
+	transition: background-color 300ms ease;
+	cursor: pointer;
+}
+
+.zfb-allies-seg.is-active {
+	background-color: var(--zfb-allies-accent);
+}
+
+.zfb-allies-mobile-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.zfb-allies-counter {
+	font-family: var(--zfb-font-family);
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--zfb-gray-600);
+	font-variant-numeric: tabular-nums;
+}
+
+.zfb-allies-nav-mobile {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+}
+
+/* =============================================================================
+   4. TABLET (768px - 1024px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	.zfb-allies {
+		padding-block: 3rem 4rem;
+	}
+
+	.zfb-allies-card {
+		flex: 0 0 calc((100% - 1.5rem) / 2.15);
+		width: calc((100% - 1.5rem) / 2.15);
+	}
+}
+
+/* =============================================================================
+   5. DESKTOP (1025px - 1919px) — 3.2 TARJETAS + HOVER REVEAL 700ms
+   ============================================================================= */
+@media (min-width: 1025px) {
+	.zfb-allies {
+		padding-block: 3.5rem 4.5rem;
+	}
+
+	.zfb-allies-header {
+		flex-direction: row;
+		align-items: flex-end;
+		justify-content: space-between;
+		text-align: left;
+		margin-bottom: 2.5rem;
+	}
+
+	.zfb-allies-nav-desktop {
+		display: flex;
+	}
+
+	.zfb-allies-mobile-controls {
+		display: none;
+	}
+
+	/* Dejar que la 4ta tarjeta asome hasta el borde derecho */
+	.zfb-allies-viewport {
+		margin-right: calc(-1 * var(--zfb-margin-x-wide));
+		padding-right: var(--zfb-margin-x-wide);
+	}
+
+	.zfb-allies-track {
+		gap: 1.75rem;
+	}
+
+	.zfb-allies-card {
+		flex: 0 0 calc((100% - 3.5rem) / 3.18);
+		width: calc((100% - 3.5rem) / 3.18);
+		padding: 1rem;
+	}
+
+	.zfb-allies-card:hover .zfb-allies-desc-wrap,
+	.zfb-allies-card:focus-within .zfb-allies-desc-wrap {
+		grid-template-rows: 1fr;
+		margin-top: 0.625rem;
+		opacity: 1;
+	}
+}
+
+/* =============================================================================
+   6. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-allies {
+		padding-block: clamp(4rem, 4.2vw, 6.5rem) clamp(5rem, 5vw, 7.5rem);
+	}
+
+	.zfb-allies-header {
+		margin-bottom: clamp(2.75rem, 2.8vw, 4.25rem);
+	}
+
+	.zfb-allies-header-text {
+		max-width: clamp(40rem, 42vw, 60rem);
+	}
+
+	.zfb-allies-intro {
+		font-size: clamp(1.125rem, 1.05vw, 1.55rem);
+	}
+
+	.zfb-allies-track {
+		gap: clamp(2rem, 2vw, 3rem);
+	}
+
+	.zfb-allies-box {
+		padding: clamp(1.25rem, 1.3vw, 2rem) clamp(1.5rem, 1.6vw, 2.4rem);
+	}
+
+	.zfb-allies-name {
+		font-size: clamp(1.375rem, 1.3vw, 2rem);
+	}
+
+	.zfb-allies-desc {
+		font-size: clamp(0.9375rem, 0.9vw, 1.3rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-allies-viewport {
+		scroll-behavior: auto;
+	}
+	.zfb-allies-box,
+	.zfb-allies-desc-wrap,
+	.zfb-allies button.zfb-allies-arrow {
+		transition: none;
+	}
+}

@@ -379,6 +379,16 @@ final class Plugin
 			['zfb-tokens'],
 			$wo_css_ver
 		);
+
+		$allies_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-allies.css';
+		$allies_css_ver  = file_exists($allies_css_path) ? (string) filemtime($allies_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-allies',
+			ZFB_MODULES_URL . 'assets/css/zfb-allies.css',
+			['zfb-tokens'],
+			$allies_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -544,6 +554,17 @@ final class Plugin
 			$port_js_ver,
 			true
 		);
+
+		$allies_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-allies.js';
+		$allies_js_ver  = file_exists($allies_js_path) ? (string) filemtime($allies_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-allies',
+			ZFB_MODULES_URL . 'assets/js/zfb-allies.js',
+			[],
+			$allies_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -661,6 +682,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('warehouse_offer')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-warehouse-offer-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Warehouse_Offer_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('allies')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-allies-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Allies_Widget());
 		}
 	}
 
