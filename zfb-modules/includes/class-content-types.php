@@ -24,6 +24,7 @@ final class Content_Types {
 
 	public function __construct() {
 		add_action( 'init', [ $this, 'register_dynamic_post_types' ], 5 );
+		add_filter( 'use_block_editor_for_post_type', [ $this, 'disable_gutenberg_for_cpts' ], 10, 2 );
 		add_action( 'add_meta_boxes', [ $this, 'register_meta_boxes' ] );
 		add_action( 'save_post', [ $this, 'save_meta_boxes' ], 10, 2 );
 
@@ -176,6 +177,18 @@ final class Content_Types {
 			delete_transient( self::FLUSH_FLAG );
 			flush_rewrite_rules( false );
 		}
+	}
+
+	/**
+	 * Desactiva Gutenberg en los CPTs creados desde ZFB Modules para mostrar una vista clásica limpia
+	 * enfocada en título, imagen destacada, taxonomías y metaboxes de campos personalizados.
+	 */
+	public function disable_gutenberg_for_cpts( bool $use_block_editor, string $post_type ): bool {
+		$cpts = self::get_cpts();
+		if ( isset( $cpts[ $post_type ] ) ) {
+			return false;
+		}
+		return $use_block_editor;
 	}
 
 	public function register_meta_boxes(): void {
