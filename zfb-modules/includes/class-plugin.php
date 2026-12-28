@@ -369,6 +369,16 @@ final class Plugin
 			['zfb-tokens', 'zfb-leaflet'],
 			$port_css_ver
 		);
+
+		$wo_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-warehouse-offer.css';
+		$wo_css_ver  = file_exists($wo_css_path) ? (string) filemtime($wo_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-warehouse-offer',
+			ZFB_MODULES_URL . 'assets/css/zfb-warehouse-offer.css',
+			['zfb-tokens'],
+			$wo_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -646,6 +656,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('portfolio')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-portfolio-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Portfolio_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('warehouse_offer')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-warehouse-offer-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Warehouse_Offer_Widget());
 		}
 	}
 

@@ -163,6 +163,12 @@ final class Admin_Panel {
 				'description' => __( 'Catálogo dinámico conectado al CPT Bodegas con mapa interactivo de Colombia (Leaflet), filtros por Ciudad y Tipo de operación, y tarjetas de inmuebles.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'warehouse_offer' => [
+				'title'       => __( 'ZFB Oferta Bodegas', 'zfb-modules' ),
+				'category'    => __( 'Inmobiliario', 'zfb-modules' ),
+				'description' => __( 'Bloque de 3 columnas con intro + botón CTA verde a la izquierda y opciones Arriendo / Venta con fotografías y lista de beneficios con puntos verdes.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 
