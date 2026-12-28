@@ -111,6 +111,17 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'default_fallback_url',
+			[
+				'label'       => esc_html__( 'Enlace por defecto (si la bodega no tiene interna ni enlace propio)', 'zfb-modules' ),
+				'type'        => Controls_Manager::URL,
+				'dynamic'     => [ 'active' => true ],
+				'default'     => [ 'url' => '#formulario' ],
+				'placeholder' => '#formulario o https://...',
+			]
+		);
+
+		$this->add_control(
 			'columns_desktop',
 			[
 				'label'     => esc_html__( 'Columnas en Desktop', 'zfb-modules' ),
@@ -412,6 +423,8 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 		$heading_tag     = in_array( (string) ( $settings['heading_tag'] ?? 'h2' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['heading_tag'] : 'h2';
 		$intro           = trim( (string) ( $settings['intro'] ?? '' ) );
 		$cta_label       = trim( (string) ( $settings['cta_label'] ?? 'Consultar este inmueble' ) );
+		$fallback_url    = ! empty( $settings['default_fallback_url']['url'] ) ? trim( (string) $settings['default_fallback_url']['url'] ) : '#';
+		$fallback_ext    = ! empty( $settings['default_fallback_url']['is_external'] );
 		$show_map        = 'yes' === ( $settings['show_map'] ?? 'yes' );
 		$map_note        = trim( (string) ( $settings['map_note'] ?? 'Datos cartográficos ilustrativos' ) );
 		$show_filters    = 'yes' === ( $settings['show_filters'] ?? 'yes' );
@@ -465,11 +478,25 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 				$estado    = trim( (string) get_post_meta( $pid, 'bodega_estado', true ) );
 				$modalidad = trim( (string) get_post_meta( $pid, 'bodega_modalidad', true ) );
 				$caract    = trim( (string) get_post_meta( $pid, 'bodega_caracteristicas', true ) );
-				$area      = trim( (string) get_post_meta( $pid, 'bodega_area', true ) );
-				$coords    = trim( (string) get_post_meta( $pid, 'bodega_coordenadas', true ) );
-				$terms     = get_the_terms( $pid, 'ubicacion_bodega' );
-				$ubicacion = ( is_array( $terms ) && ! empty( $terms ) ) ? (string) $terms[0]->name : '';
-				$thumb_url = (string) get_the_post_thumbnail_url( $pid, 'large' );
+				$area            = trim( (string) get_post_meta( $pid, 'bodega_area', true ) );
+				$coords          = trim( (string) get_post_meta( $pid, 'bodega_coordenadas', true ) );
+				$mostrar_interna = trim( (string) get_post_meta( $pid, 'bodega_mostrar_interna', true ) );
+				$enlace_externo  = trim( (string) get_post_meta( $pid, 'bodega_enlace_externo', true ) );
+				$terms           = get_the_terms( $pid, 'ubicacion_bodega' );
+				$ubicacion       = ( is_array( $terms ) && ! empty( $terms ) ) ? (string) $terms[0]->name : '';
+				$thumb_url       = (string) get_the_post_thumbnail_url( $pid, 'large' );
+
+				$use_internal = ( 0 === stripos( $mostrar_interna, 'Sí' ) || 0 === stripos( $mostrar_interna, 'Si' ) );
+				if ( $use_internal ) {
+					$target_url = (string) get_permalink();
+					$is_ext     = false;
+				} elseif ( '' !== $enlace_externo ) {
+					$target_url = $enlace_externo;
+					$is_ext     = ( 0 === strpos( $enlace_externo, 'http' ) && false === strpos( $enlace_externo, (string) home_url() ) );
+				} else {
+					$target_url = $fallback_url;
+					$is_ext     = $fallback_ext || ( 0 === strpos( $fallback_url, 'http' ) && false === strpos( $fallback_url, (string) home_url() ) );
+				}
 
 				if ( '' !== $ubicacion ) {
 					$cities[ $ubicacion ] = $ubicacion;
@@ -485,16 +512,17 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 				);
 
 				$items[] = [
-					'id'        => $pid,
-					'title'     => get_the_title(),
-					'permalink' => get_permalink(),
-					'thumb'     => $thumb_url,
-					'estado'    => '' !== $estado ? $estado : 'Disponible',
-					'modalidad' => $modalidad,
-					'features'  => $features,
-					'area'      => $area,
-					'coords'    => $coords,
-					'ubicacion' => $ubicacion,
+					'id'         => $pid,
+					'title'      => get_the_title(),
+					'permalink'  => $target_url,
+					'is_ext'     => $is_ext,
+					'thumb'      => $thumb_url,
+					'estado'     => '' !== $estado ? $estado : 'Disponible',
+					'modalidad'  => $modalidad,
+					'features'   => $features,
+					'area'       => $area,
+					'coords'     => $coords,
+					'ubicacion'  => $ubicacion,
 				];
 			}
 			wp_reset_postdata();
@@ -590,9 +618,13 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 						<?php foreach ( $items as $item ) : ?>
 							<?php
 							$status_slug = sanitize_title( $item['estado'] );
+							$card_dom_id = $uid . '-card-' . $item['id'];
+							$link_attr   = ! empty( $item['is_ext'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
 							?>
 							<article
+								id="<?php echo esc_attr( $card_dom_id ); ?>"
 								class="zfb-port-card"
+								data-card-id="<?php echo esc_attr( $card_dom_id ); ?>"
 								data-city="<?php echo esc_attr( $item['ubicacion'] ); ?>"
 								data-modality="<?php echo esc_attr( $item['modalidad'] ); ?>"
 								data-title="<?php echo esc_attr( $item['title'] ); ?>"
@@ -600,7 +632,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 								data-latlng="<?php echo esc_attr( $item['coords'] ); ?>"
 							>
 								<div class="zfb-port-media">
-									<a href="<?php echo esc_url( $item['permalink'] ); ?>" aria-label="<?php echo esc_attr( $item['title'] ); ?>">
+									<a href="<?php echo esc_url( $item['permalink'] ); ?>"<?php echo $link_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> aria-label="<?php echo esc_attr( $item['title'] ); ?>">
 										<?php if ( '' !== $item['thumb'] ) : ?>
 											<img
 												class="zfb-port-img"
@@ -625,7 +657,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 								</div>
 
 								<h3 class="zfb-port-card-title">
-									<a href="<?php echo esc_url( $item['permalink'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a>
+									<a href="<?php echo esc_url( $item['permalink'] ); ?>"<?php echo $link_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $item['title'] ); ?></a>
 								</h3>
 
 								<?php if ( ! empty( $item['features'] ) ) : ?>
@@ -652,7 +684,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 									<?php endif; ?>
 								</div>
 
-								<a class="zfb-port-cta" href="<?php echo esc_url( $item['permalink'] ); ?>">
+								<a class="zfb-port-cta" href="<?php echo esc_url( $item['permalink'] ); ?>"<?php echo $link_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 									<span class="zfb-port-cta-circle" aria-hidden="true"><?php echo $arrow_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 									<span class="zfb-port-cta-roll" data-text="<?php echo esc_attr( $cta_label ); ?>">
 										<span class="zfb-port-cta-roll-inner"><?php echo esc_html( $cta_label ); ?></span>

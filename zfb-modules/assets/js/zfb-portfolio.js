@@ -91,7 +91,7 @@
 					}
 
 					var title = card.getAttribute('data-title') || activeCity;
-					var url = card.getAttribute('data-url') || '';
+					var cardId = card.getAttribute('data-card-id') || '';
 					var html = '<div class="zfb-port-pin is-active" title="' + title.replace(/"/g, '&quot;') + '">' + PIN_SVG + '</div>';
 
 					var icon = window.L.divIcon({
@@ -107,11 +107,18 @@
 						offset: [0, -18],
 						className: 'zfb-port-tooltip'
 					});
-					if (url) {
-						marker.on('click', function () {
-							window.location.href = url;
-						});
-					}
+					marker.on('click', function () {
+						var targetCard = cardId ? document.getElementById(cardId) : card;
+						if (targetCard) {
+							targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+							targetCard.classList.remove('is-highlighted');
+							void targetCard.offsetWidth;
+							targetCard.classList.add('is-highlighted');
+							window.setTimeout(function () {
+								targetCard.classList.remove('is-highlighted');
+							}, 2200);
+						}
+					});
 					marker.addTo(markersLayer);
 				});
 				return;

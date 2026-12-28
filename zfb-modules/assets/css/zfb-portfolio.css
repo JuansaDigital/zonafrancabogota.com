@@ -337,6 +337,12 @@
 	border-radius: var(--zfb-radius-m);
 	padding: 1.25rem;
 	box-shadow: 0 8px 28px rgba(1, 11, 24, 0.05);
+	transition: box-shadow 350ms ease, transform 350ms ease;
+}
+
+.zfb-port-card.is-highlighted {
+	box-shadow: 0 0 0 2px var(--zfb-port-accent), 0 14px 34px rgba(0, 105, 55, 0.16);
+	transform: translateY(-2px);
 }
 
 .zfb-port-card.is-hidden {
