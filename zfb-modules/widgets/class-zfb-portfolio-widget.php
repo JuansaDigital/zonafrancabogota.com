@@ -518,6 +518,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 			data-coords="<?php echo esc_attr( wp_json_encode( $coords_map ) ?: '{}' ); ?>"
 			data-geojson="<?php echo esc_url( ZFB_MODULES_URL . 'assets/data/americas.geojson' ); ?>"
 			data-geojson-col="<?php echo esc_url( ZFB_MODULES_URL . 'assets/data/colombia-departamentos.geojson' ); ?>"
+			data-geojson-mun="<?php echo esc_url( ZFB_MODULES_URL . 'assets/data/colombia-municipios.geojson' ); ?>"
 		>
 			<div class="zfb-port-wrap">
 				<?php if ( '' !== $heading || '' !== $intro ) : ?>

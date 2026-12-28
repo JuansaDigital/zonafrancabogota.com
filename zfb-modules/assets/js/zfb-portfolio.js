@@ -225,6 +225,43 @@
 
 			var geoUrl = root.getAttribute('data-geojson') || '';
 			var geoColUrl = root.getAttribute('data-geojson-col') || '';
+			var geoMunUrl = root.getAttribute('data-geojson-mun') || '';
+			var munLayer = null;
+			var munLoading = false;
+
+			function ensureMunicipalitiesLayer() {
+				if (!geoMunUrl || !map) return;
+				var showMun = map.getZoom() >= 7;
+				if (munLayer) {
+					if (showMun && !map.hasLayer(munLayer)) {
+						munLayer.addTo(map);
+					} else if (!showMun && map.hasLayer(munLayer)) {
+						map.removeLayer(munLayer);
+					}
+					return;
+				}
+				if (!showMun || munLoading) return;
+				munLoading = true;
+				fetch(geoMunUrl)
+					.then(function (r) { return r.json(); })
+					.then(function (munGeo) {
+						munLayer = window.L.geoJSON(munGeo, {
+							interactive: false,
+							style: {
+								fillColor: 'transparent',
+								fillOpacity: 0,
+								color: '#CBD5D9',
+								weight: 0.75
+							}
+						});
+						if (map.getZoom() >= 7) {
+							munLayer.addTo(map);
+						}
+					})
+					.catch(function () { munLoading = false; });
+			}
+
+			map.on('zoomend', ensureMunicipalitiesLayer);
 
 			if (geoUrl) {
 				fetch(geoUrl)
