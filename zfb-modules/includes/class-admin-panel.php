@@ -19,7 +19,7 @@ final class Admin_Panel {
 	public const MENU_SLUG   = 'zfb-modules';
 
 	public function __construct() {
-		add_action( 'admin_menu', [ $this, 'register_menu' ] );
+		add_action( 'admin_menu', [ $this, 'register_menu' ], 5 );
 		add_action( 'admin_init', [ $this, 'register_settings' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_assets' ] );
 	}
@@ -211,6 +211,15 @@ final class Admin_Panel {
 			[ $this, 'render_page' ],
 			'dashicons-layout',
 			58
+		);
+
+		add_submenu_page(
+			self::MENU_SLUG,
+			__( 'ZFB Modules', 'zfb-modules' ),
+			__( 'Módulos y Widgets', 'zfb-modules' ),
+			'manage_options',
+			self::MENU_SLUG,
+			[ $this, 'render_page' ]
 		);
 	}
 
