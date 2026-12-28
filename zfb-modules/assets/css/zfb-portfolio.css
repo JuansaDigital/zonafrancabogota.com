@@ -74,14 +74,14 @@
 	font-family: var(--zfb-font-family);
 }
 
-/* Cursor oscuro de alto contraste sobre el mapa blanco para que nunca se pierda */
+/* Cursor flecha oscura con borde blanco para máxima visibilidad y estética limpia sobre el mapa */
 .zfb-port-map.leaflet-grab {
-	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23006937' stroke='%23FFFFFF' stroke-width='1.5' d='M12 2L15 6H13V11H18V9L22 12L18 15V13H13V18H15L12 22L9 18H11V13H6V15L2 12L6 9V11H11V6H9L12 2Z'/%3E%3C/svg%3E") 12 12, grab;
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath fill='%23010B18' stroke='%23FFFFFF' stroke-width='1.8' stroke-linejoin='round' d='M4 3L19 11.5L12 13.5L9.5 20.5L4 3Z'/%3E%3C/svg%3E") 4 3, grab;
 }
 
 .zfb-port-map.leaflet-dragging,
 .zfb-port-map.leaflet-dragging .leaflet-grab {
-	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23010B18' stroke='%23FFFFFF' stroke-width='1.5' d='M12 2L15 6H13V11H18V9L22 12L18 15V13H13V18H15L12 22L9 18H11V13H6V15L2 12L6 9V11H11V6H9L12 2Z'/%3E%3C/svg%3E") 12 12, grabbing;
+	cursor: grabbing;
 }
 
 /* Ocultar atribución por defecto de Leaflet y usar la nota limpia del diseño */
