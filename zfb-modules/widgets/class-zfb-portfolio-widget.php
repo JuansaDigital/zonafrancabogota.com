@@ -111,6 +111,17 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'modal_cta_label',
+			[
+				'label'       => esc_html__( 'Texto del botón dentro del modal', 'zfb-modules' ),
+				'type'        => Controls_Manager::TEXT,
+				'dynamic'     => [ 'active' => true ],
+				'default'     => 'Me interesa este inmueble',
+				'label_block' => true,
+			]
+		);
+
+		$this->add_control(
 			'default_fallback_url',
 			[
 				'label'       => esc_html__( 'Enlace por defecto (si la bodega no tiene interna ni enlace propio)', 'zfb-modules' ),
@@ -423,7 +434,8 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 		$heading_tag     = in_array( (string) ( $settings['heading_tag'] ?? 'h2' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['heading_tag'] : 'h2';
 		$intro           = trim( (string) ( $settings['intro'] ?? '' ) );
 		$cta_label       = trim( (string) ( $settings['cta_label'] ?? 'Consultar este inmueble' ) );
-		$fallback_url    = ! empty( $settings['default_fallback_url']['url'] ) ? trim( (string) $settings['default_fallback_url']['url'] ) : '#';
+		$modal_cta_label = trim( (string) ( $settings['modal_cta_label'] ?? 'Me interesa este inmueble' ) );
+		$fallback_url    = ! empty( $settings['default_fallback_url']['url'] ) ? trim( (string) $settings['default_fallback_url']['url'] ) : '#formulario';
 		$fallback_ext    = ! empty( $settings['default_fallback_url']['is_external'] );
 		$show_map        = 'yes' === ( $settings['show_map'] ?? 'yes' );
 		$map_note        = trim( (string) ( $settings['map_note'] ?? 'Datos cartográficos ilustrativos' ) );
@@ -482,20 +494,35 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 				$coords          = trim( (string) get_post_meta( $pid, 'bodega_coordenadas', true ) );
 				$mostrar_interna = trim( (string) get_post_meta( $pid, 'bodega_mostrar_interna', true ) );
 				$enlace_externo  = trim( (string) get_post_meta( $pid, 'bodega_enlace_externo', true ) );
+				$galeria_raw     = trim( (string) get_post_meta( $pid, 'bodega_galeria', true ) );
 				$terms           = get_the_terms( $pid, 'ubicacion_bodega' );
 				$ubicacion       = ( is_array( $terms ) && ! empty( $terms ) ) ? (string) $terms[0]->name : '';
 				$thumb_url       = (string) get_the_post_thumbnail_url( $pid, 'large' );
 
+				$gallery_urls = [];
+				if ( '' !== $thumb_url ) {
+					$gallery_urls[] = $thumb_url;
+				}
+				if ( '' !== $galeria_raw ) {
+					$gal_ids = array_filter( array_map( 'absint', explode( ',', $galeria_raw ) ) );
+					foreach ( $gal_ids as $gid ) {
+						$gurl = (string) wp_get_attachment_image_url( $gid, 'large' );
+						if ( '' !== $gurl && ! in_array( $gurl, $gallery_urls, true ) ) {
+							$gallery_urls[] = $gurl;
+						}
+					}
+				}
+
 				$use_internal = ( 0 === stripos( $mostrar_interna, 'Sí' ) || 0 === stripos( $mostrar_interna, 'Si' ) );
+				$interest_url = '' !== $enlace_externo ? $enlace_externo : $fallback_url;
+				$interest_ext = ( 0 === strpos( $interest_url, 'http' ) && false === strpos( $interest_url, (string) home_url() ) ) || ( '' === $enlace_externo && $fallback_ext );
+
 				if ( $use_internal ) {
 					$target_url = (string) get_permalink();
 					$is_ext     = false;
-				} elseif ( '' !== $enlace_externo ) {
-					$target_url = $enlace_externo;
-					$is_ext     = ( 0 === strpos( $enlace_externo, 'http' ) && false === strpos( $enlace_externo, (string) home_url() ) );
 				} else {
-					$target_url = $fallback_url;
-					$is_ext     = $fallback_ext || ( 0 === strpos( $fallback_url, 'http' ) && false === strpos( $fallback_url, (string) home_url() ) );
+					$target_url = $interest_url;
+					$is_ext     = $interest_ext;
 				}
 
 				if ( '' !== $ubicacion ) {
@@ -512,17 +539,21 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 				);
 
 				$items[] = [
-					'id'         => $pid,
-					'title'      => get_the_title(),
-					'permalink'  => $target_url,
-					'is_ext'     => $is_ext,
-					'thumb'      => $thumb_url,
-					'estado'     => '' !== $estado ? $estado : 'Disponible',
-					'modalidad'  => $modalidad,
-					'features'   => $features,
-					'area'       => $area,
-					'coords'     => $coords,
-					'ubicacion'  => $ubicacion,
+					'id'           => $pid,
+					'title'        => get_the_title(),
+					'permalink'    => $target_url,
+					'is_ext'       => $is_ext,
+					'use_internal' => $use_internal,
+					'interest_url' => $interest_url,
+					'interest_ext' => $interest_ext,
+					'gallery'      => $gallery_urls,
+					'thumb'        => $thumb_url,
+					'estado'       => '' !== $estado ? $estado : 'Disponible',
+					'modalidad'    => $modalidad,
+					'features'     => $features,
+					'area'         => $area,
+					'coords'       => $coords,
+					'ubicacion'    => $ubicacion,
 				];
 			}
 			wp_reset_postdata();
@@ -620,6 +651,22 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 							$status_slug = sanitize_title( $item['estado'] );
 							$card_dom_id = $uid . '-card-' . $item['id'];
 							$link_attr   = ! empty( $item['is_ext'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+							$trigger_cls = empty( $item['use_internal'] ) ? ' zfb-port-modal-trigger' : '';
+							$modal_data  = wp_json_encode(
+								[
+									'title'        => $item['title'],
+									'estado'       => $item['estado'],
+									'statusSlug'   => $status_slug,
+									'modalidad'    => $item['modalidad'],
+									'features'     => $item['features'],
+									'area'         => $item['area'],
+									'ubicacion'    => $item['ubicacion'],
+									'gallery'      => $item['gallery'],
+									'interestUrl'  => $item['interest_url'],
+									'interestExt'  => ! empty( $item['interest_ext'] ),
+								],
+								JSON_UNESCAPED_UNICODE
+							);
 							?>
 							<article
 								id="<?php echo esc_attr( $card_dom_id ); ?>"
@@ -630,9 +677,10 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 								data-title="<?php echo esc_attr( $item['title'] ); ?>"
 								data-url="<?php echo esc_url( $item['permalink'] ); ?>"
 								data-latlng="<?php echo esc_attr( $item['coords'] ); ?>"
+								data-modal-item="<?php echo esc_attr( $modal_data ?: '{}' ); ?>"
 							>
 								<div class="zfb-port-media">
-									<a href="<?php echo esc_url( $item['permalink'] ); ?>"<?php echo $link_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> aria-label="<?php echo esc_attr( $item['title'] ); ?>">
+									<a class="<?php echo esc_attr( trim( $trigger_cls ) ); ?>" href="<?php echo esc_url( $item['permalink'] ); ?>"<?php echo $link_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> aria-label="<?php echo esc_attr( $item['title'] ); ?>">
 										<?php if ( '' !== $item['thumb'] ) : ?>
 											<img
 												class="zfb-port-img"
@@ -657,7 +705,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 								</div>
 
 								<h3 class="zfb-port-card-title">
-									<a href="<?php echo esc_url( $item['permalink'] ); ?>"<?php echo $link_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $item['title'] ); ?></a>
+									<a class="<?php echo esc_attr( trim( $trigger_cls ) ); ?>" href="<?php echo esc_url( $item['permalink'] ); ?>"<?php echo $link_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $item['title'] ); ?></a>
 								</h3>
 
 								<?php if ( ! empty( $item['features'] ) ) : ?>
@@ -684,7 +732,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 									<?php endif; ?>
 								</div>
 
-								<a class="zfb-port-cta" href="<?php echo esc_url( $item['permalink'] ); ?>"<?php echo $link_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+								<a class="zfb-port-cta<?php echo esc_attr( $trigger_cls ); ?>" href="<?php echo esc_url( $item['permalink'] ); ?>"<?php echo $link_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 									<span class="zfb-port-cta-circle" aria-hidden="true"><?php echo $arrow_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 									<span class="zfb-port-cta-roll" data-text="<?php echo esc_attr( $cta_label ); ?>">
 										<span class="zfb-port-cta-roll-inner"><?php echo esc_html( $cta_label ); ?></span>
@@ -698,6 +746,74 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 				<?php else : ?>
 					<p class="zfb-port-empty is-visible"><?php esc_html_e( 'Aún no hay bodegas publicadas en el portafolio.', 'zfb-modules' ); ?></p>
 				<?php endif; ?>
+			</div>
+
+			<div class="zfb-port-modal" aria-hidden="true" role="dialog" aria-modal="true">
+				<div class="zfb-port-modal-backdrop" data-modal-close></div>
+				<div class="zfb-port-modal-panel">
+					<div class="zfb-port-modal-top">
+						<span class="zfb-port-status" data-m-status>
+							<span class="zfb-port-status-dot" aria-hidden="true"></span>
+							<span data-m-status-text>Disponible</span>
+						</span>
+						<button type="button" class="zfb-port-modal-close" data-modal-close aria-label="<?php esc_attr_e( 'Cerrar', 'zfb-modules' ); ?>">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+						</button>
+					</div>
+
+					<div class="zfb-port-modal-head">
+						<div class="zfb-port-modal-head-info">
+							<h3 class="zfb-port-modal-title" data-m-title></h3>
+							<ul class="zfb-port-features zfb-port-modal-features" data-m-features></ul>
+						</div>
+						<div class="zfb-port-modal-nav" data-m-nav>
+							<button type="button" class="zfb-port-modal-arrow" data-m-prev aria-label="<?php esc_attr_e( 'Foto anterior', 'zfb-modules' ); ?>">
+								<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3"/><path d="M7 4L3 8l4 4"/></svg>
+							</button>
+							<button type="button" class="zfb-port-modal-arrow" data-m-next aria-label="<?php esc_attr_e( 'Siguiente foto', 'zfb-modules' ); ?>">
+								<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10"/><path d="M9 4l4 4-4 4"/></svg>
+							</button>
+						</div>
+					</div>
+
+					<div class="zfb-port-modal-gallery">
+						<div class="zfb-port-modal-media">
+							<img class="zfb-port-modal-img" data-m-img src="" alt="" />
+						</div>
+						<div class="zfb-port-modal-progress" data-m-progress>
+							<span class="zfb-port-modal-counter" data-m-counter>01 / 01</span>
+							<div class="zfb-port-modal-segs" data-m-segs></div>
+						</div>
+					</div>
+
+					<div class="zfb-port-modal-specs">
+						<div class="zfb-port-spec">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg>
+							<span><?php esc_html_e( 'Bodega', 'zfb-modules' ); ?></span>
+						</div>
+						<div class="zfb-port-spec" data-m-mod-wrap>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+							<span data-m-modality></span>
+						</div>
+						<div class="zfb-port-spec" data-m-area-wrap>
+							<?php echo $area_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<span data-m-area></span>
+						</div>
+						<div class="zfb-port-spec" data-m-city-wrap>
+							<?php echo $pin_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<span data-m-city></span>
+						</div>
+					</div>
+
+					<div class="zfb-port-modal-actions">
+						<a class="zfb-port-modal-btn" data-m-btn href="#">
+							<span class="zfb-port-modal-btn-roll" data-text="<?php echo esc_attr( $modal_cta_label ); ?>">
+								<span class="zfb-port-modal-btn-roll-inner"><?php echo esc_html( $modal_cta_label ); ?></span>
+							</span>
+							<span class="zfb-port-modal-btn-icon" aria-hidden="true"><?php echo $arrow_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+						</a>
+					</div>
+				</div>
 			</div>
 		</section>
 		<?php

@@ -325,6 +325,175 @@
 				});
 			}
 		}
+
+		/* =====================================================================
+		   MODAL / DRAWER DE DETALLE DE BODEGA CON GALERÍA
+		   ===================================================================== */
+		var modal = root.querySelector('.zfb-port-modal');
+		if (modal) {
+			var mStatus = modal.querySelector('[data-m-status]');
+			var mStatusText = modal.querySelector('[data-m-status-text]');
+			var mTitle = modal.querySelector('[data-m-title]');
+			var mFeatures = modal.querySelector('[data-m-features]');
+			var mNav = modal.querySelector('[data-m-nav]');
+			var mPrev = modal.querySelector('[data-m-prev]');
+			var mNext = modal.querySelector('[data-m-next]');
+			var mImg = modal.querySelector('[data-m-img]');
+			var mProgress = modal.querySelector('[data-m-progress]');
+			var mCounter = modal.querySelector('[data-m-counter]');
+			var mSegs = modal.querySelector('[data-m-segs]');
+			var mModWrap = modal.querySelector('[data-m-mod-wrap]');
+			var mMod = modal.querySelector('[data-m-modality]');
+			var mAreaWrap = modal.querySelector('[data-m-area-wrap]');
+			var mArea = modal.querySelector('[data-m-area]');
+			var mCityWrap = modal.querySelector('[data-m-city-wrap]');
+			var mCity = modal.querySelector('[data-m-city]');
+			var mBtn = modal.querySelector('[data-m-btn]');
+
+			var curGallery = [];
+			var curSlide = 0;
+
+			function pad2(n) {
+				return n < 10 ? '0' + n : String(n);
+			}
+
+			function renderModalSlide() {
+				if (!curGallery.length) {
+					if (mImg) mImg.src = '';
+					if (mNav) mNav.classList.add('is-hidden');
+					if (mProgress) mProgress.classList.add('is-hidden');
+					return;
+				}
+				if (mImg) {
+					mImg.src = curGallery[curSlide];
+				}
+				var multi = curGallery.length > 1;
+				if (mNav) mNav.classList.toggle('is-hidden', !multi);
+				if (mProgress) mProgress.classList.toggle('is-hidden', !multi);
+				if (mCounter) {
+					mCounter.textContent = pad2(curSlide + 1) + ' / ' + pad2(curGallery.length);
+				}
+				if (mSegs) {
+					Array.prototype.slice.call(mSegs.children).forEach(function (seg, i) {
+						seg.classList.toggle('is-active', i === curSlide);
+					});
+				}
+			}
+
+			function openModal(data) {
+				if (mStatus) {
+					mStatus.className = 'zfb-port-status zfb-port-status--' + (data.statusSlug || 'disponible');
+				}
+				if (mStatusText) mStatusText.textContent = data.estado || 'Disponible';
+				if (mTitle) mTitle.textContent = data.title || '';
+
+				if (mFeatures) {
+					mFeatures.innerHTML = '';
+					(data.features || []).forEach(function (f) {
+						var li = document.createElement('li');
+						li.textContent = f;
+						mFeatures.appendChild(li);
+					});
+				}
+
+				curGallery = Array.isArray(data.gallery) ? data.gallery : [];
+				curSlide = 0;
+				if (mImg) mImg.alt = data.title || '';
+				if (mSegs) {
+					mSegs.innerHTML = '';
+					curGallery.forEach(function (_, i) {
+						var seg = document.createElement('span');
+						seg.className = 'zfb-port-modal-seg' + (i === 0 ? ' is-active' : '');
+						seg.addEventListener('click', function () {
+							curSlide = i;
+							renderModalSlide();
+						});
+						mSegs.appendChild(seg);
+					});
+				}
+				renderModalSlide();
+
+				if (mModWrap && mMod) {
+					mMod.textContent = data.modalidad || '';
+					mModWrap.style.display = data.modalidad ? '' : 'none';
+				}
+				if (mAreaWrap && mArea) {
+					mArea.textContent = data.area || '';
+					mAreaWrap.style.display = data.area ? '' : 'none';
+				}
+				if (mCityWrap && mCity) {
+					mCity.textContent = data.ubicacion || '';
+					mCityWrap.style.display = data.ubicacion ? '' : 'none';
+				}
+				if (mBtn) {
+					mBtn.href = data.interestUrl || '#formulario';
+					if (data.interestExt) {
+						mBtn.setAttribute('target', '_blank');
+						mBtn.setAttribute('rel', 'noopener noreferrer');
+					} else {
+						mBtn.removeAttribute('target');
+						mBtn.removeAttribute('rel');
+					}
+				}
+
+				modal.classList.add('is-open');
+				modal.setAttribute('aria-hidden', 'false');
+				document.body.style.overflow = 'hidden';
+			}
+
+			function closeModal() {
+				modal.classList.remove('is-open');
+				modal.setAttribute('aria-hidden', 'true');
+				document.body.style.overflow = '';
+			}
+
+			if (mPrev) {
+				mPrev.addEventListener('click', function () {
+					if (curGallery.length < 2) return;
+					curSlide = (curSlide - 1 + curGallery.length) % curGallery.length;
+					renderModalSlide();
+				});
+			}
+
+			if (mNext) {
+				mNext.addEventListener('click', function () {
+					if (curGallery.length < 2) return;
+					curSlide = (curSlide + 1) % curGallery.length;
+					renderModalSlide();
+				});
+			}
+
+			modal.querySelectorAll('[data-modal-close]').forEach(function (el) {
+				el.addEventListener('click', closeModal);
+			});
+
+			if (mBtn) {
+				mBtn.addEventListener('click', function () {
+					var href = mBtn.getAttribute('href') || '';
+					if (href.charAt(0) === '#') {
+						closeModal();
+					}
+				});
+			}
+
+			document.addEventListener('keydown', function (e) {
+				if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+					closeModal();
+				}
+			});
+
+			root.querySelectorAll('.zfb-port-modal-trigger').forEach(function (trigger) {
+				trigger.addEventListener('click', function (e) {
+					e.preventDefault();
+					var card = trigger.closest('.zfb-port-card');
+					if (!card) return;
+					try {
+						var data = JSON.parse(card.getAttribute('data-modal-item') || '{}');
+						openModal(data);
+					} catch (err) {}
+				});
+			});
+		}
 	}
 
 	function initAll(scope) {
