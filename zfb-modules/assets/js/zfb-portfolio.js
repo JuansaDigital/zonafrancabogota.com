@@ -5,7 +5,12 @@
 (function () {
 	'use strict';
 
-	var PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+	var PIN_SVG =
+		'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+		'<path d="M12 17.5C12 17.5 17 13.1 17 9.25C17 6.35 14.76 4 12 4C9.24 4 7 6.35 7 9.25C7 13.1 12 17.5 12 17.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+		'<circle cx="12" cy="9.25" r="1.9" fill="currentColor"/>' +
+		'<line x1="7.5" y1="20.25" x2="16.5" y2="20.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+		'</svg>';
 
 	function parseLatLng(str) {
 		if (!str) return null;
