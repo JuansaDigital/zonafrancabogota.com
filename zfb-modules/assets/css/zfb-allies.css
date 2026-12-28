@@ -207,6 +207,8 @@
 
 .zfb-allies-desc {
 	margin: 0;
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--zfb-gray-200);
 	font-family: var(--zfb-font-family);
 	font-size: 0.875rem;
 	font-weight: 400;
