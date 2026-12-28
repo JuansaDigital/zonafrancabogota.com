@@ -436,15 +436,20 @@
 					}
 				}
 
+				var sbWidth = window.innerWidth - document.documentElement.clientWidth;
 				modal.classList.add('is-open');
 				modal.setAttribute('aria-hidden', 'false');
 				document.body.style.overflow = 'hidden';
+				if (sbWidth > 0) {
+					document.body.style.paddingRight = sbWidth + 'px';
+				}
 			}
 
 			function closeModal() {
 				modal.classList.remove('is-open');
 				modal.setAttribute('aria-hidden', 'true');
 				document.body.style.overflow = '';
+				document.body.style.paddingRight = '';
 			}
 
 			if (mPrev) {
