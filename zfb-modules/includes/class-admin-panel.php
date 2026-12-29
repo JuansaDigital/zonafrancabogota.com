@@ -181,6 +181,12 @@ final class Admin_Panel {
 				'description' => __( 'Encabezado con botón CTA verde y grilla 3×3 de 9 tarjetas fotográficas con frosted glass para beneficios y servicios de oficinas.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'products' => [
+				'title'       => __( 'ZFB Productos', 'zfb-modules' ),
+				'category'    => __( 'Inmobiliario', 'zfb-modules' ),
+				'description' => __( 'Tarjeta blanca interactiva de Productos destacados con fotografía a la izquierda, acordeón sincronizado a la derecha (700ms), flechas y barra segmentada 01/03.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 

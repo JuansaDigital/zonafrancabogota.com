@@ -1,0 +1,434 @@
+/**
+ * ZFB Productos — Tarjeta blanca con fotografía a la izquierda y acordeón interactivo de productos a la derecha (700ms).
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ */
+
+.zfb-prod {
+	--zfb-prod-accent: var(--e-global-color-primary, var(--zfb-green-500));
+	--zfb-prod-duration: 700ms;
+	width: 100%;
+	padding-block: 2.5rem 3.5rem;
+}
+
+.zfb-prod-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+/* =============================================================================
+   1. ENCABEZADO + FLECHAS
+   ============================================================================= */
+.zfb-prod-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.zfb-prod-heading {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-headline-l);
+	font-weight: 400;
+	line-height: 1.18;
+	letter-spacing: -0.02em;
+	color: var(--zfb-prod-accent);
+}
+
+.zfb-prod-heading strong,
+.zfb-prod-heading b {
+	font-weight: 700;
+}
+
+.zfb-prod-nav-desktop {
+	display: none;
+	align-items: center;
+	gap: 0.625rem;
+	flex-shrink: 0;
+}
+
+.zfb-prod button.zfb-prod-arrow {
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0 !important;
+	margin: 0 !important;
+	border-radius: 50% !important;
+	border: 1px solid var(--zfb-prod-accent) !important;
+	background-color: transparent !important;
+	color: var(--zfb-prod-accent) !important;
+	box-shadow: none !important;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background-color 300ms ease, color 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.zfb-prod button.zfb-prod-arrow:hover {
+		background-color: var(--zfb-prod-accent) !important;
+		color: var(--zfb-white) !important;
+	}
+}
+
+.zfb-prod button.zfb-prod-arrow:focus-visible {
+	background-color: transparent !important;
+	color: var(--zfb-prod-accent) !important;
+	outline: none !important;
+}
+
+.zfb-prod button.zfb-prod-arrow svg {
+	width: 1.05rem;
+	height: 1.05rem;
+	display: block;
+}
+
+/* =============================================================================
+   2. TARJETA BLANCA PRINCIPAL (FOTO + ACORDEÓN)
+   ============================================================================= */
+.zfb-prod-card {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+	background-color: var(--zfb-white);
+	border-radius: var(--zfb-radius-l);
+	padding: 1.25rem;
+	box-shadow: 0 10px 32px rgba(1, 11, 24, 0.05);
+}
+
+.zfb-prod-media {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	border-radius: var(--zfb-radius-m);
+	overflow: hidden;
+	background-color: var(--zfb-gray-100);
+}
+
+.zfb-prod .zfb-prod-media img.zfb-prod-img {
+	position: absolute;
+	inset: 0;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none;
+	display: block;
+	object-fit: cover !important;
+	object-position: center;
+	opacity: 0;
+	transition: opacity var(--zfb-prod-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	pointer-events: none;
+}
+
+.zfb-prod .zfb-prod-media img.zfb-prod-img.is-active {
+	opacity: 1;
+}
+
+/* Acordeón de productos */
+.zfb-prod-list {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.zfb-prod-item {
+	border-bottom: 1px solid var(--zfb-gray-200);
+}
+
+.zfb-prod-item:last-child {
+	border-bottom: 0;
+}
+
+/* Vista colapsada (inactivo) */
+.zfb-prod button.zfb-prod-row {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.125rem 0 !important;
+	margin: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	text-align: left;
+	cursor: pointer;
+	white-space: normal !important;
+}
+
+.zfb-prod button.zfb-prod-row:hover,
+.zfb-prod button.zfb-prod-row:focus-visible {
+	background: transparent !important;
+	outline: none !important;
+}
+
+.zfb-prod-item.is-active button.zfb-prod-row {
+	display: none;
+}
+
+.zfb-prod-row-text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+}
+
+.zfb-prod-row-title {
+	font-family: var(--zfb-font-family);
+	font-size: 1.125rem;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--zfb-prod-accent);
+}
+
+.zfb-prod-row-sub {
+	font-family: var(--zfb-font-family);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1.4;
+	color: var(--zfb-gray-500);
+}
+
+.zfb-prod-row-icon {
+	flex: 0 0 auto;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 50%;
+	border: 1px solid var(--zfb-prod-accent);
+	color: var(--zfb-prod-accent);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color 300ms ease, color 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.zfb-prod button.zfb-prod-row:hover .zfb-prod-row-icon {
+		background-color: var(--zfb-prod-accent);
+		color: var(--zfb-white);
+	}
+}
+
+.zfb-prod-row-icon svg {
+	width: 1rem;
+	height: 1rem;
+	display: block;
+}
+
+/* Vista expandida (activo) con transición suave 700ms */
+.zfb-prod-expanded-wrap {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition:
+		grid-template-rows var(--zfb-prod-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+		opacity var(--zfb-prod-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-prod-item.is-active .zfb-prod-expanded-wrap {
+	grid-template-rows: 1fr;
+	opacity: 1;
+}
+
+.zfb-prod-expanded-inner {
+	overflow: hidden;
+}
+
+.zfb-prod-expanded {
+	padding: 0.5rem 0 1.25rem;
+}
+
+.zfb-prod-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.35rem 0.875rem;
+	border-radius: 9999px;
+	background-color: var(--zfb-gray-100);
+	font-family: var(--zfb-font-family);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--zfb-gray-700);
+	margin-bottom: 0.875rem;
+}
+
+.zfb-prod-pill-dot {
+	width: 0.45rem;
+	height: 0.45rem;
+	border-radius: 50%;
+	background-color: var(--zfb-prod-accent);
+	flex-shrink: 0;
+}
+
+.zfb-prod-title {
+	margin: 0 0 0.75rem;
+	font-family: var(--zfb-font-family);
+	font-size: 1.5rem;
+	font-weight: 400;
+	line-height: 1.22;
+	letter-spacing: -0.02em;
+	color: var(--zfb-prod-accent);
+}
+
+.zfb-prod-desc {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-s);
+	font-weight: 400;
+	line-height: 1.55;
+	color: var(--zfb-gray-600);
+	max-width: 48ch;
+}
+
+/* =============================================================================
+   3. PIE DE PROGRESO (BARRA SEGMENTADA + 01 / 03 + FLECHAS MÓVIL)
+   ============================================================================= */
+.zfb-prod-footer {
+	margin-top: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.zfb-prod-segs {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	gap: 0.625rem;
+}
+
+.zfb-prod-seg {
+	height: 3px;
+	border-radius: 9999px;
+	background-color: var(--zfb-gray-200);
+	cursor: pointer;
+	transition: background-color 300ms ease;
+}
+
+.zfb-prod-seg.is-active {
+	background-color: var(--zfb-prod-accent);
+}
+
+.zfb-prod-mobile-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.zfb-prod-counter {
+	font-family: var(--zfb-font-family);
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--zfb-gray-600);
+	font-variant-numeric: tabular-nums;
+	flex-shrink: 0;
+}
+
+.zfb-prod-nav-mobile {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+}
+
+/* =============================================================================
+   4. TABLET (768px - 1024px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	.zfb-prod {
+		padding-block: 3rem 4rem;
+	}
+
+	.zfb-prod-card {
+		padding: 1.75rem;
+		gap: 2rem;
+	}
+}
+
+/* =============================================================================
+   5. DESKTOP (1025px - 1919px) — 2 COLUMNAS (FOTO IZQUIERDA + ACORDEÓN DERECHA)
+   ============================================================================= */
+@media (min-width: 1025px) {
+	.zfb-prod {
+		padding-block: 3.5rem 4.5rem;
+	}
+
+	.zfb-prod-header {
+		margin-bottom: 2rem;
+	}
+
+	.zfb-prod-nav-desktop {
+		display: flex;
+	}
+
+	.zfb-prod-card {
+		grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+		gap: 2.75rem;
+		padding: 2rem;
+		align-items: stretch;
+	}
+
+	.zfb-prod-media {
+		aspect-ratio: auto;
+		min-height: 28rem;
+		height: 100%;
+	}
+
+	.zfb-prod-title {
+		font-size: 1.75rem;
+	}
+
+	.zfb-prod-footer {
+		flex-direction: row-reverse;
+		align-items: center;
+		gap: 1.5rem;
+		margin-top: 1.75rem;
+	}
+
+	.zfb-prod-segs {
+		flex: 1 1 auto;
+	}
+
+	.zfb-prod-nav-mobile {
+		display: none;
+	}
+}
+
+/* =============================================================================
+   6. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-prod {
+		padding-block: clamp(4rem, 4.2vw, 6.5rem) clamp(5rem, 5vw, 7.5rem);
+	}
+
+	.zfb-prod-card {
+		gap: clamp(3rem, 3.2vw, 5rem);
+		padding: clamp(2.25rem, 2.4vw, 3.5rem);
+	}
+
+	.zfb-prod-media {
+		min-height: clamp(32rem, 32vw, 46rem);
+	}
+
+	.zfb-prod-title {
+		font-size: clamp(1.875rem, 1.8vw, 2.75rem);
+	}
+
+	.zfb-prod-desc,
+	.zfb-prod-row-sub {
+		font-size: clamp(1rem, 0.94vw, 1.4rem);
+	}
+
+	.zfb-prod-row-title {
+		font-size: clamp(1.25rem, 1.15vw, 1.75rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-prod .zfb-prod-media img.zfb-prod-img,
+	.zfb-prod-expanded-wrap,
+	.zfb-prod button.zfb-prod-arrow,
+	.zfb-prod-row-icon {
+		transition: none;
+	}
+}

@@ -399,6 +399,16 @@ final class Plugin
 			['zfb-tokens'],
 			$oo_css_ver
 		);
+
+		$prod_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-products.css';
+		$prod_css_ver  = file_exists($prod_css_path) ? (string) filemtime($prod_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-products',
+			ZFB_MODULES_URL . 'assets/css/zfb-products.css',
+			['zfb-tokens'],
+			$prod_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -575,6 +585,17 @@ final class Plugin
 			$allies_js_ver,
 			true
 		);
+
+		$prod_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-products.js';
+		$prod_js_ver  = file_exists($prod_js_path) ? (string) filemtime($prod_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-products',
+			ZFB_MODULES_URL . 'assets/js/zfb-products.js',
+			[],
+			$prod_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -702,6 +723,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('office_offer')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-office-offer-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Office_Offer_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('products')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-products-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Products_Widget());
 		}
 	}
 
