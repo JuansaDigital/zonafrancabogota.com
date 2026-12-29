@@ -316,12 +316,12 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO: LAYOUT, MAPA Y TARJETAS
+		   ESTILO 1: CONTENEDOR Y SECCIÓN
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_section',
 			[
-				'label' => esc_html__( 'Estilos, mapa y tarjetas', 'zfb-modules' ),
+				'label' => esc_html__( 'Contenedor y sección', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -353,6 +353,23 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 				],
 				'selectors'            => [
 					'{{WRAPPER}} .zfb-port-wrap' => 'padding-inline: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'container_max_width',
+			[
+				'label'      => esc_html__( 'Ancho máximo del contenedor', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem', '%' ],
+				'range'      => [
+					'px'  => [ 'min' => 600, 'max' => 2400, 'step' => 20 ],
+					'rem' => [ 'min' => 40, 'max' => 150, 'step' => 1 ],
+					'%'   => [ 'min' => 50, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-port-wrap' => 'max-width: {{SIZE}}{{UNIT}}; margin-inline: auto;',
 				],
 			]
 		);
@@ -392,14 +409,133 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'card_bg',
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 2: TEXTOS Y TIPOGRAFÍA
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_typography_section',
 			[
-				'label'     => esc_html__( 'Fondo de tarjetas', 'zfb-modules' ),
+				'label' => esc_html__( 'Textos y tipografía', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'heading_color',
+			[
+				'label'     => esc_html__( 'Color del título', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .zfb-port' => '--zfb-port-card-bg: {{VALUE}};',
+					'{{WRAPPER}} .zfb-port-heading' => 'color: {{VALUE}};',
 				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'heading_typography',
+				'label'    => esc_html__( 'Tipografía del título', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-port-heading',
+			]
+		);
+
+		$this->add_control(
+			'intro_color',
+			[
+				'label'     => esc_html__( 'Color de la introducción', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-port-intro' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'intro_typography',
+				'label'    => esc_html__( 'Tipografía de la introducción', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-port-intro',
+			]
+		);
+
+		$this->add_control(
+			'card_title_color',
+			[
+				'label'     => esc_html__( 'Color título de tarjeta', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-port-card-title' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'card_title_typography',
+				'label'    => esc_html__( 'Tipografía título de tarjeta', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-port-card-title',
+			]
+		);
+
+		$this->add_control(
+			'card_list_color',
+			[
+				'label'     => esc_html__( 'Color lista de características', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-port-card-list li' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'card_list_typography',
+				'label'    => esc_html__( 'Tipografía lista de características', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-port-card-list li',
+			]
+		);
+
+		$this->add_control(
+			'card_cta_color',
+			[
+				'label'     => esc_html__( 'Color botón / CTA de tarjeta', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-port-cta' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'card_cta_typography',
+				'label'    => esc_html__( 'Tipografía botón / CTA de tarjeta', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-port-cta',
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 3: MAPA Y TARJETAS
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_map_cards_section',
+			[
+				'label' => esc_html__( 'Mapa y tarjetas', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
@@ -419,22 +555,63 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 			]
 		);
 
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
+		$this->add_responsive_control(
+			'map_radius',
 			[
-				'name'      => 'heading_typography',
-				'label'     => esc_html__( 'Tipografía del título', 'zfb-modules' ),
-				'selector'  => '{{WRAPPER}} .zfb-port-heading',
-				'separator' => 'before',
+				'label'      => esc_html__( 'Radio de esquinas del mapa', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 0, 'max' => 3, 'step' => 0.125 ],
+					'px'  => [ 'min' => 0, 'max' => 48 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-port-map-box' => 'border-radius: {{SIZE}}{{UNIT}};',
+				],
 			]
 		);
 
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
+		$this->add_control(
+			'card_bg',
 			[
-				'name'     => 'card_title_typography',
-				'label'    => esc_html__( 'Tipografía título de tarjeta', 'zfb-modules' ),
-				'selector' => '{{WRAPPER}} .zfb-port-card-title',
+				'label'     => esc_html__( 'Fondo de tarjetas', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-port' => '--zfb-port-card-bg: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'card_radius',
+			[
+				'label'      => esc_html__( 'Radio de esquinas de tarjetas', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 0, 'max' => 3, 'step' => 0.125 ],
+					'px'  => [ 'min' => 0, 'max' => 48 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-port-card' => 'border-radius: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'grid_gap',
+			[
+				'label'      => esc_html__( 'Espacio entre tarjetas', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 0.5, 'max' => 4, 'step' => 0.125 ],
+					'px'  => [ 'min' => 8, 'max' => 64 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-port-grid' => 'gap: {{SIZE}}{{UNIT}};',
+				],
 			]
 		);
 

@@ -115,12 +115,12 @@ class ZFB_Allies_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO: LAYOUT, COLORES Y TIPOGRAFÍA
+		   ESTILO 1: CONTENEDOR Y SECCIÓN
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_section',
 			[
-				'label' => esc_html__( 'Estilos, colores y tarjetas', 'zfb-modules' ),
+				'label' => esc_html__( 'Contenedor y sección', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -183,7 +183,7 @@ class ZFB_Allies_Widget extends Widget_Base {
 		$this->add_control(
 			'accent_color',
 			[
-				'label'     => esc_html__( 'Color principal (Títulos, nombres y flechas)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color principal (acento global)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-allies' => '--zfb-allies-accent: {{VALUE}};',
@@ -191,13 +191,69 @@ class ZFB_Allies_Widget extends Widget_Base {
 			]
 		);
 
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 2: TEXTOS Y TIPOGRAFÍA
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_typography_section',
+			[
+				'label' => esc_html__( 'Textos y tipografía', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'heading_color',
+			[
+				'label'     => esc_html__( 'Color del título', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-allies-heading' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
-				'name'      => 'heading_typography',
-				'label'     => esc_html__( 'Tipografía del título', 'zfb-modules' ),
-				'selector'  => '{{WRAPPER}} .zfb-allies-heading',
+				'name'     => 'heading_typography',
+				'label'    => esc_html__( 'Tipografía del título', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-allies-heading',
+			]
+		);
+
+		$this->add_control(
+			'intro_color',
+			[
+				'label'     => esc_html__( 'Color de la introducción', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-allies-intro' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'intro_typography',
+				'label'    => esc_html__( 'Tipografía de la introducción', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-allies-intro',
+			]
+		);
+
+		$this->add_control(
+			'name_color',
+			[
+				'label'     => esc_html__( 'Color nombre de aliado', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-allies-name' => 'color: {{VALUE}};',
+				],
 			]
 		);
 
@@ -207,6 +263,95 @@ class ZFB_Allies_Widget extends Widget_Base {
 				'name'     => 'name_typography',
 				'label'    => esc_html__( 'Tipografía nombre de aliado', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-allies-name',
+			]
+		);
+
+		$this->add_control(
+			'desc_color',
+			[
+				'label'     => esc_html__( 'Color descripción de aliado', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-allies-desc' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'desc_typography',
+				'label'    => esc_html__( 'Tipografía descripción de aliado', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-allies-desc',
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 3: TARJETAS Y FLECHAS
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_cards_nav_section',
+			[
+				'label' => esc_html__( 'Tarjetas y flechas', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_responsive_control(
+			'card_radius',
+			[
+				'label'      => esc_html__( 'Radio de esquinas de tarjetas', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 0, 'max' => 3, 'step' => 0.125 ],
+					'px'  => [ 'min' => 0, 'max' => 48 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-allies-card' => 'border-radius: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'box_bg',
+			[
+				'label'     => esc_html__( 'Fondo de la caja blanca del nombre', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-allies-box' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'arrow_size',
+			[
+				'label'      => esc_html__( 'Tamaño de botones flecha', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem' ],
+				'range'      => [
+					'px'  => [ 'min' => 32, 'max' => 72 ],
+					'rem' => [ 'min' => 2, 'max' => 4.5, 'step' => 0.125 ],
+				],
+				'separator'  => 'before',
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-allies button.zfb-allies-arrow' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'arrow_color',
+			[
+				'label'     => esc_html__( 'Color de flechas y borde', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-allies button.zfb-allies-arrow' => 'color: {{VALUE}} !important; border-color: {{VALUE}} !important;',
+				],
 			]
 		);
 

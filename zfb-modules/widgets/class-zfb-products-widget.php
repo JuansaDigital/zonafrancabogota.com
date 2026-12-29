@@ -223,12 +223,12 @@ class ZFB_Products_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO: LAYOUT, COLORES Y TIPOGRAFÍA
+		   ESTILO 1: CONTENEDOR Y SECCIÓN
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_section',
 			[
-				'label' => esc_html__( 'Estilos, colores y medidas', 'zfb-modules' ),
+				'label' => esc_html__( 'Contenedor y sección', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -265,6 +265,23 @@ class ZFB_Products_Widget extends Widget_Base {
 		);
 
 		$this->add_responsive_control(
+			'container_max_width',
+			[
+				'label'      => esc_html__( 'Ancho máximo del contenedor', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem', '%' ],
+				'range'      => [
+					'px'  => [ 'min' => 600, 'max' => 2400, 'step' => 20 ],
+					'rem' => [ 'min' => 40, 'max' => 150, 'step' => 1 ],
+					'%'   => [ 'min' => 50, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-prod-wrap' => 'max-width: {{SIZE}}{{UNIT}}; margin-inline: auto;',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
 			'section_padding',
 			[
 				'label'              => esc_html__( 'Espaciado exterior (arriba / abajo)', 'zfb-modules' ),
@@ -291,7 +308,7 @@ class ZFB_Products_Widget extends Widget_Base {
 		$this->add_control(
 			'accent_color',
 			[
-				'label'     => esc_html__( 'Color principal (Títulos, flechas y barra)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color principal (acento global)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-prod' => '--zfb-prod-accent: {{VALUE}};',
@@ -299,13 +316,80 @@ class ZFB_Products_Widget extends Widget_Base {
 			]
 		);
 
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 2: TEXTOS Y TIPOGRAFÍA
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_typography_section',
+			[
+				'label' => esc_html__( 'Textos y tipografía', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'heading_color',
+			[
+				'label'     => esc_html__( 'Color del título principal', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod-heading' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
-				'name'      => 'heading_typography',
-				'label'     => esc_html__( 'Tipografía del título', 'zfb-modules' ),
-				'selector'  => '{{WRAPPER}} .zfb-prod-heading',
+				'name'     => 'heading_typography',
+				'label'    => esc_html__( 'Tipografía del título principal', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-prod-heading',
+			]
+		);
+
+		$this->add_control(
+			'pill_bg',
+			[
+				'label'     => esc_html__( 'Fondo de la píldora (badge)', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod-pill' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'pill_color',
+			[
+				'label'     => esc_html__( 'Color de texto de la píldora', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod-pill' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'pill_typography',
+				'label'    => esc_html__( 'Tipografía de la píldora', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-prod-pill',
+			]
+		);
+
+		$this->add_control(
+			'item_title_color',
+			[
+				'label'     => esc_html__( 'Color título del producto (expandido)', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod-title' => 'color: {{VALUE}};',
+				],
 			]
 		);
 
@@ -315,6 +399,247 @@ class ZFB_Products_Widget extends Widget_Base {
 				'name'     => 'item_title_typography',
 				'label'    => esc_html__( 'Tipografía título de producto', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-prod-title',
+			]
+		);
+
+		$this->add_control(
+			'item_desc_color',
+			[
+				'label'     => esc_html__( 'Color de la descripción', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod-desc' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'item_desc_typography',
+				'label'    => esc_html__( 'Tipografía de la descripción', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-prod-desc',
+			]
+		);
+
+		$this->add_control(
+			'row_title_color',
+			[
+				'label'     => esc_html__( 'Color título colapsado', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod-row-title' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'row_title_typography',
+				'label'    => esc_html__( 'Tipografía título colapsado', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-prod-row-title',
+			]
+		);
+
+		$this->add_control(
+			'row_sub_color',
+			[
+				'label'     => esc_html__( 'Color subtítulo colapsado', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod-row-sub' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'row_sub_typography',
+				'label'    => esc_html__( 'Tipografía subtítulo colapsado', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-prod-row-sub',
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 3: TARJETA E IMAGEN
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_card_section',
+			[
+				'label' => esc_html__( 'Tarjeta e imagen', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'card_bg',
+			[
+				'label'     => esc_html__( 'Fondo de la tarjeta', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod-card' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'card_padding',
+			[
+				'label'      => esc_html__( 'Relleno interno de la tarjeta', 'zfb-modules' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'rem', 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-prod-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'card_radius',
+			[
+				'label'      => esc_html__( 'Radio de esquinas de la tarjeta', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 0, 'max' => 3, 'step' => 0.125 ],
+					'px'  => [ 'min' => 0, 'max' => 48 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-prod-card' => 'border-radius: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'media_min_height',
+			[
+				'label'      => esc_html__( 'Altura mínima de la fotografía', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 14, 'max' => 50, 'step' => 0.5 ],
+					'px'  => [ 'min' => 220, 'max' => 800, 'step' => 10 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-prod-media' => 'min-height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'media_radius',
+			[
+				'label'      => esc_html__( 'Radio de esquinas de la fotografía', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 0, 'max' => 3, 'step' => 0.125 ],
+					'px'  => [ 'min' => 0, 'max' => 48 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-prod-media' => 'border-radius: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'divider_color',
+			[
+				'label'     => esc_html__( 'Color de líneas divisoras', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod-item' => 'border-bottom-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 4: FLECHAS, CONTADOR Y BARRA DE PROGRESO
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_nav_section',
+			[
+				'label' => esc_html__( 'Flechas y barra de progreso', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_responsive_control(
+			'arrow_size',
+			[
+				'label'      => esc_html__( 'Tamaño de botones flecha', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem' ],
+				'range'      => [
+					'px'  => [ 'min' => 32, 'max' => 72 ],
+					'rem' => [ 'min' => 2, 'max' => 4.5, 'step' => 0.125 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-prod button.zfb-prod-arrow' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'arrow_color',
+			[
+				'label'     => esc_html__( 'Color de flechas y borde', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod button.zfb-prod-arrow' => 'color: {{VALUE}} !important; border-color: {{VALUE}} !important;',
+					'{{WRAPPER}} .zfb-prod-row-icon'              => 'color: {{VALUE}}; border-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'counter_color',
+			[
+				'label'     => esc_html__( 'Color del contador (01 / 03)', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod-counter' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'counter_typography',
+				'label'    => esc_html__( 'Tipografía del contador', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-prod-counter',
+			]
+		);
+
+		$this->add_control(
+			'bar_track_color',
+			[
+				'label'     => esc_html__( 'Color de barra inactiva', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod-seg' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'bar_active_color',
+			[
+				'label'     => esc_html__( 'Color de barra activa', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod.has-autoplay .zfb-prod-seg::after' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .zfb-prod:not(.has-autoplay) .zfb-prod-seg.is-active' => 'background-color: {{VALUE}};',
+				],
 			]
 		);
 

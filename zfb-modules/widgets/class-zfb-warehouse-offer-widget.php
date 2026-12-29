@@ -264,12 +264,12 @@ class ZFB_Warehouse_Offer_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO: LAYOUT, COLORES Y TIPOGRAFÍA
+		   ESTILO 1: CONTENEDOR Y SECCIÓN
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_section',
 			[
-				'label' => esc_html__( 'Estilos, colores y medidas', 'zfb-modules' ),
+				'label' => esc_html__( 'Contenedor y sección', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -306,6 +306,23 @@ class ZFB_Warehouse_Offer_Widget extends Widget_Base {
 		);
 
 		$this->add_responsive_control(
+			'container_max_width',
+			[
+				'label'      => esc_html__( 'Ancho máximo del contenedor', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem', '%' ],
+				'range'      => [
+					'px'  => [ 'min' => 600, 'max' => 2400, 'step' => 20 ],
+					'rem' => [ 'min' => 40, 'max' => 150, 'step' => 1 ],
+					'%'   => [ 'min' => 50, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-wo-wrap' => 'max-width: {{SIZE}}{{UNIT}}; margin-inline: auto;',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
 			'section_padding',
 			[
 				'label'              => esc_html__( 'Espaciado exterior (arriba / abajo)', 'zfb-modules' ),
@@ -332,7 +349,7 @@ class ZFB_Warehouse_Offer_Widget extends Widget_Base {
 		$this->add_control(
 			'accent_color',
 			[
-				'label'     => esc_html__( 'Color principal (Títulos, píldoras, puntos y botón)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color principal (acento global)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-wo' => '--zfb-wo-accent: {{VALUE}};',
@@ -351,13 +368,90 @@ class ZFB_Warehouse_Offer_Widget extends Widget_Base {
 			]
 		);
 
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 2: TEXTOS Y TIPOGRAFÍA
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_typography_section',
+			[
+				'label' => esc_html__( 'Textos y tipografía', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'eyebrow_color',
+			[
+				'label'     => esc_html__( 'Color del eyebrow', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-wo-eyebrow' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
-				'name'      => 'heading_typography',
-				'label'     => esc_html__( 'Tipografía del título', 'zfb-modules' ),
-				'selector'  => '{{WRAPPER}} .zfb-wo-heading',
+				'name'     => 'eyebrow_typography',
+				'label'    => esc_html__( 'Tipografía del eyebrow', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-wo-eyebrow',
+			]
+		);
+
+		$this->add_control(
+			'heading_color',
+			[
+				'label'     => esc_html__( 'Color del título principal', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-wo-heading' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'heading_typography',
+				'label'    => esc_html__( 'Tipografía del título', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-wo-heading',
+			]
+		);
+
+		$this->add_control(
+			'desc_color',
+			[
+				'label'     => esc_html__( 'Color de la descripción intro', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-wo-desc' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'desc_typography',
+				'label'    => esc_html__( 'Tipografía de la descripción intro', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-wo-desc',
+			]
+		);
+
+		$this->add_control(
+			'card_title_color',
+			[
+				'label'     => esc_html__( 'Color título de tarjeta', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-wo-card-title' => 'color: {{VALUE}};',
+				],
 			]
 		);
 
@@ -367,6 +461,61 @@ class ZFB_Warehouse_Offer_Widget extends Widget_Base {
 				'name'     => 'card_title_typography',
 				'label'    => esc_html__( 'Tipografía título de tarjeta', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-wo-card-title',
+			]
+		);
+
+		$this->add_control(
+			'card_desc_color',
+			[
+				'label'     => esc_html__( 'Color descripción de tarjeta', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-wo-card-desc' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'card_desc_typography',
+				'label'    => esc_html__( 'Tipografía descripción de tarjeta', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-wo-card-desc',
+			]
+		);
+
+		$this->add_control(
+			'list_color',
+			[
+				'label'     => esc_html__( 'Color de lista de características', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-wo-list li' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'list_typography',
+				'label'    => esc_html__( 'Tipografía lista de características', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-wo-list li',
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 3: TARJETAS, PÍLDORA Y BOTÓN
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_cards_btn_section',
+			[
+				'label' => esc_html__( 'Tarjetas, píldora y botón', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
@@ -383,6 +532,60 @@ class ZFB_Warehouse_Offer_Widget extends Widget_Base {
 				'selectors'  => [
 					'{{WRAPPER}} .zfb-wo-media' => 'border-radius: {{SIZE}}{{UNIT}};',
 				],
+			]
+		);
+
+		$this->add_control(
+			'badge_bg',
+			[
+				'label'     => esc_html__( 'Fondo de la píldora', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-wo-badge' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'badge_color',
+			[
+				'label'     => esc_html__( 'Color de texto de la píldora', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-wo-badge' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'btn_bg',
+			[
+				'label'     => esc_html__( 'Fondo del botón CTA', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-wo-btn' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'btn_color',
+			[
+				'label'     => esc_html__( 'Color de texto del botón CTA', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-wo-btn' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'btn_typography',
+				'label'    => esc_html__( 'Tipografía del botón CTA', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-wo-btn',
 			]
 		);
 

@@ -243,12 +243,12 @@ class ZFB_Office_Offer_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		/* =====================================================================
-		   ESTILO: LAYOUT, COLORES Y TIPOGRAFÍA
+		   ESTILO 1: CONTENEDOR Y SECCIÓN
 		   ===================================================================== */
 		$this->start_controls_section(
 			'style_section',
 			[
-				'label' => esc_html__( 'Estilos, colores y medidas', 'zfb-modules' ),
+				'label' => esc_html__( 'Contenedor y sección', 'zfb-modules' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -285,6 +285,23 @@ class ZFB_Office_Offer_Widget extends Widget_Base {
 		);
 
 		$this->add_responsive_control(
+			'container_max_width',
+			[
+				'label'      => esc_html__( 'Ancho máximo del contenedor', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'rem', '%' ],
+				'range'      => [
+					'px'  => [ 'min' => 600, 'max' => 2400, 'step' => 20 ],
+					'rem' => [ 'min' => 40, 'max' => 150, 'step' => 1 ],
+					'%'   => [ 'min' => 50, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-oo-wrap' => 'max-width: {{SIZE}}{{UNIT}}; margin-inline: auto;',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
 			'section_padding',
 			[
 				'label'              => esc_html__( 'Espaciado exterior (arriba / abajo)', 'zfb-modules' ),
@@ -311,7 +328,7 @@ class ZFB_Office_Offer_Widget extends Widget_Base {
 		$this->add_control(
 			'accent_color',
 			[
-				'label'     => esc_html__( 'Color principal (Título y botón)', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color principal (acento global)', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-oo' => '--zfb-oo-accent: {{VALUE}};',
@@ -319,13 +336,69 @@ class ZFB_Office_Offer_Widget extends Widget_Base {
 			]
 		);
 
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 2: TEXTOS Y TIPOGRAFÍA
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_typography_section',
+			[
+				'label' => esc_html__( 'Textos y tipografía', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'heading_color',
+			[
+				'label'     => esc_html__( 'Color del título', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-oo-heading' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
-				'name'      => 'heading_typography',
-				'label'     => esc_html__( 'Tipografía del título', 'zfb-modules' ),
-				'selector'  => '{{WRAPPER}} .zfb-oo-heading',
+				'name'     => 'heading_typography',
+				'label'    => esc_html__( 'Tipografía del título', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-oo-heading',
+			]
+		);
+
+		$this->add_control(
+			'desc_color',
+			[
+				'label'     => esc_html__( 'Color de la descripción', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-oo-desc' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'desc_typography',
+				'label'    => esc_html__( 'Tipografía de la descripción', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-oo-desc',
+			]
+		);
+
+		$this->add_control(
+			'card_title_color',
+			[
+				'label'     => esc_html__( 'Color título de tarjeta', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-oo-card-title' => 'color: {{VALUE}};',
+				],
 			]
 		);
 
@@ -335,6 +408,35 @@ class ZFB_Office_Offer_Widget extends Widget_Base {
 				'name'     => 'card_title_typography',
 				'label'    => esc_html__( 'Tipografía título de tarjeta', 'zfb-modules' ),
 				'selector' => '{{WRAPPER}} .zfb-oo-card-title',
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* =====================================================================
+		   ESTILO 3: TARJETAS Y BOTÓN CTA
+		   ===================================================================== */
+		$this->start_controls_section(
+			'style_cards_btn_section',
+			[
+				'label' => esc_html__( 'Tarjetas y botón', 'zfb-modules' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_responsive_control(
+			'grid_gap',
+			[
+				'label'      => esc_html__( 'Espacio entre tarjetas', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px' ],
+				'range'      => [
+					'rem' => [ 'min' => 0.5, 'max' => 4, 'step' => 0.125 ],
+					'px'  => [ 'min' => 8, 'max' => 64 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-oo-grid' => 'gap: {{SIZE}}{{UNIT}};',
+				],
 			]
 		);
 
@@ -351,6 +453,38 @@ class ZFB_Office_Offer_Widget extends Widget_Base {
 				'selectors'  => [
 					'{{WRAPPER}} .zfb-oo-card' => 'border-radius: {{SIZE}}{{UNIT}};',
 				],
+			]
+		);
+
+		$this->add_control(
+			'btn_bg',
+			[
+				'label'     => esc_html__( 'Fondo del botón', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-oo-btn' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'btn_color',
+			[
+				'label'     => esc_html__( 'Color de texto del botón', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-oo-btn' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'btn_typography',
+				'label'    => esc_html__( 'Tipografía del botón', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-oo-btn',
 			]
 		);
 
