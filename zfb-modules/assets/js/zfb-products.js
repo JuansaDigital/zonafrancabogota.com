@@ -28,6 +28,7 @@
 		var total = items.length;
 		var current = 0;
 		var autoplay = root.dataset.autoplay === '1' && total > 1;
+		var pauseOnHover = root.dataset.pauseHover !== '0';
 		var delay = parseInt(root.dataset.autoplayDelay, 10) || 6000;
 		var timerId = null;
 		var remaining = delay;
@@ -85,7 +86,7 @@
 			scheduleNext(delay);
 		}
 
-		if (autoplay) {
+		if (autoplay && pauseOnHover) {
 			var cardEl = root.querySelector('.zfb-prod-card');
 			if (cardEl) {
 				cardEl.addEventListener('mouseenter', function () {

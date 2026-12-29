@@ -207,6 +207,36 @@ class ZFB_Products_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'pause_on_hover',
+			[
+				'label'        => esc_html__( 'Pausar al pasar el mouse', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Sí', 'zfb-modules' ),
+				'label_off'    => esc_html__( 'No', 'zfb-modules' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'condition'    => [
+					'autoplay' => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
+			'show_progress_bar',
+			[
+				'label'        => esc_html__( 'Animar progreso en la barra', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Sí', 'zfb-modules' ),
+				'label_off'    => esc_html__( 'No', 'zfb-modules' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'condition'    => [
+					'autoplay' => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
 			'anim_duration',
 			[
 				'label'      => esc_html__( 'Velocidad de transición (ms)', 'zfb-modules' ),
@@ -668,13 +698,16 @@ class ZFB_Products_Widget extends Widget_Base {
 		$next_svg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10"/><path d="M9 4l4 4-4 4"/></svg>';
 		$diag_svg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5"/><path d="M6 4.5h5.5V10"/></svg>';
 		$autoplay       = ( 'yes' === ( $settings['autoplay'] ?? 'yes' ) ) && $total > 1;
+		$pause_hover    = $autoplay && ( 'yes' === ( $settings['pause_on_hover'] ?? 'yes' ) );
+		$show_progress  = $autoplay && ( 'yes' === ( $settings['show_progress_bar'] ?? 'yes' ) );
 		$autoplay_sec   = max( 2, min( 30, (int) ( $settings['autoplay_delay'] ?? 6 ) ) );
 		$autoplay_ms    = $autoplay_sec * 1000;
-		$section_class  = 'zfb-module zfb-prod' . ( $autoplay ? ' has-autoplay' : '' );
+		$section_class  = 'zfb-module zfb-prod' . ( $show_progress ? ' has-autoplay' : '' );
 		?>
 		<section
 			class="<?php echo esc_attr( $section_class ); ?>"
 			data-autoplay="<?php echo $autoplay ? '1' : '0'; ?>"
+			data-pause-hover="<?php echo $pause_hover ? '1' : '0'; ?>"
 			data-autoplay-delay="<?php echo esc_attr( (string) $autoplay_ms ); ?>"
 			style="--zfb-prod-autoplay: <?php echo esc_attr( (string) $autoplay_ms ); ?>ms;"
 		>
