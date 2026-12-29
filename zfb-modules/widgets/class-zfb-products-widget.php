@@ -180,6 +180,33 @@ class ZFB_Products_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'autoplay',
+			[
+				'label'        => esc_html__( 'Cambio automático', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Sí', 'zfb-modules' ),
+				'label_off'    => esc_html__( 'No', 'zfb-modules' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->add_control(
+			'autoplay_delay',
+			[
+				'label'     => esc_html__( 'Tiempo por diapositiva (segundos)', 'zfb-modules' ),
+				'type'      => Controls_Manager::NUMBER,
+				'min'       => 2,
+				'max'       => 30,
+				'step'      => 1,
+				'default'   => 6,
+				'condition' => [
+					'autoplay' => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
 			'anim_duration',
 			[
 				'label'      => esc_html__( 'Velocidad de transición (ms)', 'zfb-modules' ),
@@ -315,8 +342,17 @@ class ZFB_Products_Widget extends Widget_Base {
 		$prev_svg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3"/><path d="M7 4L3 8l4 4"/></svg>';
 		$next_svg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10"/><path d="M9 4l4 4-4 4"/></svg>';
 		$diag_svg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5"/><path d="M6 4.5h5.5V10"/></svg>';
+		$autoplay       = ( 'yes' === ( $settings['autoplay'] ?? 'yes' ) ) && $total > 1;
+		$autoplay_sec   = max( 2, min( 30, (int) ( $settings['autoplay_delay'] ?? 6 ) ) );
+		$autoplay_ms    = $autoplay_sec * 1000;
+		$section_class  = 'zfb-module zfb-prod' . ( $autoplay ? ' has-autoplay' : '' );
 		?>
-		<section class="zfb-module zfb-prod">
+		<section
+			class="<?php echo esc_attr( $section_class ); ?>"
+			data-autoplay="<?php echo $autoplay ? '1' : '0'; ?>"
+			data-autoplay-delay="<?php echo esc_attr( (string) $autoplay_ms ); ?>"
+			style="--zfb-prod-autoplay: <?php echo esc_attr( (string) $autoplay_ms ); ?>ms;"
+		>
 			<div class="zfb-prod-wrap">
 				<header class="zfb-prod-header">
 					<?php if ( '' !== $heading ) : ?>
