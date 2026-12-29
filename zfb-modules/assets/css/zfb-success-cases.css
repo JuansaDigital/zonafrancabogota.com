@@ -104,10 +104,12 @@
    ============================================================================= */
 .zfb-sc-stage {
 	position: relative;
+	display: grid;
 }
 
 .zfb-sc-card {
-	display: none;
+	grid-area: 1 / 1;
+	display: grid;
 	grid-template-columns: 1fr;
 	gap: 1.5rem;
 	background-color: var(--zfb-sc-card-bg);
@@ -115,14 +117,19 @@
 	padding: 1.25rem;
 	color: var(--zfb-white);
 	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
 	transform: translateY(10px);
 	transition:
 		opacity var(--zfb-sc-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
-		transform var(--zfb-sc-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+		transform var(--zfb-sc-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+		visibility var(--zfb-sc-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .zfb-sc-card.is-active {
-	display: grid;
+	visibility: visible;
+	pointer-events: auto;
+	z-index: 2;
 }
 
 .zfb-sc-card.is-visible {
