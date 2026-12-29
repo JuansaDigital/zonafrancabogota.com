@@ -143,9 +143,10 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'style-1',
 				'options'   => [
-					'style-1' => esc_html__( 'Estilo 1 (Sin botón)', 'zfb-modules' ),
-					'style-2' => esc_html__( 'Estilo 2 (Con botón Glass)', 'zfb-modules' ),
+					'style-1' => esc_html__( 'Estilo 1 (Verde oscuro sin botón)', 'zfb-modules' ),
+					'style-2' => esc_html__( 'Estilo 2 (Verde oscuro + botón Glass)', 'zfb-modules' ),
 					'style-3' => esc_html__( 'Estilo 3 (Tarjeta clara + botón outline)', 'zfb-modules' ),
+					'style-4' => esc_html__( 'Estilo 4 (Azul pizarra + botón Glass)', 'zfb-modules' ),
 				],
 				'separator' => 'before',
 			]
@@ -188,7 +189,7 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 				'dynamic'     => [ 'active' => true ],
 				'default'     => 'Conozca el proyecto',
 				'condition'   => [
-					'card_style' => [ 'style-2', 'style-3' ],
+					'card_style' => [ 'style-2', 'style-3', 'style-4' ],
 				],
 				'label_block' => true,
 			]
@@ -204,7 +205,7 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 				'return_value' => 'yes',
 				'default'      => 'no',
 				'condition'    => [
-					'card_style' => [ 'style-2', 'style-3' ],
+					'card_style' => [ 'style-2', 'style-3', 'style-4' ],
 				],
 			]
 		);
@@ -218,7 +219,7 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 				'range'      => [ 'ms' => [ 'min' => 200, 'max' => 1400, 'step' => 50 ] ],
 				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
 				'condition'  => [
-					'card_style' => [ 'style-2', 'style-3' ],
+					'card_style' => [ 'style-2', 'style-3', 'style-4' ],
 				],
 				'selectors'  => [
 					'{{WRAPPER}} .zfb-sc' => '--zfb-sc-btn-duration: {{SIZE}}ms;',
@@ -790,7 +791,7 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 		$settings        = $this->get_settings_for_display();
 		$cat_filter      = (string) ( $settings['category_filter'] ?? 'all' );
 		$selected_raw    = is_array( $settings['selected_cases'] ?? null ) ? array_filter( array_map( 'absint', $settings['selected_cases'] ) ) : [];
-		$card_style      = in_array( (string) ( $settings['card_style'] ?? 'style-1' ), [ 'style-1', 'style-2', 'style-3' ], true ) ? (string) $settings['card_style'] : 'style-1';
+		$card_style      = in_array( (string) ( $settings['card_style'] ?? 'style-1' ), [ 'style-1', 'style-2', 'style-3', 'style-4' ], true ) ? (string) $settings['card_style'] : 'style-1';
 		$style2_subtitle = trim( (string) ( $settings['style2_subtitle'] ?? 'Casos de éxito' ) );
 		$style2_prefix   = 'yes' === ( $settings['style2_prefix_project'] ?? 'yes' );
 		$btn_label       = trim( (string) ( $settings['btn_label'] ?? 'Conozca el proyecto' ) );
@@ -982,7 +983,7 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 								<?php
 								$case_btn_label = '' !== $case['btn_text'] ? $case['btn_text'] : $btn_label;
 								?>
-								<?php if ( in_array( $card_style, [ 'style-2', 'style-3' ], true ) && '' !== $case_btn_label ) : ?>
+								<?php if ( in_array( $card_style, [ 'style-2', 'style-3', 'style-4' ], true ) && '' !== $case_btn_label ) : ?>
 									<?php $href = '' !== $case['link'] ? $case['link'] : '#'; ?>
 									<div class="zfb-sc-cta-wrap">
 										<a class="zfb-sc-btn" href="<?php echo esc_url( $href ); ?>">
