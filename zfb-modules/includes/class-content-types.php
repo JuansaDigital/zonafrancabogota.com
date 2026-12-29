@@ -169,11 +169,13 @@ final class Content_Types {
 					$tax_slug,
 					[ $slug ],
 					[
-						'label'        => $tax_label,
-						'public'       => true,
-						'hierarchical' => true,
-						'show_in_rest' => true,
-						'rewrite'      => [ 'slug' => $tax_slug ],
+						'label'             => $tax_label,
+						'public'            => $is_public,
+						'show_ui'           => true,
+						'show_admin_column' => true,
+						'hierarchical'      => true,
+						'show_in_rest'      => true,
+						'rewrite'           => $is_public ? [ 'slug' => $tax_slug ] : false,
 					]
 				);
 			}
