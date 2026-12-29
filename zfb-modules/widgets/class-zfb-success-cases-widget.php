@@ -839,6 +839,7 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 				$m2_val   = trim( (string) get_post_meta( $pid, 'caso_metrica_2_valor', true ) );
 				$m2_lbl   = trim( (string) get_post_meta( $pid, 'caso_metrica_2_etiqueta', true ) );
 				$link_url = trim( (string) get_post_meta( $pid, 'caso_enlace', true ) );
+				$btn_txt  = trim( (string) get_post_meta( $pid, 'caso_texto_boton', true ) );
 				$thumb    = (string) get_the_post_thumbnail_url( $pid, 'large' );
 
 				$metrics = [];
@@ -856,13 +857,14 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 				}
 
 				$cases[] = [
-					'title'   => $title,
-					'sub'     => '' !== $sub ? $sub : $title,
-					'desc'    => $desc,
-					'summary' => '' !== $summary ? $summary : $desc,
-					'metrics' => $metrics,
-					'link'    => $link_url,
-					'thumb'   => $thumb,
+					'title'    => $title,
+					'sub'      => '' !== $sub ? $sub : $title,
+					'desc'     => $desc,
+					'summary'  => '' !== $summary ? $summary : $desc,
+					'metrics'  => $metrics,
+					'link'     => $link_url,
+					'btn_text' => $btn_txt,
+					'thumb'    => $thumb,
 				];
 			}
 			wp_reset_postdata();
@@ -976,12 +978,15 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 									</div>
 								<?php endif; ?>
 
-								<?php if ( 'style-2' === $card_style && '' !== $btn_label ) : ?>
+								<?php
+								$case_btn_label = '' !== $case['btn_text'] ? $case['btn_text'] : $btn_label;
+								?>
+								<?php if ( 'style-2' === $card_style && '' !== $case_btn_label ) : ?>
 									<?php $href = '' !== $case['link'] ? $case['link'] : '#'; ?>
 									<div class="zfb-sc-cta-wrap">
 										<a class="zfb-sc-btn" href="<?php echo esc_url( $href ); ?>">
-											<span class="zfb-sc-btn-roll" data-text="<?php echo esc_attr( $btn_label ); ?>">
-												<span class="zfb-sc-btn-roll-inner"><?php echo esc_html( $btn_label ); ?></span>
+											<span class="zfb-sc-btn-roll" data-text="<?php echo esc_attr( $case_btn_label ); ?>">
+												<span class="zfb-sc-btn-roll-inner"><?php echo esc_html( $case_btn_label ); ?></span>
 											</span>
 											<span class="zfb-sc-btn-icon" aria-hidden="true"><?php echo $next_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 										</a>
