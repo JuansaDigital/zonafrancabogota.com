@@ -62,6 +62,19 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'portfolio_source',
+			[
+				'label'   => esc_html__( 'Origen del portafolio (Post Type)', 'zfb-modules' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'bodegas',
+				'options' => [
+					'bodegas'  => esc_html__( 'Bodegas', 'zfb-modules' ),
+					'oficinas' => esc_html__( 'Oficinas', 'zfb-modules' ),
+				],
+			]
+		);
+
+		$this->add_control(
 			'heading',
 			[
 				'label'       => esc_html__( 'Título (soporta <strong>)', 'zfb-modules' ),
@@ -430,6 +443,11 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 
 	protected function render(): void {
 		$settings        = $this->get_settings_for_display();
+		$source          = 'oficinas' === (string) ( $settings['portfolio_source'] ?? 'bodegas' ) ? 'oficinas' : 'bodegas';
+		$is_oficinas     = 'oficinas' === $source;
+		$meta_prefix     = $is_oficinas ? 'oficina_' : 'bodega_';
+		$tax_slug        = $is_oficinas ? 'ubicacion_oficina' : 'ubicacion_bodega';
+		$type_label      = $is_oficinas ? __( 'Oficina', 'zfb-modules' ) : __( 'Bodega', 'zfb-modules' );
 		$heading         = trim( (string) ( $settings['heading'] ?? '' ) );
 		$heading_tag     = in_array( (string) ( $settings['heading_tag'] ?? 'h2' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['heading_tag'] : 'h2';
 		$intro           = trim( (string) ( $settings['intro'] ?? '' ) );
@@ -466,10 +484,10 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 			}
 		}
 
-		// Consultar Bodegas desde el backend (WP_Query).
+		// Consultar Bodegas u Oficinas desde el backend (WP_Query).
 		$query = new \WP_Query(
 			[
-				'post_type'      => 'bodegas',
+				'post_type'      => $source,
 				'post_status'    => 'publish',
 				'posts_per_page' => -1,
 				'orderby'        => [
@@ -486,16 +504,17 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 		if ( $query->have_posts() ) {
 			while ( $query->have_posts() ) {
 				$query->the_post();
-				$pid       = get_the_ID();
-				$estado    = trim( (string) get_post_meta( $pid, 'bodega_estado', true ) );
-				$modalidad = trim( (string) get_post_meta( $pid, 'bodega_modalidad', true ) );
-				$caract    = trim( (string) get_post_meta( $pid, 'bodega_caracteristicas', true ) );
-				$area            = trim( (string) get_post_meta( $pid, 'bodega_area', true ) );
-				$coords          = trim( (string) get_post_meta( $pid, 'bodega_coordenadas', true ) );
-				$mostrar_interna = trim( (string) get_post_meta( $pid, 'bodega_mostrar_interna', true ) );
-				$enlace_externo  = trim( (string) get_post_meta( $pid, 'bodega_enlace_externo', true ) );
-				$galeria_raw     = trim( (string) get_post_meta( $pid, 'bodega_galeria', true ) );
-				$terms           = get_the_terms( $pid, 'ubicacion_bodega' );
+				$pid             = get_the_ID();
+				$estado          = trim( (string) get_post_meta( $pid, $meta_prefix . 'estado', true ) );
+				$modalidad       = trim( (string) get_post_meta( $pid, $meta_prefix . 'modalidad', true ) );
+				$caract          = trim( (string) get_post_meta( $pid, $meta_prefix . 'caracteristicas', true ) );
+				$area            = trim( (string) get_post_meta( $pid, $meta_prefix . 'area', true ) );
+				$capacidad       = $is_oficinas ? trim( (string) get_post_meta( $pid, 'oficina_capacidad', true ) ) : '';
+				$coords          = trim( (string) get_post_meta( $pid, $meta_prefix . 'coordenadas', true ) );
+				$mostrar_interna = trim( (string) get_post_meta( $pid, $meta_prefix . 'mostrar_interna', true ) );
+				$enlace_externo  = trim( (string) get_post_meta( $pid, $meta_prefix . 'enlace_externo', true ) );
+				$galeria_raw     = trim( (string) get_post_meta( $pid, $meta_prefix . 'galeria', true ) );
+				$terms           = get_the_terms( $pid, $tax_slug );
 				$ubicacion       = ( is_array( $terms ) && ! empty( $terms ) ) ? (string) $terms[0]->name : '';
 				$thumb_url       = (string) get_the_post_thumbnail_url( $pid, 'large' );
 
@@ -552,6 +571,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 					'modalidad'    => $modalidad,
 					'features'     => $features,
 					'area'         => $area,
+					'capacidad'    => $capacidad,
 					'coords'       => $coords,
 					'ubicacion'    => $ubicacion,
 				];
@@ -567,6 +587,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 		];
 
 		$area_svg  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+		$chair_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5"/><path d="M5 11h14v4H5z"/><path d="M12 15v5"/><path d="M8 20h8"/></svg>';
 		$pin_svg   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
 		$arrow_svg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10"/><path d="M9 4l4 4-4 4"/></svg>';
 		$caret_svg = '<svg class="zfb-port-filter-caret" viewBox="0 0 10 6" fill="currentColor" aria-hidden="true"><path d="M0 0.5L5 5.5L10 0.5H0Z"/></svg>';
@@ -660,6 +681,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 									'modalidad'    => $item['modalidad'],
 									'features'     => $item['features'],
 									'area'         => $item['area'],
+									'capacidad'    => $item['capacidad'],
 									'ubicacion'    => $item['ubicacion'],
 									'gallery'      => $item['gallery'],
 									'interestUrl'  => $item['interest_url'],
@@ -721,6 +743,13 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 										<div class="zfb-port-spec">
 											<?php echo $area_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 											<span><?php echo esc_html( $item['area'] ); ?></span>
+										</div>
+									<?php endif; ?>
+
+									<?php if ( '' !== $item['capacidad'] ) : ?>
+										<div class="zfb-port-spec">
+											<?php echo $chair_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+											<span><?php echo esc_html( $item['capacidad'] ); ?></span>
 										</div>
 									<?php endif; ?>
 
@@ -789,7 +818,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 					<div class="zfb-port-modal-specs">
 						<div class="zfb-port-spec">
 							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg>
-							<span><?php esc_html_e( 'Bodega', 'zfb-modules' ); ?></span>
+							<span><?php echo esc_html( $type_label ); ?></span>
 						</div>
 						<div class="zfb-port-spec" data-m-mod-wrap>
 							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
@@ -798,6 +827,10 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 						<div class="zfb-port-spec" data-m-area-wrap>
 							<?php echo $area_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<span data-m-area></span>
+						</div>
+						<div class="zfb-port-spec" data-m-cap-wrap>
+							<?php echo $chair_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<span data-m-cap></span>
 						</div>
 						<div class="zfb-port-spec" data-m-city-wrap>
 							<?php echo $pin_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

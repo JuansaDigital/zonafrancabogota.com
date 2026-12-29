@@ -346,6 +346,8 @@
 			var mMod = modal.querySelector('[data-m-modality]');
 			var mAreaWrap = modal.querySelector('[data-m-area-wrap]');
 			var mArea = modal.querySelector('[data-m-area]');
+			var mCapWrap = modal.querySelector('[data-m-cap-wrap]');
+			var mCap = modal.querySelector('[data-m-cap]');
 			var mCityWrap = modal.querySelector('[data-m-city-wrap]');
 			var mCity = modal.querySelector('[data-m-city]');
 			var mBtn = modal.querySelector('[data-m-btn]');
@@ -420,6 +422,10 @@
 				if (mAreaWrap && mArea) {
 					mArea.textContent = data.area || '';
 					mAreaWrap.style.display = data.area ? '' : 'none';
+				}
+				if (mCapWrap && mCap) {
+					mCap.textContent = data.capacidad || '';
+					mCapWrap.style.display = data.capacidad ? '' : 'none';
 				}
 				if (mCityWrap && mCity) {
 					mCity.textContent = data.ubicacion || '';
