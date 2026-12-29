@@ -52,15 +52,7 @@
 			current = ((idx % total) + total) % total;
 
 			cards.forEach(function (card, i) {
-				if (i === current) {
-					card.classList.add('is-active');
-					requestAnimationFrame(function () {
-						card.classList.add('is-visible');
-					});
-				} else {
-					card.classList.remove('is-visible');
-					card.classList.remove('is-active');
-				}
+				card.classList.toggle('is-active', i === current);
 			});
 
 			rows.forEach(function (row, i) {

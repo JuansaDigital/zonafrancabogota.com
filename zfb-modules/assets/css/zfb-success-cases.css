@@ -105,6 +105,9 @@
 .zfb-sc-stage {
 	position: relative;
 	display: grid;
+	background-color: var(--zfb-sc-card-bg);
+	border-radius: var(--zfb-radius-l);
+	overflow: hidden;
 }
 
 .zfb-sc-card {
@@ -112,29 +115,20 @@
 	display: grid;
 	grid-template-columns: 1fr;
 	gap: 1.5rem;
-	background-color: var(--zfb-sc-card-bg);
+	background-color: transparent;
 	border-radius: var(--zfb-radius-l);
 	padding: 1.25rem;
 	color: var(--zfb-white);
 	opacity: 0;
-	visibility: hidden;
 	pointer-events: none;
-	transform: translateY(10px);
-	transition:
-		opacity var(--zfb-sc-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
-		transform var(--zfb-sc-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
-		visibility var(--zfb-sc-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	z-index: 1;
+	transition: opacity var(--zfb-sc-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .zfb-sc-card.is-active {
-	visibility: visible;
+	opacity: 1;
 	pointer-events: auto;
 	z-index: 2;
-}
-
-.zfb-sc-card.is-visible {
-	opacity: 1;
-	transform: translateY(0);
 }
 
 .zfb-sc-media {
