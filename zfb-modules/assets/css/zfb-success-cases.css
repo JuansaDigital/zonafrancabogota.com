@@ -283,7 +283,7 @@
 .zfb-sc-btn-roll-inner {
 	display: block;
 	transform: translateY(0);
-	transition: transform var(--zfb-sc-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	transition: transform var(--zfb-sc-btn-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .zfb-sc-btn-roll::after {
@@ -294,7 +294,7 @@
 	width: 100%;
 	color: inherit;
 	transform: translateY(0);
-	transition: transform var(--zfb-sc-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+	transition: transform var(--zfb-sc-btn-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
 	pointer-events: none;
 }
 

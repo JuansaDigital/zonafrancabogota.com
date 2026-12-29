@@ -287,6 +287,20 @@ class ZFB_Products_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'btn_roll_duration',
+			[
+				'label'      => esc_html__( 'Velocidad animación botón (ms)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'ms' ],
+				'range'      => [ 'ms' => [ 'min' => 200, 'max' => 1400, 'step' => 50 ] ],
+				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-prod' => '--zfb-prod-btn-duration: {{SIZE}}ms;',
+				],
+			]
+		);
+
 		$this->end_controls_section();
 
 		/* =====================================================================

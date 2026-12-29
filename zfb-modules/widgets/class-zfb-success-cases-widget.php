@@ -209,6 +209,23 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'btn_roll_duration',
+			[
+				'label'      => esc_html__( 'Velocidad animación botón (ms)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'ms' ],
+				'range'      => [ 'ms' => [ 'min' => 200, 'max' => 1400, 'step' => 50 ] ],
+				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
+				'condition'  => [
+					'card_style' => 'style-2',
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-sc' => '--zfb-sc-btn-duration: {{SIZE}}ms;',
+				],
+			]
+		);
+
+		$this->add_control(
 			'heading',
 			[
 				'label'       => esc_html__( 'Título (soporta <strong> y saltos de línea)', 'zfb-modules' ),
