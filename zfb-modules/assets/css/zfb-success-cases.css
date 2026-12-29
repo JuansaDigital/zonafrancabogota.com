@@ -1,0 +1,430 @@
+/**
+ * ZFB Casos de Éxito — Tarjeta destacada verde profundo (#002E23) + lista inferior interactiva (700ms).
+ * Mobile-First alineado a los 4 Breakpoints de Elementor (<=767, 768-1024, 1025-1919, >=1920).
+ */
+
+.zfb-sc {
+	--zfb-sc-accent: var(--e-global-color-primary, var(--zfb-green-500));
+	--zfb-sc-card-bg: var(--zfb-green-deep, #002E23);
+	--zfb-sc-duration: 700ms;
+	width: 100%;
+	padding-block: 2.5rem 3.5rem;
+}
+
+.zfb-sc-wrap {
+	width: 100%;
+	padding-inline: var(--zfb-margin-x-wide);
+}
+
+/* =============================================================================
+   1. ENCABEZADO + FLECHAS DESKTOP
+   ============================================================================= */
+.zfb-sc-header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1.5rem;
+	margin-bottom: 1.75rem;
+}
+
+.zfb-sc-header-text {
+	max-width: 42rem;
+}
+
+.zfb-sc-heading {
+	margin: 0 0 0.75rem;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-headline-l);
+	font-weight: 400;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	color: var(--zfb-sc-accent);
+}
+
+.zfb-sc-heading strong,
+.zfb-sc-heading b {
+	font-weight: 700;
+}
+
+.zfb-sc-intro {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-m);
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--zfb-gray-600);
+	max-width: 48ch;
+}
+
+.zfb-sc-nav {
+	display: none;
+	align-items: center;
+	gap: 0.625rem;
+	flex-shrink: 0;
+}
+
+.zfb-sc button.zfb-sc-arrow {
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0 !important;
+	margin: 0 !important;
+	border-radius: 50% !important;
+	border: 1px solid var(--zfb-sc-accent) !important;
+	background-color: transparent !important;
+	color: var(--zfb-sc-accent) !important;
+	box-shadow: none !important;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background-color 300ms ease, color 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.zfb-sc button.zfb-sc-arrow:hover {
+		background-color: var(--zfb-sc-accent) !important;
+		color: var(--zfb-white) !important;
+	}
+}
+
+.zfb-sc button.zfb-sc-arrow:focus-visible {
+	background-color: transparent !important;
+	color: var(--zfb-sc-accent) !important;
+	outline: none !important;
+}
+
+.zfb-sc button.zfb-sc-arrow svg {
+	width: 1.05rem;
+	height: 1.05rem;
+	display: block;
+}
+
+/* =============================================================================
+   2. TARJETA DESTACADA ACTIVA (VERDE PROFUNDO #002E23)
+   ============================================================================= */
+.zfb-sc-stage {
+	position: relative;
+}
+
+.zfb-sc-card {
+	display: none;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+	background-color: var(--zfb-sc-card-bg);
+	border-radius: var(--zfb-radius-l);
+	padding: 1.25rem;
+	color: var(--zfb-white);
+	opacity: 0;
+	transform: translateY(10px);
+	transition:
+		opacity var(--zfb-sc-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1),
+		transform var(--zfb-sc-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-sc-card.is-active {
+	display: grid;
+}
+
+.zfb-sc-card.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.zfb-sc-media {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	border-radius: var(--zfb-radius-m);
+	overflow: hidden;
+	background-color: #D9D9D9;
+}
+
+.zfb-sc .zfb-sc-media img.zfb-sc-img {
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none;
+	display: block;
+	object-fit: cover !important;
+	object-position: center;
+}
+
+.zfb-sc-body {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding: 0.25rem 0.25rem 0.5rem;
+}
+
+.zfb-sc-title {
+	margin: 0 0 0.5rem;
+	font-family: var(--zfb-font-family);
+	font-size: 1.5rem;
+	font-weight: 400;
+	line-height: 1.22;
+	letter-spacing: -0.02em;
+	color: var(--zfb-white);
+}
+
+.zfb-sc-subtitle {
+	margin: 0 0 1rem;
+	font-family: var(--zfb-font-family);
+	font-size: 0.9375rem;
+	font-weight: 400;
+	line-height: 1.4;
+	color: rgba(255, 255, 255, 0.78);
+}
+
+.zfb-sc-desc {
+	margin: 0;
+	font-family: var(--zfb-font-family);
+	font-size: var(--zfb-text-body-s);
+	font-weight: 300;
+	line-height: 1.6;
+	color: rgba(255, 255, 255, 0.88);
+	max-width: 52ch;
+}
+
+/* Indicadores blancos */
+.zfb-sc-metrics {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.875rem;
+}
+
+.zfb-sc-metric {
+	background-color: var(--zfb-white);
+	border-radius: var(--zfb-radius-m);
+	padding: 1.125rem 1.25rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.zfb-sc-metric-val {
+	font-family: var(--zfb-font-family);
+	font-size: 1.625rem;
+	font-weight: 400;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	color: var(--zfb-sc-card-bg);
+}
+
+.zfb-sc-metric-label {
+	font-family: var(--zfb-font-family);
+	font-size: 0.8125rem;
+	font-weight: 400;
+	line-height: 1.35;
+	color: var(--zfb-sc-card-bg);
+	opacity: 0.85;
+}
+
+/* =============================================================================
+   3. LISTA INFERIOR INTERACTIVA
+   ============================================================================= */
+.zfb-sc-list {
+	margin-top: 1.75rem;
+	display: flex;
+	flex-direction: column;
+}
+
+.zfb-sc button.zfb-sc-row {
+	width: 100%;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.5rem 1.25rem;
+	padding: 1.25rem 0 !important;
+	margin: 0 !important;
+	border: 0 !important;
+	border-bottom: 1px solid var(--zfb-gray-200) !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	text-align: left;
+	cursor: pointer;
+	white-space: normal !important;
+	transition: opacity 300ms ease;
+}
+
+.zfb-sc button.zfb-sc-row:last-child {
+	border-bottom: 0 !important;
+}
+
+.zfb-sc button.zfb-sc-row:hover,
+.zfb-sc button.zfb-sc-row:focus-visible {
+	background: transparent !important;
+	outline: none !important;
+}
+
+.zfb-sc-row-main {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.zfb-sc-row-name {
+	font-family: var(--zfb-font-family);
+	font-size: 1.125rem;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--zfb-sc-accent);
+}
+
+.zfb-sc-row-summary {
+	font-family: var(--zfb-font-family);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1.45;
+	color: var(--zfb-gray-600);
+}
+
+.zfb-sc-row-icon {
+	flex: 0 0 auto;
+	width: 2.625rem;
+	height: 2.625rem;
+	border-radius: 50%;
+	border: 1px solid var(--zfb-sc-accent);
+	color: var(--zfb-sc-accent);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color 300ms ease, color 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.zfb-sc button.zfb-sc-row:hover .zfb-sc-row-icon {
+		background-color: var(--zfb-sc-accent);
+		color: var(--zfb-white);
+	}
+}
+
+.zfb-sc-row-icon svg {
+	width: 1rem;
+	height: 1rem;
+	display: block;
+}
+
+/* =============================================================================
+   4. TABLET (768px - 1024px)
+   ============================================================================= */
+@media (min-width: 768px) {
+	.zfb-sc {
+		padding-block: 3rem 4rem;
+	}
+
+	.zfb-sc-card {
+		padding: 1.75rem;
+		gap: 2rem;
+	}
+
+	.zfb-sc-metrics {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.zfb-sc-metrics.is-single {
+		grid-template-columns: minmax(0, 15rem);
+	}
+}
+
+/* =============================================================================
+   5. DESKTOP (1025px - 1919px) — TARJETA 2 COLUMNAS + FILA HORIZONTAL
+   ============================================================================= */
+@media (min-width: 1025px) {
+	.zfb-sc {
+		padding-block: 3.5rem 4.5rem;
+	}
+
+	.zfb-sc-header {
+		margin-bottom: 2.25rem;
+	}
+
+	.zfb-sc-nav {
+		display: flex;
+	}
+
+	.zfb-sc-card {
+		grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+		gap: 2.5rem;
+		padding: 1.5rem 2.25rem 1.5rem 1.5rem;
+		align-items: stretch;
+	}
+
+	.zfb-sc-media {
+		aspect-ratio: auto;
+		min-height: 26rem;
+		height: 100%;
+	}
+
+	.zfb-sc-body {
+		padding: 1rem 0 0.75rem;
+	}
+
+	.zfb-sc-title {
+		font-size: 1.875rem;
+	}
+
+	.zfb-sc-metric-val {
+		font-size: 1.75rem;
+	}
+
+	/* En desktop la fila del caso activo se oculta (queda arriba en la tarjeta verde) */
+	.zfb-sc button.zfb-sc-row.is-active {
+		display: none;
+	}
+
+	.zfb-sc-row-main {
+		display: grid;
+		grid-template-columns: minmax(11rem, 0.34fr) minmax(0, 1fr);
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	.zfb-sc button.zfb-sc-row {
+		padding: 1.375rem 0.25rem !important;
+	}
+}
+
+/* =============================================================================
+   6. WIDESCREEN (>= 1920px, escalado proporcional en vw para 2K/4K)
+   ============================================================================= */
+@media (min-width: 1920px) {
+	.zfb-sc {
+		padding-block: clamp(4rem, 4.2vw, 6.5rem) clamp(5rem, 5vw, 7.5rem);
+	}
+
+	.zfb-sc-card {
+		gap: clamp(2.75rem, 2.8vw, 4.5rem);
+		padding: clamp(1.75rem, 1.8vw, 2.75rem) clamp(2.5rem, 2.6vw, 4rem) clamp(1.75rem, 1.8vw, 2.75rem) clamp(1.75rem, 1.8vw, 2.75rem);
+	}
+
+	.zfb-sc-media {
+		min-height: clamp(28rem, 28vw, 42rem);
+	}
+
+	.zfb-sc-title {
+		font-size: clamp(2rem, 1.95vw, 2.85rem);
+	}
+
+	.zfb-sc-desc,
+	.zfb-sc-subtitle,
+	.zfb-sc-row-summary {
+		font-size: clamp(1rem, 0.94vw, 1.4rem);
+	}
+
+	.zfb-sc-metric-val {
+		font-size: clamp(1.875rem, 1.85vw, 2.75rem);
+	}
+
+	.zfb-sc-row-name {
+		font-size: clamp(1.25rem, 1.15vw, 1.75rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zfb-sc-card,
+	.zfb-sc button.zfb-sc-arrow,
+	.zfb-sc-row-icon {
+		transition: none;
+	}
+}

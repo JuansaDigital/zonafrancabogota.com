@@ -207,3 +207,10 @@ zfb-modules/
 - **Móvil (`≤ 767px`):** usar siempre `svh` (nunca `dvh`) para evitar saltos al ocultarse la barra del navegador, y ocultar `<br>` manuales dentro de títulos/descripciones en `≤ 767px`.
 - **Tarjeta de referencia en Elementor:** incluir al inicio de `TAB_STYLE` en cada widget un cuadro `RAW_HTML` (`zfb_res_reference`) mostrando las medidas por defecto en `rem`/`px` para Móvil, Tablet, Desktop y Widescreen (`≥ 1920px`).
 - **Purga de CloudPanel Varnish Cache:** en cada despliegue a `zona.dijumedia.net`, ejecutar siempre `wp elementor flush-css && wp cache flush && curl -s -X PURGE https://zona.dijumedia.net/` para evitar HTML en caché en navegadores sin sesión de admin.
+
+## Estándar Granular de Pestaña Estilo (`TAB_STYLE`) en Todos los Widgets
+Todo widget nuevo (y actualización de existentes) debe estructurar la pestaña **Estilo** en subsecciones claras para que cada elemento sea editable sin tocar código:
+1. **Contenedor y sección:** tarjeta de referencia `zfb_res_reference`, margen lateral (`Wide`, `Default UI Kit`, `Hasta el borde`), ancho máximo del contenedor, padding exterior (arriba/abajo), color de fondo y color principal/acento.
+2. **Textos y tipografía:** color + `Group_Control_Typography` independiente para **cada** texto del módulo (título principal, eyebrow/subtítulo, descripción, títulos internos de tarjeta/ítem, descripciones internas, píldoras/badges y listas).
+3. **Tarjetas e imágenes / bloques internos:** color de fondo, padding interno, `border-radius`, `gap` entre tarjetas, altura mínima de foto/mapa y color de líneas divisoras.
+4. **Botones, flechas y barra de progreso (cuando aplique):** tamaño y colores de flechas circulares, fondo/texto/tipografía de botones CTA, contador, barra inactiva/activa; y en módulos con cambio automático (`autoplay`), interruptores para **Cambio automático**, **Tiempo por diapositiva**, **Pausar al pasar el mouse** y **Animar progreso en la barra**.

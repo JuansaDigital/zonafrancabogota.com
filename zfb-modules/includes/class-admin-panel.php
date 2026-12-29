@@ -187,6 +187,12 @@ final class Admin_Panel {
 				'description' => __( 'Tarjeta blanca interactiva de Productos destacados con fotografía a la izquierda, acordeón sincronizado a la derecha (700ms), flechas y barra segmentada 01/03.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'success_cases' => [
+				'title'       => __( 'ZFB Casos de Éxito', 'zfb-modules' ),
+				'category'    => __( 'Inmobiliario', 'zfb-modules' ),
+				'description' => __( 'Módulo dinámico conectado al CPT Casos de éxito, filtrable por categoría (Bodegas / Oficinas), con tarjeta destacada verde profundo (#002E23), indicadores blancos y lista inferior interactiva.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 
