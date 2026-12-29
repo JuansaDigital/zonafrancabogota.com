@@ -175,6 +175,12 @@ final class Admin_Panel {
 				'description' => __( 'Carrusel dinámico conectado al CPT Aliados con tarjetas fotográficas, caja blanca flotante y despliegue de descripción en 700ms.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'office_offer' => [
+				'title'       => __( 'ZFB Oferta Oficinas', 'zfb-modules' ),
+				'category'    => __( 'Inmobiliario', 'zfb-modules' ),
+				'description' => __( 'Encabezado con botón CTA verde y grilla 3×3 de 9 tarjetas fotográficas con frosted glass para beneficios y servicios de oficinas.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 

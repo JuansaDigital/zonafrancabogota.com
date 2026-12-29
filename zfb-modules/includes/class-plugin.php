@@ -389,6 +389,16 @@ final class Plugin
 			['zfb-tokens'],
 			$allies_css_ver
 		);
+
+		$oo_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-office-offer.css';
+		$oo_css_ver  = file_exists($oo_css_path) ? (string) filemtime($oo_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-office-offer',
+			ZFB_MODULES_URL . 'assets/css/zfb-office-offer.css',
+			['zfb-tokens'],
+			$oo_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -687,6 +697,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('allies')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-allies-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Allies_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('office_offer')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-office-offer-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Office_Offer_Widget());
 		}
 	}
 
