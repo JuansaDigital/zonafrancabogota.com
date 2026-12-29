@@ -151,6 +151,35 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'style2_subtitle',
+			[
+				'label'       => esc_html__( 'Subtítulo en Estilo 2', 'zfb-modules' ),
+				'type'        => Controls_Manager::TEXT,
+				'dynamic'     => [ 'active' => true ],
+				'default'     => 'Casos de éxito',
+				'condition'   => [
+					'card_style' => 'style-2',
+				],
+				'label_block' => true,
+			]
+		);
+
+		$this->add_control(
+			'style2_prefix_project',
+			[
+				'label'        => esc_html__( 'Anteponer nombre del proyecto al título', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Sí', 'zfb-modules' ),
+				'label_off'    => esc_html__( 'No', 'zfb-modules' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'condition'    => [
+					'card_style' => 'style-2',
+				],
+			]
+		);
+
+		$this->add_control(
 			'btn_label',
 			[
 				'label'       => esc_html__( 'Texto del botón', 'zfb-modules' ),
@@ -744,6 +773,8 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 		$cat_filter      = (string) ( $settings['category_filter'] ?? 'all' );
 		$selected_raw    = is_array( $settings['selected_cases'] ?? null ) ? array_filter( array_map( 'absint', $settings['selected_cases'] ) ) : [];
 		$card_style      = 'style-2' === (string) ( $settings['card_style'] ?? 'style-1' ) ? 'style-2' : 'style-1';
+		$style2_subtitle = trim( (string) ( $settings['style2_subtitle'] ?? 'Casos de éxito' ) );
+		$style2_prefix   = 'yes' === ( $settings['style2_prefix_project'] ?? 'yes' );
 		$btn_label       = trim( (string) ( $settings['btn_label'] ?? 'Conozca el proyecto' ) );
 		$hide_btn_mobile = 'yes' === ( $settings['hide_btn_mobile'] ?? 'no' );
 		$heading         = trim( (string) ( $settings['heading'] ?? '' ) );
@@ -892,9 +923,21 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 
 							<div class="zfb-sc-body">
 								<div class="zfb-sc-copy">
-									<h3 class="zfb-sc-title"><?php echo esc_html( $case['title'] ); ?></h3>
-									<?php if ( '' !== $case['sub'] ) : ?>
-										<p class="zfb-sc-subtitle"><?php echo esc_html( $case['sub'] ); ?></p>
+									<?php
+									$display_title = $case['title'];
+									$display_sub   = $case['sub'];
+									if ( 'style-2' === $card_style ) {
+										if ( $style2_prefix && '' !== $case['sub'] && $case['sub'] !== $case['title'] ) {
+											$display_title = $case['sub'] . ': ' . $case['title'];
+										}
+										if ( '' !== $style2_subtitle ) {
+											$display_sub = $style2_subtitle;
+										}
+									}
+									?>
+									<h3 class="zfb-sc-title"><?php echo esc_html( $display_title ); ?></h3>
+									<?php if ( '' !== $display_sub ) : ?>
+										<p class="zfb-sc-subtitle"><?php echo esc_html( $display_sub ); ?></p>
 									<?php endif; ?>
 									<?php if ( '' !== $case['desc'] ) : ?>
 										<p class="zfb-sc-desc"><?php echo wp_kses( nl2br( $case['desc'] ), $allowed_html ); ?></p>
