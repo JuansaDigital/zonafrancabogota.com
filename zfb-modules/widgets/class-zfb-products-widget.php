@@ -260,6 +260,20 @@ class ZFB_Products_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'transition_effect',
+			[
+				'label'   => esc_html__( 'Efecto de transición', 'zfb-modules' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'fade',
+				'options' => [
+					'fade'  => esc_html__( 'Crossfade limpio', 'zfb-modules' ),
+					'zoom'  => esc_html__( 'Zoom editorial + crossfade', 'zfb-modules' ),
+					'slide' => esc_html__( 'Deslizamiento horizontal suave', 'zfb-modules' ),
+				],
+			]
+		);
+
+		$this->add_control(
 			'anim_duration',
 			[
 				'label'      => esc_html__( 'Velocidad de transición (ms)', 'zfb-modules' ),
@@ -755,9 +769,10 @@ class ZFB_Products_Widget extends Widget_Base {
 		$autoplay       = ( 'yes' === ( $settings['autoplay'] ?? 'yes' ) ) && $total > 1;
 		$pause_hover    = $autoplay && ( 'yes' === ( $settings['pause_on_hover'] ?? 'yes' ) );
 		$show_progress  = $autoplay && ( 'yes' === ( $settings['show_progress_bar'] ?? 'yes' ) );
+		$effect         = in_array( (string) ( $settings['transition_effect'] ?? 'fade' ), [ 'fade', 'zoom', 'slide' ], true ) ? (string) $settings['transition_effect'] : 'fade';
 		$autoplay_sec   = max( 2, min( 30, (int) ( $settings['autoplay_delay'] ?? 6 ) ) );
 		$autoplay_ms    = $autoplay_sec * 1000;
-		$section_class  = 'zfb-module zfb-prod' . ( $show_progress ? ' has-autoplay' : '' );
+		$section_class  = 'zfb-module zfb-prod zfb-prod--fx-' . $effect . ( $show_progress ? ' has-autoplay' : '' );
 		?>
 		<section
 			class="<?php echo esc_attr( $section_class ); ?>"

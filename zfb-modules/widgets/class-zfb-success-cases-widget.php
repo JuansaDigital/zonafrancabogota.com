@@ -179,6 +179,20 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'transition_effect',
+			[
+				'label'   => esc_html__( 'Efecto de transición', 'zfb-modules' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'fade',
+				'options' => [
+					'fade'  => esc_html__( 'Crossfade limpio', 'zfb-modules' ),
+					'zoom'  => esc_html__( 'Zoom editorial + crossfade', 'zfb-modules' ),
+					'slide' => esc_html__( 'Deslizamiento horizontal suave', 'zfb-modules' ),
+				],
+			]
+		);
+
+		$this->add_control(
 			'anim_duration',
 			[
 				'label'      => esc_html__( 'Velocidad de transición (ms)', 'zfb-modules' ),
@@ -688,6 +702,7 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 
 		$autoplay     = ( 'yes' === ( $settings['autoplay'] ?? 'no' ) ) && $total > 1;
 		$pause_hover  = $autoplay && ( 'yes' === ( $settings['pause_on_hover'] ?? 'yes' ) );
+		$effect       = in_array( (string) ( $settings['transition_effect'] ?? 'fade' ), [ 'fade', 'zoom', 'slide' ], true ) ? (string) $settings['transition_effect'] : 'fade';
 		$autoplay_sec = max( 2, min( 30, (int) ( $settings['autoplay_delay'] ?? 6 ) ) );
 		$autoplay_ms  = $autoplay_sec * 1000;
 
@@ -703,7 +718,7 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 		$diag_svg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5"/><path d="M6 4.5h5.5V10"/></svg>';
 		?>
 		<section
-			class="zfb-module zfb-sc"
+			class="zfb-module zfb-sc zfb-sc--fx-<?php echo esc_attr( $effect ); ?>"
 			data-autoplay="<?php echo $autoplay ? '1' : '0'; ?>"
 			data-pause-hover="<?php echo $pause_hover ? '1' : '0'; ?>"
 			data-autoplay-delay="<?php echo esc_attr( (string) $autoplay_ms ); ?>"
