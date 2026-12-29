@@ -280,6 +280,74 @@
 	max-width: 48ch;
 }
 
+.zfb-prod-cta-wrap {
+	margin-top: 1.25rem;
+}
+
+.zfb-prod a.zfb-prod-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.875rem;
+	padding: 0.5rem 0.5rem 0.5rem 1.375rem;
+	border-radius: 9999px;
+	background-color: var(--zfb-prod-accent);
+	color: var(--zfb-white);
+	font-family: var(--zfb-font-family);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none;
+	max-width: 100%;
+	transition: opacity 300ms ease;
+}
+
+.zfb-prod-btn-roll {
+	position: relative;
+	display: inline-block;
+	overflow: hidden;
+	text-align: left;
+}
+
+.zfb-prod-btn-roll-inner {
+	display: inline-block;
+	transition: transform var(--zfb-prod-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zfb-prod-btn-roll::after {
+	content: attr(data-text);
+	position: absolute;
+	left: 0;
+	top: 100%;
+	width: 100%;
+	transition: transform var(--zfb-prod-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.zfb-prod a.zfb-prod-btn:hover .zfb-prod-btn-roll-inner,
+	.zfb-prod a.zfb-prod-btn:hover .zfb-prod-btn-roll::after {
+		transform: translateY(-100%);
+	}
+}
+
+.zfb-prod-btn-icon {
+	flex: 0 0 auto;
+	width: 2.35rem;
+	height: 2.35rem;
+	border-radius: 50%;
+	background-color: var(--zfb-white);
+	color: var(--zfb-prod-accent);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.zfb-prod-btn-icon svg {
+	width: 1rem;
+	height: 1rem;
+	display: block;
+}
+
 /* =============================================================================
    3. PIE DE PROGRESO (BARRA SEGMENTADA + 01 / 03 + FLECHAS MÓVIL)
    ============================================================================= */

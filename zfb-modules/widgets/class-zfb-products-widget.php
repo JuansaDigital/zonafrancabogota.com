@@ -144,6 +144,29 @@ class ZFB_Products_Widget extends Widget_Base {
 			]
 		);
 
+		$repeater->add_control(
+			'btn_label',
+			[
+				'label'       => esc_html__( 'Texto del botón CTA (opcional)', 'zfb-modules' ),
+				'type'        => Controls_Manager::TEXT,
+				'dynamic'     => [ 'active' => true ],
+				'default'     => '',
+				'placeholder' => 'Ej: Conozca Hyperscale Hub Bogotá',
+				'label_block' => true,
+			]
+		);
+
+		$repeater->add_control(
+			'btn_link',
+			[
+				'label'       => esc_html__( 'Enlace del botón CTA', 'zfb-modules' ),
+				'type'        => Controls_Manager::URL,
+				'dynamic'     => [ 'active' => true ],
+				'placeholder' => 'https://',
+				'default'     => [ 'url' => '#' ],
+			]
+		);
+
 		$default_img = Plugin::get_default_media( 'productos-easy-office.webp' );
 
 		$this->add_control(
@@ -673,6 +696,38 @@ class ZFB_Products_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'btn_bg',
+			[
+				'label'     => esc_html__( 'Fondo del botón CTA', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod a.zfb-prod-btn' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'btn_color',
+			[
+				'label'     => esc_html__( 'Color de texto del botón CTA', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-prod a.zfb-prod-btn' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'btn_typography',
+				'label'    => esc_html__( 'Tipografía del botón CTA', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-prod a.zfb-prod-btn',
+			]
+		);
+
 		$this->end_controls_section();
 	}
 
@@ -782,6 +837,22 @@ class ZFB_Products_Widget extends Widget_Base {
 
 											<?php if ( '' !== $desc ) : ?>
 												<p class="zfb-prod-desc"><?php echo wp_kses( nl2br( $desc ), $allowed_html ); ?></p>
+											<?php endif; ?>
+
+											<?php
+											$btn_label  = trim( (string) ( $item['btn_label'] ?? '' ) );
+											$btn_url    = ! empty( $item['btn_link']['url'] ) ? (string) $item['btn_link']['url'] : '#';
+											$btn_target = ! empty( $item['btn_link']['is_external'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+											?>
+											<?php if ( '' !== $btn_label ) : ?>
+												<div class="zfb-prod-cta-wrap">
+													<a class="zfb-prod-btn" href="<?php echo esc_url( $btn_url ); ?>"<?php echo $btn_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+														<span class="zfb-prod-btn-roll" data-text="<?php echo esc_attr( $btn_label ); ?>">
+															<span class="zfb-prod-btn-roll-inner"><?php echo esc_html( $btn_label ); ?></span>
+														</span>
+														<span class="zfb-prod-btn-icon" aria-hidden="true"><?php echo $next_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+													</a>
+												</div>
 											<?php endif; ?>
 										</div>
 									</div>
