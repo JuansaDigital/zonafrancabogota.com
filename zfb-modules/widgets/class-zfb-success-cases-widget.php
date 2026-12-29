@@ -74,6 +74,33 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 		return $options;
 	}
 
+	/**
+	 * Devuelve todos los casos de éxito publicados para selección manual.
+	 *
+	 * @return array<int|string, string>
+	 */
+	private function get_cases_options(): array {
+		$options = [];
+		$posts   = get_posts(
+			[
+				'post_type'      => 'casos_exito',
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'orderby'        => [
+					'menu_order' => 'ASC',
+					'date'       => 'ASC',
+				],
+			]
+		);
+
+		foreach ( $posts as $p ) {
+			$sub = trim( (string) get_post_meta( $p->ID, 'caso_subtitulo', true ) );
+			$options[ (string) $p->ID ] = '' !== $sub ? sprintf( '%s — %s', $sub, $p->post_title ) : $p->post_title;
+		}
+
+		return $options;
+	}
+
 	protected function register_controls(): void {
 		/* =====================================================================
 		   CONTENIDO: ENCABEZADO, FUENTE DINÁMICA Y AUTOPLAY
@@ -94,6 +121,61 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 				'default'     => 'all',
 				'options'     => $this->get_category_options(),
 				'description' => esc_html__( 'Selecciona Bodegas, Oficinas o Todas para cargar dinámicamente los casos desde WordPress.', 'zfb-modules' ),
+			]
+		);
+
+		$this->add_control(
+			'selected_cases',
+			[
+				'label'       => esc_html__( 'Selección manual de casos (opcional)', 'zfb-modules' ),
+				'type'        => Controls_Manager::SELECT2,
+				'multiple'    => true,
+				'label_block' => true,
+				'options'     => $this->get_cases_options(),
+				'description' => esc_html__( 'Si eliges uno o varios casos aquí, se mostrarán únicamente esos (ignorando el filtro de categoría).', 'zfb-modules' ),
+			]
+		);
+
+		$this->add_control(
+			'card_style',
+			[
+				'label'     => esc_html__( 'Estilo de tarjeta', 'zfb-modules' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'style-1',
+				'options'   => [
+					'style-1' => esc_html__( 'Estilo 1 (Sin botón)', 'zfb-modules' ),
+					'style-2' => esc_html__( 'Estilo 2 (Con botón Glass)', 'zfb-modules' ),
+				],
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_control(
+			'btn_label',
+			[
+				'label'       => esc_html__( 'Texto del botón', 'zfb-modules' ),
+				'type'        => Controls_Manager::TEXT,
+				'dynamic'     => [ 'active' => true ],
+				'default'     => 'Conozca el proyecto',
+				'condition'   => [
+					'card_style' => 'style-2',
+				],
+				'label_block' => true,
+			]
+		);
+
+		$this->add_control(
+			'hide_btn_mobile',
+			[
+				'label'        => esc_html__( 'Ocultar botón en móvil', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Sí', 'zfb-modules' ),
+				'label_off'    => esc_html__( 'No', 'zfb-modules' ),
+				'return_value' => 'yes',
+				'default'      => 'no',
+				'condition'    => [
+					'card_style' => 'style-2',
+				],
 			]
 		);
 
@@ -622,34 +704,75 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'btn_bg',
+			[
+				'label'     => esc_html__( 'Fondo del botón Glass (Estilo 2)', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-sc a.zfb-sc-btn' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'btn_color',
+			[
+				'label'     => esc_html__( 'Color de texto del botón (Estilo 2)', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .zfb-sc a.zfb-sc-btn' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'btn_typography',
+				'label'    => esc_html__( 'Tipografía del botón (Estilo 2)', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-sc a.zfb-sc-btn',
+			]
+		);
+
 		$this->end_controls_section();
 	}
 
 	protected function render(): void {
-		$settings    = $this->get_settings_for_display();
-		$cat_filter  = (string) ( $settings['category_filter'] ?? 'all' );
-		$heading     = trim( (string) ( $settings['heading'] ?? '' ) );
-		$heading_tag = in_array( (string) ( $settings['heading_tag'] ?? 'h2' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['heading_tag'] : 'h2';
-		$intro       = trim( (string) ( $settings['intro'] ?? '' ) );
+		$settings        = $this->get_settings_for_display();
+		$cat_filter      = (string) ( $settings['category_filter'] ?? 'all' );
+		$selected_raw    = is_array( $settings['selected_cases'] ?? null ) ? array_filter( array_map( 'absint', $settings['selected_cases'] ) ) : [];
+		$card_style      = 'style-2' === (string) ( $settings['card_style'] ?? 'style-1' ) ? 'style-2' : 'style-1';
+		$btn_label       = trim( (string) ( $settings['btn_label'] ?? 'Conozca el proyecto' ) );
+		$hide_btn_mobile = 'yes' === ( $settings['hide_btn_mobile'] ?? 'no' );
+		$heading         = trim( (string) ( $settings['heading'] ?? '' ) );
+		$heading_tag     = in_array( (string) ( $settings['heading_tag'] ?? 'h2' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['heading_tag'] : 'h2';
+		$intro           = trim( (string) ( $settings['intro'] ?? '' ) );
 
 		$query_args = [
 			'post_type'      => 'casos_exito',
 			'post_status'    => 'publish',
 			'posts_per_page' => -1,
-			'orderby'        => [
-				'menu_order' => 'ASC',
-				'date'       => 'ASC',
-			],
 		];
 
-		if ( 'all' !== $cat_filter && '' !== $cat_filter ) {
-			$query_args['tax_query'] = [
-				[
-					'taxonomy' => 'categoria_caso_exito',
-					'field'    => 'slug',
-					'terms'    => $cat_filter,
-				],
+		if ( ! empty( $selected_raw ) ) {
+			$query_args['post__in'] = $selected_raw;
+			$query_args['orderby']  = 'post__in';
+		} else {
+			$query_args['orderby'] = [
+				'menu_order' => 'ASC',
+				'date'       => 'ASC',
 			];
+			if ( 'all' !== $cat_filter && '' !== $cat_filter ) {
+				$query_args['tax_query'] = [
+					[
+						'taxonomy' => 'categoria_caso_exito',
+						'field'    => 'slug',
+						'terms'    => $cat_filter,
+					],
+				];
+			}
 		}
 
 		$query = new \WP_Query( $query_args );
@@ -667,6 +790,7 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 				$m1_lbl   = trim( (string) get_post_meta( $pid, 'caso_metrica_1_etiqueta', true ) );
 				$m2_val   = trim( (string) get_post_meta( $pid, 'caso_metrica_2_valor', true ) );
 				$m2_lbl   = trim( (string) get_post_meta( $pid, 'caso_metrica_2_etiqueta', true ) );
+				$link_url = trim( (string) get_post_meta( $pid, 'caso_enlace', true ) );
 				$thumb    = (string) get_the_post_thumbnail_url( $pid, 'large' );
 
 				$metrics = [];
@@ -689,6 +813,7 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 					'desc'    => $desc,
 					'summary' => '' !== $summary ? $summary : $desc,
 					'metrics' => $metrics,
+					'link'    => $link_url,
 					'thumb'   => $thumb,
 				];
 			}
@@ -716,9 +841,13 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 		$prev_svg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3"/><path d="M7 4L3 8l4 4"/></svg>';
 		$next_svg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10"/><path d="M9 4l4 4-4 4"/></svg>';
 		$diag_svg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5"/><path d="M6 4.5h5.5V10"/></svg>';
+		$section_classes = [ 'zfb-module', 'zfb-sc', 'zfb-sc--fx-' . $effect, 'zfb-sc--' . $card_style ];
+		if ( $hide_btn_mobile ) {
+			$section_classes[] = 'is-hide-btn-mobile';
+		}
 		?>
 		<section
-			class="zfb-module zfb-sc zfb-sc--fx-<?php echo esc_attr( $effect ); ?>"
+			class="<?php echo esc_attr( implode( ' ', $section_classes ) ); ?>"
 			data-autoplay="<?php echo $autoplay ? '1' : '0'; ?>"
 			data-pause-hover="<?php echo $pause_hover ? '1' : '0'; ?>"
 			data-autoplay-delay="<?php echo esc_attr( (string) $autoplay_ms ); ?>"
@@ -784,6 +913,18 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 												<?php endif; ?>
 											</div>
 										<?php endforeach; ?>
+									</div>
+								<?php endif; ?>
+
+								<?php if ( 'style-2' === $card_style && '' !== $btn_label ) : ?>
+									<?php $href = '' !== $case['link'] ? $case['link'] : '#'; ?>
+									<div class="zfb-sc-cta-wrap">
+										<a class="zfb-sc-btn" href="<?php echo esc_url( $href ); ?>">
+											<span class="zfb-sc-btn-roll" data-text="<?php echo esc_attr( $btn_label ); ?>">
+												<span class="zfb-sc-btn-roll-inner"><?php echo esc_html( $btn_label ); ?></span>
+											</span>
+											<span class="zfb-sc-btn-icon" aria-hidden="true"><?php echo $next_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+										</a>
 									</div>
 								<?php endif; ?>
 							</div>
