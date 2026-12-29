@@ -645,6 +645,8 @@
 
 	.zfb-port-intro {
 		justify-self: end;
+		width: fit-content;
+		max-width: 38ch;
 	}
 
 	.zfb-port-map-box {
