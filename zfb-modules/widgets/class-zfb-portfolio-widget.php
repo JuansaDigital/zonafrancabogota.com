@@ -500,6 +500,8 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 		$items      = [];
 		$cities     = [];
 		$modalities = [];
+		$areas      = [];
+		$capacities = [];
 
 		if ( $query->have_posts() ) {
 			while ( $query->have_posts() ) {
@@ -549,6 +551,12 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 				}
 				if ( '' !== $modalidad ) {
 					$modalities[ $modalidad ] = $modalidad;
+				}
+				if ( $is_oficinas && '' !== $area ) {
+					$areas[ $area ] = $area;
+				}
+				if ( $is_oficinas && '' !== $capacidad ) {
+					$capacities[ $capacidad ] = $capacidad;
 				}
 
 				$features = array_values(
@@ -641,7 +649,7 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 							<?php echo $caret_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</button>
 
-						<div class="zfb-port-filter-controls">
+						<div class="zfb-port-filter-controls<?php echo $is_oficinas ? ' zfb-port-filter-controls--4' : ''; ?>">
 							<div class="zfb-port-field">
 								<label for="<?php echo esc_attr( $uid ); ?>-city"><?php esc_html_e( 'Ciudad', 'zfb-modules' ); ?></label>
 								<select id="<?php echo esc_attr( $uid ); ?>-city" class="zfb-port-select" data-filter="city">
@@ -661,6 +669,28 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 									<?php endforeach; ?>
 								</select>
 							</div>
+
+							<?php if ( $is_oficinas ) : ?>
+								<div class="zfb-port-field">
+									<label for="<?php echo esc_attr( $uid ); ?>-area"><?php esc_html_e( 'Metraje', 'zfb-modules' ); ?></label>
+									<select id="<?php echo esc_attr( $uid ); ?>-area" class="zfb-port-select" data-filter="area">
+										<option value=""><?php esc_html_e( 'Seleccione', 'zfb-modules' ); ?></option>
+										<?php foreach ( $areas as $ar ) : ?>
+											<option value="<?php echo esc_attr( $ar ); ?>"><?php echo esc_html( $ar ); ?></option>
+										<?php endforeach; ?>
+									</select>
+								</div>
+
+								<div class="zfb-port-field">
+									<label for="<?php echo esc_attr( $uid ); ?>-cap"><?php esc_html_e( 'Puestos de trabajo', 'zfb-modules' ); ?></label>
+									<select id="<?php echo esc_attr( $uid ); ?>-cap" class="zfb-port-select" data-filter="capacity">
+										<option value=""><?php esc_html_e( 'Seleccione', 'zfb-modules' ); ?></option>
+										<?php foreach ( $capacities as $cp ) : ?>
+											<option value="<?php echo esc_attr( $cp ); ?>"><?php echo esc_html( $cp ); ?></option>
+										<?php endforeach; ?>
+									</select>
+								</div>
+							<?php endif; ?>
 						</div>
 					</div>
 				<?php endif; ?>
@@ -696,6 +726,8 @@ class ZFB_Portfolio_Widget extends Widget_Base {
 								data-card-id="<?php echo esc_attr( $card_dom_id ); ?>"
 								data-city="<?php echo esc_attr( $item['ubicacion'] ); ?>"
 								data-modality="<?php echo esc_attr( $item['modalidad'] ); ?>"
+								data-area="<?php echo esc_attr( $item['area'] ); ?>"
+								data-capacity="<?php echo esc_attr( $item['capacidad'] ); ?>"
 								data-title="<?php echo esc_attr( $item['title'] ); ?>"
 								data-url="<?php echo esc_url( $item['permalink'] ); ?>"
 								data-latlng="<?php echo esc_attr( $item['coords'] ); ?>"

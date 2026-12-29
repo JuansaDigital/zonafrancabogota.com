@@ -32,6 +32,8 @@
 		var filterToggle = root.querySelector('.zfb-port-filter-toggle');
 		var citySelect = root.querySelector('[data-filter="city"]');
 		var modSelect = root.querySelector('[data-filter="modality"]');
+		var areaSelect = root.querySelector('[data-filter="area"]');
+		var capSelect = root.querySelector('[data-filter="capacity"]');
 		var resetBtn = root.querySelector('[data-map-reset]');
 		var cards = Array.prototype.slice.call(root.querySelectorAll('.zfb-port-card'));
 		var emptyEl = root.querySelector('.zfb-port-empty');
@@ -55,7 +57,17 @@
 		var map = null;
 		var markersLayer = null;
 
-		function renderMarkers(activeCity, activeMod) {
+		function cardMatchesNonCity(card, activeMod, activeArea, activeCap) {
+			var cMod = card.getAttribute('data-modality') || '';
+			var cArea = card.getAttribute('data-area') || '';
+			var cCap = card.getAttribute('data-capacity') || '';
+			if (activeMod && cMod !== activeMod) return false;
+			if (activeArea && cArea !== activeArea) return false;
+			if (activeCap && cCap !== activeCap) return false;
+			return true;
+		}
+
+		function renderMarkers(activeCity, activeMod, activeArea, activeCap) {
 			if (!map || !markersLayer || typeof window.L === 'undefined') {
 				return;
 			}
@@ -70,8 +82,7 @@
 				var base = coordsMap[activeCity];
 				var cityCards = cards.filter(function (card) {
 					var cCity = card.getAttribute('data-city') || '';
-					var cMod = card.getAttribute('data-modality') || '';
-					return cCity === activeCity && (!activeMod || cMod === activeMod);
+					return cCity === activeCity && cardMatchesNonCity(card, activeMod, activeArea, activeCap);
 				});
 
 				var total = cityCards.length;
@@ -128,8 +139,7 @@
 			var counts = {};
 			cards.forEach(function (card) {
 				var cCity = card.getAttribute('data-city') || '';
-				var cMod = card.getAttribute('data-modality') || '';
-				if (activeMod && cMod !== activeMod) {
+				if (!cardMatchesNonCity(card, activeMod, activeArea, activeCap)) {
 					return;
 				}
 				if (!cCity) {
@@ -172,15 +182,16 @@
 		function applyFilters() {
 			var selectedCity = citySelect ? citySelect.value : '';
 			var selectedMod = modSelect ? modSelect.value : '';
+			var selectedArea = areaSelect ? areaSelect.value : '';
+			var selectedCap = capSelect ? capSelect.value : '';
 			var visibleCount = 0;
 
 			cards.forEach(function (card) {
 				var cCity = card.getAttribute('data-city') || '';
-				var cMod = card.getAttribute('data-modality') || '';
 				var matchCity = !selectedCity || cCity === selectedCity;
-				var matchMod = !selectedMod || cMod === selectedMod;
+				var matchOther = cardMatchesNonCity(card, selectedMod, selectedArea, selectedCap);
 
-				if (matchCity && matchMod) {
+				if (matchCity && matchOther) {
 					card.classList.remove('is-hidden');
 					visibleCount++;
 				} else {
@@ -192,7 +203,7 @@
 				emptyEl.classList.toggle('is-visible', visibleCount === 0);
 			}
 
-			renderMarkers(selectedCity, selectedMod);
+			renderMarkers(selectedCity, selectedMod, selectedArea, selectedCap);
 
 			if (map && selectedCity && coordsMap[selectedCity]) {
 				var target = coordsMap[selectedCity];
@@ -208,6 +219,12 @@
 		}
 		if (modSelect) {
 			modSelect.addEventListener('change', applyFilters);
+		}
+		if (areaSelect) {
+			areaSelect.addEventListener('change', applyFilters);
+		}
+		if (capSelect) {
+			capSelect.addEventListener('change', applyFilters);
 		}
 		if (resetBtn) {
 			resetBtn.addEventListener('click', function () {
