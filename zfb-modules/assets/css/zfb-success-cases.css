@@ -171,8 +171,8 @@
 .zfb-sc-body {
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
-	gap: 1.5rem;
+	justify-content: flex-start;
+	gap: 1.25rem;
 	padding: 0.25rem 0.25rem 0.5rem;
 }
 
@@ -207,6 +207,8 @@
 
 /* Indicadores blancos */
 .zfb-sc-metrics {
+	margin-top: auto;
+	padding-top: 0.75rem;
 	display: grid;
 	grid-template-columns: 1fr;
 	gap: 0.875rem;
@@ -215,10 +217,11 @@
 .zfb-sc-metric {
 	background-color: var(--zfb-white);
 	border-radius: var(--zfb-radius-m);
-	padding: 1.125rem 1.25rem;
+	padding: 1.25rem 1.375rem;
 	display: flex;
 	flex-direction: column;
-	gap: 0.25rem;
+	justify-content: center;
+	gap: 0.3rem;
 }
 
 .zfb-sc-metric-val {
@@ -474,8 +477,16 @@
 		font-size: 1.875rem;
 	}
 
+	.zfb-sc-metric {
+		padding: 1.375rem 1.5rem;
+	}
+
 	.zfb-sc-metric-val {
-		font-size: 1.75rem;
+		font-size: 1.875rem;
+	}
+
+	.zfb-sc-metric-label {
+		font-size: 0.9375rem;
 	}
 
 	/* En desktop la fila del caso activo se oculta (queda arriba en la tarjeta verde) */
@@ -522,8 +533,24 @@
 		font-size: clamp(1rem, 0.94vw, 1.4rem);
 	}
 
+	.zfb-sc-metrics {
+		gap: clamp(1rem, 1.1vw, 1.75rem);
+	}
+
+	.zfb-sc-metrics.is-single {
+		grid-template-columns: minmax(0, clamp(18rem, 18vw, 26rem));
+	}
+
+	.zfb-sc-metric {
+		padding: clamp(1.5rem, 1.5vw, 2.25rem) clamp(1.75rem, 1.8vw, 2.75rem);
+	}
+
 	.zfb-sc-metric-val {
-		font-size: clamp(1.875rem, 1.85vw, 2.75rem);
+		font-size: clamp(2.125rem, 2.1vw, 3.125rem);
+	}
+
+	.zfb-sc-metric-label {
+		font-size: clamp(0.95rem, 0.92vw, 1.35rem);
 	}
 
 	.zfb-sc-row-name {
