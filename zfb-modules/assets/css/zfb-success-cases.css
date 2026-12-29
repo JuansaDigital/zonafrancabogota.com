@@ -335,6 +335,56 @@
 }
 
 /* =============================================================================
+   2B. ESTILO 3 — TARJETA CLARA (#F3F3F4) + BOTÓN OUTLINE VERDE
+   ============================================================================= */
+.zfb-sc--style-3 {
+	--zfb-sc-card-bg: var(--zfb-gray-100, #F3F3F4);
+}
+
+.zfb-sc--style-3 .zfb-sc-card {
+	color: var(--zfb-gray-700);
+}
+
+.zfb-sc--style-3 .zfb-sc-title {
+	color: var(--zfb-sc-accent);
+}
+
+.zfb-sc--style-3 .zfb-sc-subtitle {
+	color: var(--zfb-gray-600);
+}
+
+.zfb-sc--style-3 .zfb-sc-desc {
+	color: var(--zfb-gray-700);
+}
+
+.zfb-sc--style-3 .zfb-sc-metric-val {
+	color: var(--zfb-sc-accent);
+}
+
+.zfb-sc--style-3 .zfb-sc-metric-label {
+	color: var(--zfb-gray-600);
+	opacity: 1;
+}
+
+.zfb-sc--style-3 a.zfb-sc-btn {
+	background-color: transparent;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	border: 1px solid var(--zfb-sc-accent);
+	color: var(--zfb-sc-accent);
+}
+
+.zfb-sc--style-3 a.zfb-sc-btn:hover,
+.zfb-sc--style-3 a.zfb-sc-btn:focus-visible {
+	color: var(--zfb-sc-accent);
+}
+
+.zfb-sc--style-3 .zfb-sc-btn-icon {
+	background-color: var(--zfb-sc-accent);
+	color: var(--zfb-white);
+}
+
+/* =============================================================================
    3. LISTA INFERIOR INTERACTIVA
    ============================================================================= */
 .zfb-sc-list {
