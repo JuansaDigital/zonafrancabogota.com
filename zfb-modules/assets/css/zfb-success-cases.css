@@ -160,6 +160,8 @@
 }
 
 .zfb-sc .zfb-sc-media img.zfb-sc-img {
+	position: absolute;
+	inset: 0;
 	width: 100% !important;
 	height: 100% !important;
 	max-width: none;
