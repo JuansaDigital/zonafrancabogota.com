@@ -193,6 +193,12 @@ final class Admin_Panel {
 				'description' => __( 'Módulo dinámico conectado al CPT Casos de éxito, filtrable por categoría (Bodegas / Oficinas), con tarjeta destacada verde profundo (#002E23), indicadores blancos y lista inferior interactiva.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'hyperscale' => [
+				'title'       => __( 'ZFB Hyperscale', 'zfb-modules' ),
+				'category'    => __( 'Inmobiliario', 'zfb-modules' ),
+				'description' => __( 'Módulo Hyperscale Hub Bogotá con fotografía lateral sangrada, panel verde profundo (#002E23), tarjetas blancas de indicadores y botón Glass CTA.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 

@@ -419,6 +419,16 @@ final class Plugin
 			['zfb-tokens'],
 			$sc_css_ver
 		);
+
+		$hs_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-hyperscale.css';
+		$hs_css_ver  = file_exists($hs_css_path) ? (string) filemtime($hs_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-hyperscale',
+			ZFB_MODULES_URL . 'assets/css/zfb-hyperscale.css',
+			['zfb-tokens'],
+			$hs_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -754,6 +764,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('success_cases')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-success-cases-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Success_Cases_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('hyperscale')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-hyperscale-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Hyperscale_Widget());
 		}
 	}
 
