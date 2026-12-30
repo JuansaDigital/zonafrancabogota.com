@@ -442,7 +442,7 @@ final class ZFB_Steps_Widget extends Widget_Base {
 		}
 		?>
 		<section class="<?php echo esc_attr( $root_classes ); ?>" style="--zfb-steps-count: <?php echo esc_attr( (string) $count ); ?>;">
-			<div class="zfb-steps-sticky">
+			<?php if ( 'style-2' === $steps_style && ( '' !== trim( $heading ) || '' !== trim( $intro ) ) ) : ?>
 				<div class="zfb-steps-wrap">
 					<div class="zfb-steps-header">
 						<?php if ( '' !== trim( $heading ) ) : ?>
@@ -453,6 +453,22 @@ final class ZFB_Steps_Widget extends Widget_Base {
 							<p class="zfb-steps-intro"><?php echo nl2br( esc_html( $intro ) ); ?></p>
 						<?php endif; ?>
 					</div>
+				</div>
+			<?php endif; ?>
+
+			<div class="zfb-steps-sticky">
+				<div class="zfb-steps-wrap">
+					<?php if ( 'style-2' !== $steps_style ) : ?>
+						<div class="zfb-steps-header">
+							<?php if ( '' !== trim( $heading ) ) : ?>
+								<<?php echo esc_html( $heading_tag ); ?> class="zfb-steps-heading"><?php echo wp_kses( nl2br( $heading ), $allowed_html ); ?></<?php echo esc_html( $heading_tag ); ?>>
+							<?php endif; ?>
+
+							<?php if ( '' !== trim( $intro ) ) : ?>
+								<p class="zfb-steps-intro"><?php echo nl2br( esc_html( $intro ) ); ?></p>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
 
 					<div class="zfb-steps-body">
 						<!-- Bloque de texto activo para Móvil / Tablet -->
