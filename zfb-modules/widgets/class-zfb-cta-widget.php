@@ -629,17 +629,18 @@ final class CTA_Widget extends Widget_Base {
 
 					<div class="zfb-cta-content">
 						<?php if ( '' !== $title_1 || '' !== $title_2 || '' !== $title_3 ) : ?>
+							<?php $cta_br = [ 'br' => [] ]; ?>
 							<<?php echo esc_html( $title_tag ); ?> class="zfb-cta-title">
 								<?php if ( '' !== $title_1 ) : ?>
-									<span class="zfb-cta-title-main"><?php echo esc_html( $title_1 ); ?></span>
+									<span class="zfb-cta-title-main"><?php echo wp_kses( $title_1, $cta_br ); ?></span>
 								<?php endif; ?>
 								<?php if ( '' !== $title_2 ) : ?>
 									<?php if ( $use_inline && '' !== $title_1 ) : echo ' '; endif; ?>
-									<span class="zfb-cta-title-accent"><?php echo esc_html( $title_2 ); ?></span>
+									<span class="zfb-cta-title-accent"><?php echo wp_kses( $title_2, $cta_br ); ?></span>
 								<?php endif; ?>
 								<?php if ( '' !== $title_3 ) : ?>
 									<?php if ( $use_inline && ( '' !== $title_1 || '' !== $title_2 ) ) : echo ' '; endif; ?>
-									<span class="zfb-cta-title-main"><?php echo esc_html( $title_3 ); ?></span>
+									<span class="zfb-cta-title-main"><?php echo wp_kses( $title_3, $cta_br ); ?></span>
 								<?php endif; ?>
 							</<?php echo esc_html( $title_tag ); ?>>
 						<?php endif; ?>
