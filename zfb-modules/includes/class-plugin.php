@@ -429,6 +429,16 @@ final class Plugin
 			['zfb-tokens'],
 			$hs_css_ver
 		);
+
+		$mo_css_path = ZFB_MODULES_PATH . 'assets/css/zfb-maintenance-offer.css';
+		$mo_css_ver  = file_exists($mo_css_path) ? (string) filemtime($mo_css_path) : ZFB_MODULES_VERSION;
+
+		wp_register_style(
+			'zfb-maintenance-offer',
+			ZFB_MODULES_URL . 'assets/css/zfb-maintenance-offer.css',
+			['zfb-tokens'],
+			$mo_css_ver
+		);
 	}
 
 	public function register_scripts(): void
@@ -627,6 +637,17 @@ final class Plugin
 			$sc_js_ver,
 			true
 		);
+
+		$mo_js_path = ZFB_MODULES_PATH . 'assets/js/zfb-maintenance-offer.js';
+		$mo_js_ver  = file_exists($mo_js_path) ? (string) filemtime($mo_js_path) : ZFB_MODULES_VERSION;
+
+		wp_register_script(
+			'zfb-maintenance-offer',
+			ZFB_MODULES_URL . 'assets/js/zfb-maintenance-offer.js',
+			[],
+			$mo_js_ver,
+			true
+		);
 	}
 
 	public function register_widgets(\Elementor\Widgets_Manager $widgets_manager): void
@@ -769,6 +790,11 @@ final class Plugin
 		if (Admin_Panel::is_module_enabled('hyperscale')) {
 			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-hyperscale-widget.php';
 			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Hyperscale_Widget());
+		}
+
+		if (Admin_Panel::is_module_enabled('maintenance_offer')) {
+			require_once ZFB_MODULES_PATH . 'widgets/class-zfb-maintenance-offer-widget.php';
+			$widgets_manager->register(new \ZFB_Modules\Widgets\ZFB_Maintenance_Offer_Widget());
 		}
 	}
 

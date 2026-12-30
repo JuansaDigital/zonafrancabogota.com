@@ -199,6 +199,12 @@ final class Admin_Panel {
 				'description' => __( 'Módulo Hyperscale Hub Bogotá con fotografía lateral sangrada, panel verde profundo (#002E23), tarjetas blancas de indicadores y botón Glass CTA.', 'zfb-modules' ),
 				'status'      => 'ready',
 			],
+			'maintenance_offer' => [
+				'title'       => __( 'ZFB Oferta Mantenimiento', 'zfb-modules' ),
+				'category'    => __( 'Inmobiliario', 'zfb-modules' ),
+				'description' => __( 'Contenedor verde profundo (#002E23) con píldoras decorativas animadas (#016C58) y grilla de 3 servicios fotográficos de mantenimiento.', 'zfb-modules' ),
+				'status'      => 'ready',
+			],
 		];
 	}
 
