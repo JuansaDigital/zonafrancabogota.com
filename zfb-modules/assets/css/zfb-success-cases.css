@@ -524,12 +524,12 @@
 
 	.zfb-sc-media {
 		aspect-ratio: auto;
-		min-height: 30rem;
+		min-height: 33rem;
 		height: 100%;
 	}
 
 	.zfb-sc--compact .zfb-sc-media {
-		min-height: 26rem;
+		min-height: 24rem;
 	}
 
 	.zfb-sc-body {
@@ -583,11 +583,11 @@
 	}
 
 	.zfb-sc-media {
-		min-height: clamp(32rem, 32vw, 46rem);
+		min-height: clamp(35rem, 35vw, 48rem);
 	}
 
 	.zfb-sc--compact .zfb-sc-media {
-		min-height: clamp(28rem, 28vw, 42rem);
+		min-height: clamp(26rem, 26vw, 38rem);
 	}
 
 	.zfb-sc-title {
