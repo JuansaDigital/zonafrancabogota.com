@@ -364,11 +364,28 @@ final class ZFB_Cards_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'header_max_width',
+			[
+				'label'      => esc_html__( 'Ancho máximo del encabezado', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'rem', 'px', '%' ],
+				'range'      => [
+					'rem' => [ 'min' => 20, 'max' => 120 ],
+					'px'  => [ 'min' => 300, 'max' => 1800, 'step' => 20 ],
+					'%'   => [ 'min' => 30, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-cards-header' => 'max-width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
 				'name'      => 'intro_typography',
-				'label'     => esc_html__( 'Tipografía de descripción derecha', 'zfb-modules' ),
+				'label'     => esc_html__( 'Tipografía de descripción', 'zfb-modules' ),
 				'selector'  => '{{WRAPPER}} .zfb-cards-intro',
 				'separator' => 'before',
 			]
@@ -377,10 +394,28 @@ final class ZFB_Cards_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'intro_color',
 			[
-				'label'     => esc_html__( 'Color de descripción derecha', 'zfb-modules' ),
+				'label'     => esc_html__( 'Color de descripción', 'zfb-modules' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .zfb-cards-intro' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'intro_max_width',
+			[
+				'label'      => esc_html__( 'Ancho máximo de la descripción', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'ch', 'rem', 'px', '%' ],
+				'range'      => [
+					'ch'  => [ 'min' => 20, 'max' => 120 ],
+					'rem' => [ 'min' => 20, 'max' => 100 ],
+					'px'  => [ 'min' => 300, 'max' => 1600, 'step' => 20 ],
+					'%'   => [ 'min' => 30, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-cards-intro' => 'max-width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
