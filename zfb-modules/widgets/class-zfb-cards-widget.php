@@ -288,15 +288,15 @@ final class ZFB_Cards_Widget extends Widget_Base {
 		$this->add_responsive_control(
 			'card_min_height',
 			[
-				'label'      => esc_html__( 'Altura mínima de tarjetas', 'zfb-modules' ),
+				'label'      => esc_html__( 'Altura de tarjetas', 'zfb-modules' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'rem', 'px' ],
 				'range'      => [
-					'rem' => [ 'min' => 16, 'max' => 50 ],
-					'px'  => [ 'min' => 260, 'max' => 800, 'step' => 10 ],
+					'rem' => [ 'min' => 14, 'max' => 50 ],
+					'px'  => [ 'min' => 220, 'max' => 800, 'step' => 10 ],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .zfb-cards-item' => 'min-height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .zfb-cards-item' => 'aspect-ratio: auto; height: {{SIZE}}{{UNIT}}; min-height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
