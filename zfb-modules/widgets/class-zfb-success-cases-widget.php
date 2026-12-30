@@ -589,6 +589,19 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'compact_height',
+			[
+				'label'        => esc_html__( 'Altura compacta (ajustada al contenido)', 'zfb-modules' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Sí', 'zfb-modules' ),
+				'label_off'    => esc_html__( 'No', 'zfb-modules' ),
+				'return_value' => 'yes',
+				'default'      => 'no',
+				'description'  => esc_html__( 'Por defecto todas las tarjetas mantienen la misma altura uniforme en Desktop y Widescreen. Activa esto para una altura más compacta.', 'zfb-modules' ),
+			]
+		);
+
 		$this->add_responsive_control(
 			'media_min_height',
 			[
@@ -896,6 +909,9 @@ class ZFB_Success_Cases_Widget extends Widget_Base {
 		$section_classes = [ 'zfb-module', 'zfb-sc', 'zfb-sc--fx-' . $effect, 'zfb-sc--' . $card_style ];
 		if ( $hide_btn_mobile ) {
 			$section_classes[] = 'is-hide-btn-mobile';
+		}
+		if ( 'yes' === ( $settings['compact_height'] ?? 'no' ) ) {
+			$section_classes[] = 'zfb-sc--compact';
 		}
 		?>
 		<section
