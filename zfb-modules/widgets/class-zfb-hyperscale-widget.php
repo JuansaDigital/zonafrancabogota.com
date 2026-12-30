@@ -59,6 +59,19 @@ class ZFB_Hyperscale_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'panel_style',
+			[
+				'label'   => esc_html__( 'Estilo del módulo', 'zfb-modules' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'style-1',
+				'options' => [
+					'style-1' => esc_html__( 'Estilo 1 (Verde oscuro + tarjetas blancas)', 'zfb-modules' ),
+					'style-2' => esc_html__( 'Estilo 2 (Panel blanco + filas en 2 columnas)', 'zfb-modules' ),
+				],
+			]
+		);
+
+		$this->add_control(
 			'image',
 			[
 				'label'   => esc_html__( 'Fotografía lateral', 'zfb-modules' ),
@@ -490,6 +503,7 @@ class ZFB_Hyperscale_Widget extends Widget_Base {
 
 	protected function render(): void {
 		$settings        = $this->get_settings_for_display();
+		$panel_style     = 'style-2' === (string) ( $settings['panel_style'] ?? 'style-1' ) ? 'style-2' : 'style-1';
 		$img_url         = ! empty( $settings['image']['url'] ) ? (string) $settings['image']['url'] : '';
 		$heading         = trim( (string) ( $settings['heading'] ?? '' ) );
 		$heading_tag     = in_array( (string) ( $settings['heading_tag'] ?? 'h2' ), [ 'h1', 'h2', 'h3' ], true ) ? (string) $settings['heading_tag'] : 'h2';
@@ -502,7 +516,7 @@ class ZFB_Hyperscale_Widget extends Widget_Base {
 		$invert_desktop  = 'yes' === ( $settings['invert_desktop'] ?? 'no' );
 		$layout_mode     = in_array( (string) ( $settings['layout_mode'] ?? 'bleed' ), [ 'bleed', 'wide', 'default' ], true ) ? (string) $settings['layout_mode'] : 'bleed';
 
-		$classes = [ 'zfb-module', 'zfb-hs', 'zfb-hs--' . $layout_mode ];
+		$classes = [ 'zfb-module', 'zfb-hs', 'zfb-hs--' . $panel_style, 'zfb-hs--' . $layout_mode ];
 		if ( $invert_desktop ) {
 			$classes[] = 'zfb-hs--invert';
 		}
@@ -564,7 +578,18 @@ class ZFB_Hyperscale_Widget extends Widget_Base {
 											<h3 class="zfb-hs-card-title"><?php echo esc_html( $c_title ); ?></h3>
 										<?php endif; ?>
 										<?php if ( '' !== $c_desc ) : ?>
-											<p class="zfb-hs-card-desc"><?php echo wp_kses( nl2br( $c_desc ), $allowed_html ); ?></p>
+											<?php if ( 'style-2' === $panel_style ) : ?>
+												<?php
+												$lines = array_values( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', $c_desc ) ?: [] ) ) );
+												?>
+												<ul class="zfb-hs-list">
+													<?php foreach ( $lines as $line ) : ?>
+														<li><?php echo esc_html( ltrim( $line, "·•- \t" ) ); ?></li>
+													<?php endforeach; ?>
+												</ul>
+											<?php else : ?>
+												<p class="zfb-hs-card-desc"><?php echo wp_kses( nl2br( $c_desc ), $allowed_html ); ?></p>
+											<?php endif; ?>
 										<?php endif; ?>
 									</article>
 								<?php endforeach; ?>
