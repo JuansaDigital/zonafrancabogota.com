@@ -62,6 +62,19 @@ final class ZFB_Cards_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'header_style',
+			[
+				'label'   => esc_html__( 'Estilo de encabezado', 'zfb-modules' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'split',
+				'options' => [
+					'split'    => esc_html__( 'Estilo 1 (2 columnas: izquierda / derecha)', 'zfb-modules' ),
+					'centered' => esc_html__( 'Estilo 2 (Centrado)', 'zfb-modules' ),
+				],
+			]
+		);
+
+		$this->add_control(
 			'heading',
 			[
 				'label'   => esc_html__( 'Título (soporta <strong>)', 'zfb-modules' ),
@@ -433,8 +446,9 @@ final class ZFB_Cards_Widget extends Widget_Base {
 			'br'     => [],
 			'span'   => [ 'class' => [] ],
 		];
+		$header_style = 'centered' === (string) ( $settings['header_style'] ?? 'split' ) ? 'centered' : 'split';
 		?>
-		<section class="zfb-module zfb-cards">
+		<section class="zfb-module zfb-cards zfb-cards--<?php echo esc_attr( $header_style ); ?>">
 			<div class="zfb-cards-wrap">
 				<div class="zfb-cards-header">
 					<?php if ( '' !== trim( $heading ) ) : ?>
