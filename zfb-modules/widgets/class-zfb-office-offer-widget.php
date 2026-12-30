@@ -191,6 +191,18 @@ class ZFB_Office_Offer_Widget extends Widget_Base {
 			]
 		);
 
+		$repeater->add_control(
+			'description',
+			[
+				'label'       => esc_html__( 'Descripción (opcional — despliega en hover PC)', 'zfb-modules' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'dynamic'     => [ 'active' => true ],
+				'rows'        => 3,
+				'default'     => '',
+				'label_block' => true,
+			]
+		);
+
 		$default_img = Plugin::get_default_media( 'oferta-02-oficinas.webp' );
 		$default_titles = [
 			'Oficinas desde un puesto de trabajo o 130 m² sin contrato de permanencia',
@@ -236,6 +248,20 @@ class ZFB_Office_Offer_Widget extends Widget_Base {
 				],
 				'selectors' => [
 					'{{WRAPPER}} .zfb-oo' => '--zfb-oo-cols-desktop: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'hover_duration',
+			[
+				'label'      => esc_html__( 'Velocidad animación hover (ms)', 'zfb-modules' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'ms' ],
+				'range'      => [ 'ms' => [ 'min' => 200, 'max' => 1400, 'step' => 50 ] ],
+				'default'    => [ 'unit' => 'ms', 'size' => 700 ],
+				'selectors'  => [
+					'{{WRAPPER}} .zfb-oo' => '--zfb-oo-duration: {{SIZE}}ms;',
 				],
 			]
 		);
@@ -411,6 +437,27 @@ class ZFB_Office_Offer_Widget extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'card_desc_color',
+			[
+				'label'     => esc_html__( 'Color descripción de tarjeta', 'zfb-modules' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'before',
+				'selectors' => [
+					'{{WRAPPER}} .zfb-oo-card-desc' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'card_desc_typography',
+				'label'    => esc_html__( 'Tipografía descripción de tarjeta', 'zfb-modules' ),
+				'selector' => '{{WRAPPER}} .zfb-oo-card-desc',
+			]
+		);
+
 		$this->end_controls_section();
 
 		/* =====================================================================
@@ -549,10 +596,12 @@ class ZFB_Office_Offer_Widget extends Widget_Base {
 					<div class="zfb-oo-grid">
 						<?php foreach ( $cards as $card ) : ?>
 							<?php
-							$img_url = ! empty( $card['image']['url'] ) ? (string) $card['image']['url'] : '';
-							$title   = trim( (string) ( $card['title'] ?? '' ) );
+							$img_url   = ! empty( $card['image']['url'] ) ? (string) $card['image']['url'] : '';
+							$title     = trim( (string) ( $card['title'] ?? '' ) );
+							$card_desc = trim( (string) ( $card['description'] ?? '' ) );
+							$has_desc  = '' !== $card_desc;
 							?>
-							<article class="zfb-oo-card">
+							<article class="zfb-oo-card<?php echo $has_desc ? ' has-desc' : ''; ?>"<?php echo $has_desc ? ' tabindex="0"' : ''; ?>>
 								<?php if ( '' !== $img_url ) : ?>
 									<img
 										class="zfb-oo-img"
@@ -566,6 +615,13 @@ class ZFB_Office_Offer_Widget extends Widget_Base {
 								<div class="zfb-oo-panel">
 									<?php if ( '' !== $title ) : ?>
 										<h3 class="zfb-oo-card-title"><?php echo wp_kses( nl2br( $title ), $allowed_html ); ?></h3>
+									<?php endif; ?>
+									<?php if ( $has_desc ) : ?>
+										<div class="zfb-oo-desc-wrap">
+											<div class="zfb-oo-desc-inner">
+												<p class="zfb-oo-card-desc"><?php echo wp_kses( nl2br( $card_desc ), $allowed_html ); ?></p>
+											</div>
+										</div>
 									<?php endif; ?>
 								</div>
 							</article>
