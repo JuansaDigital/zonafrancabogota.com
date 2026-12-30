@@ -65,6 +65,19 @@ final class ZFB_Steps_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'steps_style',
+			[
+				'label'   => esc_html__( 'Estilo del módulo', 'zfb-modules' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'style-1',
+				'options' => [
+					'style-1' => esc_html__( 'Estilo 1 (2 columnas / Consultoría)', 'zfb-modules' ),
+					'style-2' => esc_html__( 'Estilo 2 (Centrado / Gerencia de Proyectos)', 'zfb-modules' ),
+				],
+			]
+		);
+
+		$this->add_control(
 			'heading',
 			[
 				'label'       => esc_html__( 'Título (soporta <strong>)', 'zfb-modules' ),
@@ -422,7 +435,8 @@ final class ZFB_Steps_Widget extends Widget_Base {
 			'span'   => [ 'class' => [] ],
 		];
 
-		$root_classes = 'zfb-module zfb-steps';
+		$steps_style  = 'style-2' === (string) ( $settings['steps_style'] ?? 'style-1' ) ? 'style-2' : 'style-1';
+		$root_classes = 'zfb-module zfb-steps zfb-steps--' . $steps_style;
 		if ( $scroll_pin ) {
 			$root_classes .= ' has-scroll-pin';
 		}
