@@ -506,3 +506,50 @@
 		display: none;
 	}
 }
+
+/* =============================================================================
+   ESTILO CONSTRUCTORA / GERENCIA DE PROYECTOS (OCRE #E7B35F + ROJO #E84A27)
+   ============================================================================= */
+.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-card {
+	background-color: var(--zfb-ochre, #E7B35F);
+	color: var(--zfb-gray-800, #2D2D2E);
+}
+
+.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-title,
+.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-title-main {
+	color: var(--zfb-gray-800, #2D2D2E);
+}
+
+.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-title-accent {
+	color: var(--zfb-red-orange, #E84A27);
+}
+
+.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-subtitle {
+	color: var(--zfb-gray-800, #2D2D2E);
+	opacity: 0.9;
+}
+
+.zfb-cta[data-zfb-unit="constructora"] a.zfb-cta-btn {
+	background-color: transparent;
+	border: 1px solid var(--zfb-gray-800, #2D2D2E);
+	color: var(--zfb-gray-800, #2D2D2E);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+.zfb-cta[data-zfb-unit="constructora"] a.zfb-cta-btn:hover,
+.zfb-cta[data-zfb-unit="constructora"] a.zfb-cta-btn:focus-visible {
+	color: var(--zfb-gray-800, #2D2D2E);
+}
+
+.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-btn-icon {
+	background-color: var(--zfb-gray-800, #2D2D2E);
+	color: var(--zfb-white);
+}
+
+.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-shape-1,
+.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-shape-2,
+.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-shape-3,
+.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-shape-4 {
+	background: linear-gradient(90deg, rgba(232, 74, 39, 0.85) 0%, rgba(232, 74, 39, 0.08) 100%);
+}
