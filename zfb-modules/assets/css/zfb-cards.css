@@ -70,20 +70,9 @@
 }
 
 @media (min-width: 1025px) {
-	.zfb-cards--centered .zfb-cards-grid {
-		max-width: 76rem;
-		margin-inline: auto;
-	}
-
 	.zfb-cards--centered .zfb-cards-item {
-		aspect-ratio: 3 / 3.7;
+		aspect-ratio: 4 / 3.8;
 		min-height: 22rem;
-	}
-}
-
-@media (min-width: 1920px) {
-	.zfb-cards--centered .zfb-cards-grid {
-		max-width: clamp(78rem, 78vw, 112rem);
 	}
 }
 
