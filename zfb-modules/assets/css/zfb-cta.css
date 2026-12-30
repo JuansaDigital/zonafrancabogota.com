@@ -536,17 +536,19 @@
 	opacity: 0.9;
 }
 
-.zfb-cta[data-zfb-unit="constructora"] a.zfb-cta-btn {
-	background-color: transparent;
-	border: 1px solid var(--zfb-gray-800, #2D2D2E);
-	color: var(--zfb-gray-800, #2D2D2E);
-	backdrop-filter: none;
-	-webkit-backdrop-filter: none;
-}
-
+.zfb-cta[data-zfb-unit="constructora"] a.zfb-cta-btn,
 .zfb-cta[data-zfb-unit="constructora"] a.zfb-cta-btn:hover,
 .zfb-cta[data-zfb-unit="constructora"] a.zfb-cta-btn:focus-visible {
 	background-color: transparent !important;
+	border: 1px solid var(--zfb-gray-800, #2D2D2E) !important;
+	color: var(--zfb-gray-800, #2D2D2E) !important;
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+}
+
+.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-btn-roll,
+.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-btn-roll-inner,
+.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-btn-roll::after {
 	color: var(--zfb-gray-800, #2D2D2E) !important;
 }
 
