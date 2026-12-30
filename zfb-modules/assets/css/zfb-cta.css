@@ -446,8 +446,7 @@
 		max-width: 35rem;
 	}
 
-	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-content,
-	.zfb-cta[data-zfb-unit="constructora"] .zfb-cta-content {
+	.zfb-cta[data-zfb-unit="inmobiliario"] .zfb-cta-content {
 		max-width: 38rem;
 	}
 
