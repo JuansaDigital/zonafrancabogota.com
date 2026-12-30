@@ -546,7 +546,8 @@
 
 .zfb-cta[data-zfb-unit="constructora"] a.zfb-cta-btn:hover,
 .zfb-cta[data-zfb-unit="constructora"] a.zfb-cta-btn:focus-visible {
-	color: var(--zfb-gray-800, #2D2D2E);
+	background-color: transparent !important;
+	color: var(--zfb-gray-800, #2D2D2E) !important;
 }
 
 .zfb-cta[data-zfb-unit="constructora"] .zfb-cta-btn-icon {
