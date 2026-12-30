@@ -69,18 +69,6 @@
 	margin-inline: auto;
 }
 
-@media (min-width: 1025px) {
-	.zfb-cards--cols-3 .zfb-cards-item {
-		aspect-ratio: 4 / 3.8;
-		min-height: 22rem;
-	}
-
-	.zfb-cards--cols-2 .zfb-cards-item {
-		aspect-ratio: 16 / 10;
-		min-height: 22rem;
-	}
-}
-
 /* =============================================================================
    2. GRID Y TARJETAS (MÓVIL BASE: SIEMPRE VISIBLE TÍTULO + DESCRIPCIÓN)
    ============================================================================= */
@@ -237,6 +225,16 @@
 	.zfb-cards-item {
 		min-height: 29rem;
 		aspect-ratio: 3 / 4.65;
+	}
+
+	.zfb-cards--cols-3 .zfb-cards-item {
+		min-height: 24rem;
+		aspect-ratio: 4 / 3.8;
+	}
+
+	.zfb-cards--cols-2 .zfb-cards-item {
+		min-height: 24rem;
+		aspect-ratio: 16 / 10;
 	}
 
 	/* En reposo PC: frosted glass muy sutil y luminoso sin corte duro */

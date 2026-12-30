@@ -447,7 +447,7 @@ final class ZFB_Cards_Widget extends Widget_Base {
 			'span'   => [ 'class' => [] ],
 		];
 		$header_style = 'centered' === (string) ( $settings['header_style'] ?? 'split' ) ? 'centered' : 'split';
-		$cols_desktop = in_array( (string) ( $settings['columns_desktop'] ?? '4' ), [ '2', '3', '4' ], true ) ? (string) $settings['columns_desktop'] : '4';
+		$cols_desktop = in_array( (string) ( $settings['desktop_columns'] ?? '4' ), [ '2', '3', '4' ], true ) ? (string) $settings['desktop_columns'] : '4';
 		?>
 		<section class="zfb-module zfb-cards zfb-cards--<?php echo esc_attr( $header_style ); ?> zfb-cards--cols-<?php echo esc_attr( $cols_desktop ); ?>">
 			<div class="zfb-cards-wrap">
