@@ -498,6 +498,9 @@
 	.zfb-steps--style-2 .zfb-steps-sticky {
 		height: auto;
 		min-height: 100svh;
+		display: flex;
+		align-items: center;
+		padding-block: 3.5rem 2.5rem;
 		overflow: visible;
 	}
 
@@ -515,9 +518,10 @@
 	}
 
 	.zfb-steps--style-2 .zfb-steps-media {
-		aspect-ratio: auto;
-		height: 100%;
-		min-height: 34rem;
+		aspect-ratio: auto !important;
+		height: 100% !important;
+		max-height: none !important;
+		min-height: 36rem;
 		align-self: stretch;
 	}
 }
