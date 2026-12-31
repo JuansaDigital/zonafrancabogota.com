@@ -500,7 +500,7 @@
 		min-height: 100svh;
 		display: flex;
 		align-items: center;
-		padding-block: 3.5rem 2.5rem;
+		padding-block: 1.25rem;
 		overflow: visible;
 	}
 
@@ -509,19 +509,24 @@
 	}
 
 	.zfb-steps--style-2 .zfb-steps-item {
-		padding-block: 0.65rem !important;
+		padding-block: 0.45rem !important;
+	}
+
+	.zfb-steps--style-2 .zfb-steps-item-title {
+		font-size: 1.0625rem;
+		line-height: 1.25;
 	}
 
 	.zfb-steps--style-2 .zfb-steps-item-desc {
-		font-size: 0.875rem;
-		line-height: 1.45;
+		font-size: 0.8125rem;
+		line-height: 1.38;
 	}
 
 	.zfb-steps--style-2 .zfb-steps-media {
 		aspect-ratio: auto !important;
 		height: 100% !important;
-		max-height: none !important;
-		min-height: 36rem;
+		max-height: calc(100svh - 3rem) !important;
+		min-height: 28rem;
 		align-self: stretch;
 	}
 }
