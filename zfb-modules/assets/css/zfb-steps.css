@@ -500,7 +500,7 @@
 		min-height: 100svh;
 		display: flex;
 		align-items: center;
-		padding-block: 1.25rem;
+		padding-block: 2rem 1.5rem;
 		overflow: visible;
 	}
 
@@ -508,25 +508,38 @@
 		align-items: stretch;
 	}
 
+	.zfb-steps--style-2 .zfb-steps-row {
+		padding-block: 0.2rem !important;
+		margin: 0 !important;
+	}
+
 	.zfb-steps--style-2 .zfb-steps-item {
-		padding-block: 0.45rem !important;
+		padding-block: 0.3rem !important;
+		gap: 0.875rem !important;
+	}
+
+	.zfb-steps--style-2 .zfb-steps-num {
+		width: 2rem;
+		height: 2rem;
+		font-size: 0.875rem;
 	}
 
 	.zfb-steps--style-2 .zfb-steps-item-title {
-		font-size: 1.0625rem;
-		line-height: 1.25;
+		font-size: 1rem;
+		line-height: 1.2;
+		margin-bottom: 0.15rem;
 	}
 
 	.zfb-steps--style-2 .zfb-steps-item-desc {
-		font-size: 0.8125rem;
-		line-height: 1.38;
+		font-size: 0.78rem;
+		line-height: 1.32;
 	}
 
 	.zfb-steps--style-2 .zfb-steps-media {
 		aspect-ratio: auto !important;
 		height: 100% !important;
-		max-height: calc(100svh - 3rem) !important;
-		min-height: 28rem;
+		max-height: calc(100svh - 4.5rem) !important;
+		min-height: 24rem;
 		align-self: stretch;
 	}
 }
